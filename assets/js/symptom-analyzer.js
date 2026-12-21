@@ -27,15 +27,35 @@ function toggleSection(element) {
     }
 }
 
+// ---------- শিরোনামের নম্বর বের করা ----------
+function getSectionNumber(section) {
+    const titleElement = section.querySelector('h3 span:first-child') || section.querySelector('h3');
+    if (!titleElement) return null;
+    const englishTitle = titleElement.textContent.trim().replace(/[০-৯]/g, digit => '০১২৩৪৫৬৭৮৯'.indexOf(digit));
+    const match = englishTitle.match(/^\s*(\d+)\s*\./);
+    return match ? parseInt(match[1], 10) : null;
+}
+
+function isOwnSectionField(field) {
+    const section = field.closest('.section');
+    if (!section) return false;
+    if (section.closest('#section30Modal') || section.closest('#section-30-container')) return false;
+    const sectionNumber = getSectionNumber(section);
+    return sectionNumber !== null && sectionNumber >= 3 && sectionNumber <= 29;
+}
+
 // ---------- চেকবক্স থেকে ভ্যালু নেওয়া ----------
 function getCheckedValues(name) {
     const checked = document.querySelectorAll('input[name="' + name + '"]:checked');
-    return Array.from(checked).map(cb => cb.value).join(', ');
+    return Array.from(checked)
+        .filter(cb => !isOwnSectionField(cb))
+        .map(cb => cb.value)
+        .join(', ');
 }
 
 // ---------- পেজের নিজস্ব ৩-২৯ নম্বর শিরোনামের লক্ষণ নেওয়া ----------
 function getOwnSectionSymptoms(commonNames) {
-    const skipNames = new Set(commonNames.concat(['diseaseDescription', 'pationtinfo']));
+    const skipNames = new Set(['diseaseDescription', 'pationtinfo', 'additionalPageSymptoms']);
     let text = '';
 
     document.querySelectorAll('#symptomForm .section').forEach(section => {
