@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> মেয়েলি সমস্যার কেসটেকিং - নির্ভীক হোমিও</title>
+    <title>মেয়েলি সমস্যার কেসটেকিং - নির্ভীক হোমিও</title>
 
     <!-- ============================================================ -->
     <!-- অ্যাক্সেস কন্ট্রোল – শুধুমাত্র পেইড ইউজার প্রবেশ করতে পারবে     -->
@@ -38,357 +38,8 @@
         }
     </script>
 
-    <style>
-        body {
-            font-family: 'SolaimanLipi', system-ui, sans-serif;
-            -webkit-user-select: none;
-            /* Safari */
-            -moz-user-select: none;
-            /* Firefox */
-            -ms-user-select: none;
-            /* IE */
-            user-select: none;
-            /* Standard */
-        }
-
-        /* রেজাল্ট এলাকা কপি প্রটেক্ট */
-        #result {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        /* টেক্সট এরিয়া ও ইনপুট ফিল্ড - ইউজার যেন টাইপ করতে পারে */
-        textarea,
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
-            -webkit-user-select: text;
-            -moz-user-select: text;
-            -ms-user-select: text;
-            user-select: text;
-        }
-
-        /* চেকবক্স ও লেবেল - সিলেক্ট বন্ধ */
-        .checkbox-group label {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        .container-custom {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            padding: 30px;
-        }
-
-        .page-header {
-            text-align: center;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #e2e8f0;
-            margin-bottom: 25px;
-        }
-
-        .page-header h1 {
-            font-size: 28px;
-            color: #2d3748;
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .page-header p {
-            color: #718096;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        /* ===== সেকশন স্টাইল ===== */
-        .section {
-            background: #f7fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            margin-bottom: 16px;
-            overflow: hidden;
-            transition: all 0.2s;
-        }
-
-        .section:hover {
-            border-color: #00b8a9;
-        }
-
-        .section h3 {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-            font-size: 18px;
-            padding: 12px 18px;
-            cursor: pointer;
-            user-select: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.2s;
-        }
-
-        .section h3:hover {
-            background: linear-gradient(135deg, #00897b, #00695c);
-        }
-
-        .section h3 .arrow {
-            font-size: 12px;
-            transition: transform 0.3s;
-            display: inline-block;
-        }
-
-        .section h3 .arrow.open {
-            transform: rotate(180deg);
-        }
-
-        .checkbox-group {
-            padding: 16px 20px;
-            display: none;
-            flex-wrap: wrap;
-            gap: 8px 16px;
-            background: white;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .checkbox-group.open {
-            display: flex;
-        }
-
-        .checkbox-group label {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 14px;
-            color: #2d3748;
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 6px;
-            transition: background 0.15s;
-        }
-
-        .checkbox-group label:hover {
-            background: #edf2f7;
-        }
-
-        .checkbox-group input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: #00b8a9;
-            cursor: pointer;
-        }
-
-        .section-content {
-            display: none;
-        }
-
-        .section-content.open {
-            display: block;
-        }
-
-        textarea,
-        input[type="text"] {
-            width: 100%;
-            padding: 10px 14px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 15px;
-            font-family: inherit;
-            transition: border-color 0.2s;
-            background: white;
-            margin: 0;
-        }
-
-        textarea:focus,
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #00b8a9;
-            box-shadow: 0 0 0 3px rgba(0, 184, 169, 0.1);
-        }
-
-        .section textarea {
-            border: none;
-            border-radius: 0;
-            padding: 16px 20px;
-            background: #f7fafc;
-        }
-
-        .section textarea:focus {
-            background: white;
-            box-shadow: inset 0 0 0 2px #00b8a9;
-        }
-
-        /* ===== বাটন স্টাইল (JS তৈরি করবে) ===== */
-        .button-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 20px 0 10px;
-            padding: 16px 0;
-            border-top: 2px solid #e2e8f0;
-        }
-
-        .btn {
-            padding: 8px 14px;
-            font-size: 13px;
-            font-weight: 600;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            font-family: inherit;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-        }
-
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-        }
-
-        .btn-copy {
-            background: #718096;
-            color: white;
-        }
-
-        .btn-gemini {
-            background: #4285f4;
-            color: white;
-        }
-
-        .btn-chatgpt {
-            background: #10a37f;
-            color: white;
-        }
-
-        .btn-grok {
-            background: #000000;
-            color: white;
-        }
-
-        .btn-deepseek {
-            background: #4a6cf7;
-            color: white;
-        }
-
-        .btn-perplexity {
-            background: #1f2937;
-            color: white;
-        }
-
-        .btn-pink {
-            background: linear-gradient(135deg, #d53f8c, #b83280);
-            color: white;
-        }
-
-        .btn-sm {
-            padding: 6px 12px;
-            font-size: 12px;
-            border-radius: 6px;
-        }
-
-        #result {
-            background: #f7fafc;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 20px 24px;
-            min-height: 120px;
-            margin-top: 20px;
-            font-size: 15px;
-            line-height: 1.8;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            transition: all 0.3s;
-        }
-
-        #result:empty::before {
-            content: '📋 এখানে রোগ বিশ্লেষণ/প্রম্পট দেখাবে...';
-            color: #a0aec0;
-            font-style: italic;
-        }
-
-        #result h5 {
-            color: #00b8a9;
-            font-size: 16px;
-            margin-bottom: 12px;
-        }
-
-        #result p {
-            margin-bottom: 6px;
-            padding: 4px 0;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-
-        #result p strong {
-            color: #2d3748;
-            min-width: 140px;
-            display: inline-block;
-        }
-
-        .footer-note {
-            text-align: center;
-            padding-top: 20px;
-            margin-top: 20px;
-            border-top: 2px solid #e2e8f0;
-            font-size: 13px;
-            color: #a0aec0;
-        }
-
-        @media (max-width: 700px) {
-            .container-custom {
-                padding: 16px;
-            }
-
-            .page-header h1 {
-                font-size: 22px;
-            }
-
-            .section h3 {
-                font-size: 16px;
-                padding: 10px 14px;
-            }
-
-            .checkbox-group {
-                padding: 12px 14px;
-                gap: 4px 10px;
-            }
-
-            .checkbox-group label {
-                font-size: 13px;
-            }
-
-            .btn {
-                padding: 6px 10px;
-                font-size: 11px;
-            }
-
-            .button-group {
-                gap: 6px;
-            }
-
-            #result p strong {
-                min-width: 100px;
-                display: inline;
-            }
-        }
-    </style>
+    <!-- কমন স্টাইল -->
+    <link rel="stylesheet" href="assets/snippets/common-style.css">
 </head>
 <body class="bg-gradient-to-br from-teal-50 to-cyan-50 min-h-screen flex flex-col">
 
@@ -401,426 +52,499 @@
 
             <!-- পেজ হেডার -->
             <div class="page-header">
-                <h1>  মেয়েলি সব সমস্যার কেসটেকিং </h1>
+                <h1>🌿 মেয়েলি সব সমস্যার কেসটেকিং</h1>
                 <p>রোগীর সম্পূর্ণ লক্ষণ সংগ্রহ ও AI-সহায়তা বিশ্লেষণ</p>
             </div>
 
             <!-- ===== ফর্ম ===== -->
             <form id="symptomForm">
 
+                <div id="section-1-to-2-container"></div>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        fetch('assets/snippets/section-1-to-2.html')
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error('স্নিপেট ফাইলটি খুঁজে পাওয়া যায়নি (404)');
+                                }
+                                return response.text();
+                            })
+                            .then(htmlData => {
+                                const container = document.getElementById('section-1-to-2-container');
+                                if (container) {
+                                    container.innerHTML = htmlData;
+                                    console.log('✅ Section 1 to 2 সফলভাবে লোড হয়েছে!');
+
+                                    container.querySelectorAll('.checkbox-group').forEach(group => {
+                                        group.style.display = 'none';
+                                        group.classList.remove('open');
+                                    });
+                                }
+                            })
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                    });
+                </script>
+
+
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>১. রোগের বর্ণনা ও রোগের কারণ</span>
+                        <span>৩. সাদা স্রাব (Leucorrhea) এর রঙ ও সাধারণ অবস্থা</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <textarea name="diseaseDescription" style="width: 100%; min-height: 100px; padding: 10px; margin-top: 5px; box-sizing: border-box;"></textarea>
+                        <h4 class="sub-heading">স্রাবের রঙ</h4>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের রঙ কালো"> স্রাবের রঙ কালো</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের রঙ লাল"> স্রাবের রঙ লাল</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের রঙ নীল"> স্রাবের রঙ নীল</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের রঙ বাদামী"> স্রাবের রঙ বাদামী</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের রঙ ছাই রঙ"> স্রাবের রঙ ছাই রঙ</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের রঙ সবুজাভ"> স্রাবের রঙ সবুজাভ</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের রঙ সাদা"> স্রাবের রঙ সাদা</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের রঙ হলুদ"> স্রাবের রঙ হলুদ</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের রঙ গোলাপি"> স্রাবের রঙ গোলাপি</label>
+                        <h4 class="sub-heading">স্রাবের প্রকৃতি</h4>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার মোটা ঘন"> স্রাবের আকার মোটা ঘন</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার পাতলা পানির মতো"> স্রাবের আকার পাতলা পানির মতো</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার স্বচ্ছ"> স্রাবের আকার স্বচ্ছ</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার চটচটে আঠালো টানলে লম্বা হয়"> স্রাবের আকার চটচটে আঠালো টানলে লম্বা হয়</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার দলা দলা"> স্রাবের আকার দলা দলা</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার জেলির মতো থকথকে"> স্রাবের আকার জেলির মতো থকথকে</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার কাঁচা গোশতের মতো"> স্রাবের আকার কাঁচা গোশতের মতো</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার দুধের মতো দেখতে"> স্রাবের আকার দুধের মতো দেখতে</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার পুঁজের মতো"> স্রাবের আকার পুঁজের মতো</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার রক্তযুক্ত"> স্রাবের আকার রক্তযুক্ত</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার আঠা সিদ্ধ করলে যেমন হয় তেমন"> স্রাবের আকার আঠা সিদ্ধ করলে যেমন হয় তেমন</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার মাসিকের মতো"> স্রাবের আকার মাসিকের মতো</label>
+                        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার ফেনাযুক্ত"> স্রাবের আকার ফেনাযুক্ত</label>
                     </div>
                 </div>
 
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>২.রোগ শুরুর সময়কাল</span>
+                        <span>৪. সাদা স্রাব (Leucorrhea) শুরুর সময় ও বের হওয়ার গতি</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <label><input name="startedWhen" type="checkbox" value="১-৩ দিন"> ১-৩ দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="৪-২১দিন"> ৪-২১দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="১৫দিন-১মাস"> ১৫দিন-১মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="১মাস-৩মাস"> ১মাস-৩মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="অনেক পুরাতন"> অনেক পুরাতন</label>
-                        <label><input name="startedWhen" type="checkbox" value="হঠাৎ শুরু"> হঠাৎ শুরু</label>
-                        <label><input name="startedWhen" type="checkbox" value="ধীরে শুরু"> ধীরে শুরু</label><br>
-                        <label><input name="startedWhen" type="checkbox" value="গ্রীষ্মে শুরু"> গ্রীষ্মে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বর্ষায় শুরু"> বর্ষায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="শীতে শুরু"> শীতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="শরতে শুরু"> শরতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="হেমন্তে শুরু"> হেমন্তে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সকালে শুরু"> সকালে</label>
-                        <label><input name="startedWhen" type="checkbox" value="দুপুরে শুরু"> দুপুরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বিকেলে শুরু"> বিকেলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সন্ধ্যায় শুরু"> সন্ধ্যায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="মধ্যরাতে শুরু"> মধ্যরাতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ভোরে শুরু"> ভোরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুম থেকে উঠলে শুরু"> ঘুম থেকে উঠলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুমাতে গেলে শুরু"> ঘুমাতে গেলে</label>
+                        <h4 class="sub-heading">দিনের সময় অনুযায়ী স্রাব শুরু হয়</h4>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় সকালে"> স্রাব শুরু হয় সকালে</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় বিকেলে"> স্রাব শুরু হয় বিকেলে</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় সন্ধ্যায়"> স্রাব শুরু হয় সন্ধ্যায়</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় রাতে"> স্রাব শুরু হয় রাতে</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় শুধুমাত্র দিনের সময়"> স্রাব শুরু হয় শুধুমাত্র দিনের সময়</label>
+                        <h4 class="sub-heading">মাসিকের সাথে সম্পর্ক</h4>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় মাসিকের আগে"> স্রাব শুরু হয় মাসিকের আগে</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় মাসিকের সময়"> স্রাব শুরু হয় মাসিকের সময়</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় মাসিকের পরে"> স্রাব শুরু হয় মাসিকের পরে</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় দুই মাসিকের মাঝে"> স্রাব শুরু হয় দুই মাসিকের মাঝে</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় মাসিকের পরিবর্তে"> স্রাব শুরু হয় মাসিকের পরিবর্তে</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় গর্ভকালে"> স্রাব শুরু হয় গর্ভকালে</label>
+                        <h4 class="sub-heading">অবস্থা ও কাজ অনুযায়ী স্রাব শুরু হয়</h4>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় যৌন উত্তেজনা হতে"> স্রাব শুরু হয় যৌন উত্তেজনা হতে</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় সহবাসের পরে"> স্রাব শুরু হয় সহবাসের পরে</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় বসে থাকলে"> স্রাব শুরু হয় বসে থাকলে</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় দাঁড়ালে"> স্রাব শুরু হয় দাঁড়ালে</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় শয়ন করলে"> স্রাব শুরু হয় শয়ন করলে</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় পায়খানার পরে"> স্রাব শুরু হয় পায়খানার পরে</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় পরিশ্রমের সময় শুধু"> স্রাব শুরু হয় পরিশ্রমের সময় শুধু</label>
+                        <h4 class="sub-heading">স্রাবের বের হওয়ার গতি ও স্থায়িত্ব</h4>
+                        <label><input type="checkbox" name="symptom2" value="বের হওয়ার গতি বেগে নির্গত হয়"> বের হওয়ার গতি বেগে নির্গত হয়</label>
+                        <label><input type="checkbox" name="symptom2" value="বের হওয়ার গতি থেমে থেমে বের হয়"> বের হওয়ার গতি থেমে থেমে বের হয়</label>
+                        <label><input type="checkbox" name="symptom2" value="বের হওয়ার গতি অনেকক্ষণ যাবত বের হয়"> বের হওয়ার গতি অনেকক্ষণ যাবত বের হয়</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব দীর্ঘকাল স্থায়ী"> স্রাব দীর্ঘকাল স্থায়ী</label>
+                        <label><input type="checkbox" name="symptom2" value="স্রাব বারবার আসে"> স্রাব বারবার আসে</label>
                     </div>
                 </div>
 
-               <div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৩. সাদা স্রাব (Leucorrhea) এর রঙ ও সাধারণ অবস্থা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <p>স্রাবের রঙ</p>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের রং কালো"> স্রাবের রং কালো</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের রং লাল"> স্রাবের রং লাল</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের রং নীল"> স্রাবের রং নীল</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের রং বাদামী"> স্রাবের রং বাদামী</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের রং ছাই রঙ"> স্রাবের রং ছাই রঙ</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের রং সবুজাভ"> স্রাবের রং সবুজাভ</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের রং সাদা"> স্রাবের রং সাদা</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের রং হলুদ"> স্রাবের রং হলুদ</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৫. সাদা স্রাব (Leucorrhea) অসুবিধা ও অস্বস্তির লক্ষণসমূহ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">স্রাবের গন্ধ ও জ্বালা</h4>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব গরম"> স্রাব গরম</label>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব জ্বালাময়"> স্রাব জ্বালাময়</label>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব দুর্গন্ধযুক্ত"> স্রাব দুর্গন্ধযুক্ত</label>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব মাছের গন্ধযুক্ত"> স্রাব মাছের গন্ধযুক্ত</label>
+                        <label><input type="checkbox" name="symptom3" value="স্রাবের সাথে যৌনাঙ্গে চুলকানি"> স্রাবের সাথে যৌনাঙ্গে চুলকানি</label>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব যোনিতে জ্বালাপোড়া"> স্রাব যোনিতে জ্বালাপোড়া</label>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব ব্যথা/আঁচড় সৃষ্টি করে"> স্রাব ব্যথা/আঁচড় সৃষ্টি করে</label>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব ত্বক ঘষে বা ক্ষত করে"> স্রাব ত্বক ঘষে বা ক্ষত করে</label>
+                        <h4 class="sub-heading">পরিমাণ ও অবরোধ</h4>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব অবরুদ্ধ হয়"> স্রাব অবরুদ্ধ হয়</label>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব যোনি ও মলদ্বার থেকে প্রচুর আসে"> স্রাব যোনি ও মলদ্বার থেকে প্রচুর আসে</label>
+                        <h4 class="sub-heading">স্রাবের সাথে অন্য লক্ষণ</h4>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব কোমর ব্যথা সহ"> স্রাব কোমর ব্যথা সহ</label>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব দুর্বলতা সহ"> স্রাব দুর্বলতা সহ</label>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব মাথাব্যথা সহ"> স্রাব মাথাব্যথা সহ</label>
+                        <label><input type="checkbox" name="symptom3" value="স্রাবের সাথে জ্বর"> স্রাবের সাথে জ্বর</label>
+                        <label><input type="checkbox" name="symptom3" value="তলপেটে ব্যথাসহ স্রাব"> তলপেটে ব্যথাসহ স্রাব</label>
+                        <h4 class="sub-heading">বয়স অনুযায়ী</h4>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব শিশুদের"> স্রাব শিশুদের</label>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব ছোট বালিকাদের"> স্রাব ছোট বালিকাদের</label>
+                        <label><input type="checkbox" name="symptom3" value="স্রাব নবজাতকের"> স্রাব নবজাতকের</label>
+                    </div>
+                </div>
 
-        <p>স্রাবের প্রকৃতি</p>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার মোটা ঘন"> স্রাবের আকার মোটা ঘন</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার পাতলা পানির মত"> স্রাবের আকার পাতলা পানির মত</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার স্বচ্ছ"> স্রাবের আকার স্বচ্ছ</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার চটচটে আঠাল টানলে লম্বা হয়"> স্রাবের আকার চটচটে আঠাল টানলে লম্বা হয়</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার দলা দলা"> স্রাবের আকার দলা দলা</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার জেলির মত থকথকে"> স্রাবের আকার জেলির মত থকথকে</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার কাঁচা গোশতের মত"> স্রাবের আকার কাঁচা গোশতের মত</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার দুধের মত দেখতে"> স্রাবের আকার দুধের মত দেখতে</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার পুজের মত"> স্রাবের আকার পুজের মত</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার রক্ত যুক্ত"> স্রাবের আকার রক্ত যুক্ত</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার আঠা সিদ্ধ করলে যেমন হয় তেমন"> স্রাবের আকার আঠা সিদ্ধ করলে যেমন হয় তেমন</label>
-        <label><input type="checkbox" name="symptom1" value="স্রাবের আকার মাসিকের মত"> স্রাবের আকার মাসিকের মত</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৬. ঋতুস্রাব (Menstruation) এর বিশৃঙ্খলাসমূহ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">স্বাভাবিক ও অনিয়ম</h4>
+                        <label><input type="checkbox" name="symptom6" value="ঋতুস্রাব স্বাভাবিক"> ঋতুস্রাব স্বাভাবিক</label>
+                        <label><input type="checkbox" name="symptom6" value="ঋতুস্রাবে বিশৃঙ্খলা"> ঋতুস্রাবে বিশৃঙ্খলা</label>
+                        <label><input type="checkbox" name="symptom6" value="মাসিক অনিয়মিত"> মাসিক অনিয়মিত</label>
+                        <label><input type="checkbox" name="symptom6" value="মাসিকের তারিখ পিছিয়ে যায়"> মাসিকের তারিখ পিছিয়ে যায়</label>
+                        <label><input type="checkbox" name="symptom6" value="মাসিকের তারিখ এগিয়ে আসে"> মাসিকের তারিখ এগিয়ে আসে</label>
+                        <h4 class="sub-heading">মাসিক বন্ধ</h4>
+                        <label><input type="checkbox" name="symptom6" value="আমেনোরিয়া (Amenorrhea)"> সম্পূর্ণভাবে ঋতুস্রাব বন্ধ হয়ে যাওয়া (আমেনোরিয়া)</label>
+                        <label><input type="checkbox" name="symptom6" value="সেকেন্ডারি আমেনোরিয়া (Secondary Amenorrhea)"> পূর্বে ঋতুস্রাব শুরু হয়েছিল কিন্তু ৩ থেকে ৬ মাস বা তার বেশি সময় বন্ধ আছে</label>
+                        <label><input type="checkbox" name="symptom6" value="প্রাইমারি আমেনোরিয়া (Primary Amenorrhea)"> কিশোরীর এখনও ঋতুস্রাব শুরু না হওয়া, ১৬ বছর বয়স পর্যন্ত</label>
+                        <h4 class="sub-heading">চক্রের ব্যবধান</h4>
+                        <label><input type="checkbox" name="symptom6" value="অলিগোমেনোরিয়া (Oligomenorrhea)"> অনেক দিন পর পর মাসিক হয়, মাসিক চক্র দীর্ঘ হওয়া</label>
+                        <label><input type="checkbox" name="symptom6" value="পলিমেনোরিয়া (Polymenorrhea)"> মাসিক ঘন ঘন হয়, চক্র ২১ দিনের কম সময়ে হয়</label>
+                        <h4 class="sub-heading">পরিমাণ ও স্থায়িত্ব</h4>
+                        <label><input type="checkbox" name="symptom6" value="হাইপোমেনোরিয়া (Hypomenorrhea)"> পরিমাণে সামান্য রজস্রাব</label>
+                        <label><input type="checkbox" name="symptom6" value="পরিমাণে প্রচুর রজস্রাব"> পরিমাণে প্রচুর রজস্রাব</label>
+                        <label><input type="checkbox" name="symptom6" value="শর্ট মেন্সট্রুয়াল পিরিয়ড (Short Menstrual Period)"> রজস্রাব অল্প সময় বা অল্প দিন ধরে চলে</label>
+                        <label><input type="checkbox" name="symptom6" value="মেনোরেজিয়া (Menorrhagia)"> রজস্রাব দীর্ঘদিন ধরে চলে এবং অতিরিক্ত রক্তপাত হয়</label>
+                        <h4 class="sub-heading">চক্রের বাইরে রক্তপাত</h4>
+                        <label><input type="checkbox" name="symptom6" value="মেট্রোরেজিয়া (Metrorrhagia)"> মাসিক চক্রের বাইরে অনিয়মিতভাবে জরায়ু থেকে রক্তপাত</label>
+                    </div>
+                </div>
 
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৪. সাদা স্রাব (Leucorrhea) শুরুর সময় ও বের হওয়ার গতি</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <p>স্রাব শুরু হয় কোন সময়?</p>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় সকালে"> স্রাব শুরু হয় সকালে</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় বিকালে"> স্রাব শুরু হয় বিকালে</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় সন্ধ্যায়"> স্রাব শুরু হয় সন্ধ্যায়</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় রাতে"> স্রাব শুরু হয় রাতে</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় শুধু মাত্র দিনের সময়"> স্রাব শুরু হয় শুধু মাত্র দিনের সময়</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় যৌন উত্তেজনা হতে"> স্রাব শুরু হয় যৌন উত্তেজনা হতে</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় সহবাস এর পরে"> স্রাব শুরু হয় সহবাস এর পরে</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় মাসিক এর আগে"> স্রাব শুরু হয় মাসিক এর আগে</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় মাসিক এর পরে"> স্রাব শুরু হয় মাসিক এর পরে</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় মাসিক এর সময়"> স্রাব শুরু হয় মাসিক এর সময়</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় দুই মাসিক এর মাঝে"> স্রাব শুরু হয় দুই মাসিক এর মাঝে</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় মাসিক এর পরিবর্তে"> স্রাব শুরু হয় মাসিক এর পরিবর্তে</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় গর্ভ কালে"> স্রাব শুরু হয় গর্ভ কালে</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় বসে থাকলে"> স্রাব শুরু হয় বসে থাকলে</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় দাড়ালে"> স্রাব শুরু হয় দাড়ালে</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় পায়খানা এর পরে"> স্রাব শুরু হয় পায়খানা এর পরে</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় পরিশ্রমের সময় শুধু"> স্রাব শুরু হয় পরিশ্রমের সময় শুধু</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব শুরু হয় শয়ন করলে"> স্রাব শুরু হয় শয়ন করলে</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৭. ঋতুস্রাব (Menstruation) এর রঙ, প্রকৃতি, বেগ ও অনুভূতি</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ঋতুস্রাবের রঙ</h4>
+                        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাবের রঙ কালো"> ঋতুস্রাবের রঙ কালো</label>
+                        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাবের রঙ উজ্জ্বল লাল"> ঋতুস্রাবের রঙ উজ্জ্বল লাল</label>
+                        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাবের রঙ বাদামী"> ঋতুস্রাবের রঙ বাদামী</label>
+                        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাবের রঙ সবুজ"> ঋতুস্রাবের রঙ সবুজ</label>
+                        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাবের রঙ ফ্যাকাসে"> ঋতুস্রাবের রঙ ফ্যাকাসে</label>
+                        <h4 class="sub-heading">ঋতুস্রাবের প্রকৃতি</h4>
+                        <label><input type="checkbox" name="symptom4" value="স্রাবগুলি মোটা ঘন"> স্রাবগুলি মোটা ঘন</label>
+                        <label><input type="checkbox" name="symptom4" value="স্রাবগুলি পাতলা"> স্রাবগুলি পাতলা</label>
+                        <label><input type="checkbox" name="symptom4" value="স্রাবগুলি চাপ চাপ"> স্রাবগুলি চাপ চাপ</label>
+                        <label><input type="checkbox" name="symptom4" value="স্রাবগুলি রক্তযুক্ত"> স্রাবগুলি রক্তযুক্ত</label>
+                        <label><input type="checkbox" name="symptom4" value="স্রাবগুলি তরল রক্ত চাপ চাপ থাকে"> স্রাবগুলি তরল রক্ত চাপ চাপ থাকে</label>
+                        <label><input type="checkbox" name="symptom4" value="স্রাবগুলি ঝিল্লিযুক্ত"> স্রাবগুলি ঝিল্লিযুক্ত</label>
+                        <label><input type="checkbox" name="symptom4" value="স্রাবগুলি চটচটে"> স্রাবগুলি চটচটে</label>
+                        <label><input type="checkbox" name="symptom4" value="স্রাবগুলি বিকৃত হয়"> স্রাবগুলি বিকৃত হয়</label>
+                        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাব দুর্গন্ধযুক্ত"> ঋতুস্রাব দুর্গন্ধযুক্ত</label>
+                        <h4 class="sub-heading">ঋতুস্রাবের বেগ ও অনুভূতি</h4>
+                        <label><input type="checkbox" name="symptom4" value="স্রাব ঘুমকালে বেগে বের হয়"> স্রাব ঘুমকালে বেগে বের হয়</label>
+                        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাব হবে এমন অনুভূতি হয়"> ঋতুস্রাব হবে এমন অনুভূতি হয়</label>
+                        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাবের সময় ভারবোধ হয়"> ঋতুস্রাবের সময় ভারবোধ হয়</label>
+                        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাব চলাকালে গরম লাগে"> ঋতুস্রাব চলাকালে গরম লাগে</label>
+                        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাব চলাকালে উত্তাপের ঝলকা আসে"> ঋতুস্রাব চলাকালে উত্তাপের ঝলকা আসে</label>
+                        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাব চলাকালে চেহারা পরিবর্তন হয়"> ঋতুস্রাব চলাকালে চেহারা পরিবর্তন হয়</label>
+                        <label><input type="checkbox" name="symptom4" value="স্রাব হঠাৎ করে একটানা বের হয়"> স্রাব হঠাৎ করে একটানা বের হয়</label>
+                        <label><input type="checkbox" name="symptom4" value="স্রাব থেমে থেমে হয়"> স্রাব থেমে থেমে হয়</label>
+                    </div>
+                </div>
 
-        <p>স্রাবের বের হওয়ার গতি ও স্থায়িত্ব</p>
-        <label><input type="checkbox" name="symptom2" value="বের হওয়ার গতি বেগে নির্গত হয়"> বের হওয়ার গতি বেগে নির্গত হয়</label>
-        <label><input type="checkbox" name="symptom2" value="বের হওয়ার গতি থেমে থেমে বের হয়"> বের হওয়ার গতি থেমে থেমে বের হয়</label>
-        <label><input type="checkbox" name="symptom2" value="বের হওয়ার গতি অনেক্ষন যাবত বের হয়"> বের হওয়ার গতি অনেক্ষন যাবত বের হয়</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব দীর্ঘকাল স্থায়ী"> স্রাব দীর্ঘকাল স্থায়ী</label>
-        <label><input type="checkbox" name="symptom2" value="স্রাব বার বার আসে"> স্রাব বার বার আসে</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৮. ঋতুস্রাব (Menstruation) এর বেদনা সংক্রান্ত অনুভূতি</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ব্যথার ধরন</h4>
+                        <label><input type="checkbox" name="symptom5" value="কাটার মতো বেদনা"> কাটার মতো বেদনা</label>
+                        <label><input type="checkbox" name="symptom5" value="চিমটি দেয়ার মতো বেদনা"> চিমটি দেয়ার মতো বেদনা</label>
+                        <label><input type="checkbox" name="symptom5" value="ছিঁড়ে যাওয়ার মতো বেদনা"> ছিঁড়ে যাওয়ার মতো বেদনা</label>
+                        <label><input type="checkbox" name="symptom5" value="হাড় ছিদ্র করার মতো বেদনা"> হাড় ছিদ্র করার মতো বেদনা</label>
+                        <label><input type="checkbox" name="symptom5" value="হানতে থাকার মতো বেদনা"> হানতে থাকার মতো বেদনা</label>
+                        <label><input type="checkbox" name="symptom5" value="হুল বিদ্ধের মতো বেদনা"> হুল বিদ্ধের মতো বেদনা</label>
+                        <label><input type="checkbox" name="symptom5" value="টেনে ধরার মতো বেদনা"> টেনে ধরার মতো বেদনা</label>
+                        <label><input type="checkbox" name="symptom5" value="খিল ধরা বা ঠোস লাগে এমন বেদনা"> খিল ধরা বা ঠোস লাগে এমন বেদনা</label>
+                        <label><input type="checkbox" name="symptom5" value="প্রসবের মতো বেদনা"> প্রসবের মতো বেদনা</label>
+                        <h4 class="sub-heading">ব্যথার সাথে মাসিকের সম্পর্ক</h4>
+                        <label><input type="checkbox" name="symptom5" value="ব্যথা হয় মাসিকের পূর্বে"> ব্যথা হয় মাসিকের পূর্বে</label>
+                        <label><input type="checkbox" name="symptom5" value="ব্যথা হয় মাসিকের সময়ে"> ব্যথা হয় মাসিকের সময়ে</label>
+                        <label><input type="checkbox" name="symptom5" value="ব্যথা হয় মাসিকের পরে"> ব্যথা হয় মাসিকের পরে</label>
+                        <label><input type="checkbox" name="symptom5" value="ব্যথা আসে আকস্মিকভাবে"> ব্যথা আসে আকস্মিকভাবে</label>
+                        <h4 class="sub-heading">ব্যথা ব্যতীত অন্যান্য অস্বস্তি ও প্রদাহ</h4>
+                        <label><input type="checkbox" name="symptom5" value="প্রদাহ হয় মাসিকের সময়ে"> প্রদাহ হয় মাসিকের সময়ে</label>
+                        <label><input type="checkbox" name="symptom5" value="প্রদাহ হয় ঠান্ডা পানিতে ধোয়ার পরে"> প্রদাহ হয় ঠান্ডা পানিতে ধোয়ার পরে</label>
+                        <label><input type="checkbox" name="symptom5" value="কোমলতা প্রদাহ"> কোমলতা প্রদাহ</label>
+                        <label><input type="checkbox" name="symptom5" value="প্রদাহ হয় হাঁটলে"> প্রদাহ হয় হাঁটলে</label>
+                        <h4 class="sub-heading">ব্যথার বিস্তৃতি বা সঞ্চরণ</h4>
+                        <label><input type="checkbox" name="symptom5" value="ব্যথা প্রসারিত হয়"> ব্যথা প্রসারিত হয়</label>
+                        <label><input type="checkbox" name="symptom5" value="ব্যথা প্রসারিত হয় মলদ্বার পর্যন্ত"> ব্যথা প্রসারিত হয় মলদ্বার পর্যন্ত</label>
+                        <label><input type="checkbox" name="symptom5" value="ব্যথা প্রসারিত হয় ডান থেকে বামে"> ব্যথা প্রসারিত হয় ডান থেকে বামে</label>
+                        <label><input type="checkbox" name="symptom5" value="ব্যথা প্রসারিত হয় উরু পর্যন্ত"> ব্যথা প্রসারিত হয় উরু পর্যন্ত</label>
+                        <label><input type="checkbox" name="symptom5" value="ব্যথা প্রসারিত হয় পিঠ ও পাছা পর্যন্ত"> ব্যথা প্রসারিত হয় পিঠ ও পাছা পর্যন্ত</label>
+                        <h4 class="sub-heading">বাদক বেদনা (Dysmenorrhea)</h4>
+                        <label><input type="checkbox" name="symptom5" value="বাদক বেদনা স্রাবের পরে"> বাদক বেদনা স্রাবের পরে</label>
+                        <label><input type="checkbox" name="symptom5" value="বাদক বেদনা স্রাবের অনুপস্থিতকালে"> বাদক বেদনা স্রাবের অনুপস্থিতকালে</label>
+                        <label><input type="checkbox" name="symptom5" value="বাদক বেদনা পেট কামড়াকামড়িযুক্ত"> বাদক বেদনা পেট কামড়াকামড়িযুক্ত</label>
+                        <h4 class="sub-heading">সহগামী অন্যান্য লক্ষণ</h4>
+                        <label><input type="checkbox" name="symptom5" value="বমি বমি ভাব"> বমি বমি ভাব</label>
+                        <label><input type="checkbox" name="symptom5" value="বমি হয়"> বমি হয়</label>
+                        <label><input type="checkbox" name="symptom5" value="মাথাব্যথা"> মাথাব্যথা</label>
+                        <label><input type="checkbox" name="symptom5" value="কোমরে ব্যথা"> কোমরে ব্যথা</label>
+                        <label><input type="checkbox" name="symptom5" value="স্তনে ব্যথা"> স্তনে ব্যথা</label>
+                        <label><input type="checkbox" name="symptom5" value="ত্বকে ব্রণ বা র্যাশ"> ত্বকে ব্রণ বা র্যাশ</label>
+                        <label><input type="checkbox" name="symptom5" value="অতিরিক্ত ক্লান্তি বা অবসাদ"> অতিরিক্ত ক্লান্তি বা অবসাদ</label>
+                        <label><input type="checkbox" name="symptom5" value="মেজাজের ওঠানামা"> মেজাজের ওঠানামা</label>
+                    </div>
+                </div>
 
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৫. সাদা স্রাব (Leucorrhea) অসুবিধা ও অস্বস্তির লক্ষণসমূহ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="symptom3" value="স্রাব গরম"> স্রাব গরম</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব অবরুদ্ধ হয়"> স্রাব অবরুদ্ধ হয়</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব যোনী ও মলদার থেকে প্রচুর আসে"> স্রাব যোনী ও মলদার থেকে প্রচুর আসে</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব জ্বালাময়"> স্রাব জ্বালাময়</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব দুর্গন্ধযুক্ত"> স্রাব দুর্গন্ধযুক্ত</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব মাছের গন্ধযুক্ত"> স্রাব মাছের গন্ধযুক্ত</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাবের সাথে যৌনাঙ্গে চুলকানি"> স্রাবের সাথে যৌনাঙ্গে চুলকানি</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব যোনিতে জ্বালাপোড়া"> স্রাব যোনিতে জ্বালাপোড়া</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব ব্যথা/আঁচড় সৃষ্টি করে"> স্রাব ব্যথা/আঁচড় সৃষ্টি করে</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব ত্বক ঘষে বা ক্ষত করে"> স্রাব ত্বক ঘষে বা ক্ষত করে</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব কোমর ব্যথা সহ"> স্রাব কোমর ব্যথা সহ</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব দুর্বলতা সহ"> স্রাব দুর্বলতা সহ</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব মাথাব্যথা সহ"> স্রাব মাথাব্যথা সহ</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব শিশুদের"> স্রাব শিশুদের</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব ছোট বালিকাদের"> স্রাব ছোট বালিকাদের</label>
-        <label><input type="checkbox" name="symptom3" value="স্রাব নবজাতকের"> স্রাব নবজাতকের</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৯. ঋতুস্রাব (Menstruation) এর শুরু, বন্ধ ও বৃদ্ধি সংক্রান্ত লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">রক্তস্রাব কখন বা কোন ঘটনার পরে শুরু হয়</h4>
+                        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় দুই মাসিকের মাঝের সময়ে"> রক্তস্রাব শুরু হয় দুই মাসিকের মাঝের সময়ে</label>
+                        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় রাগের পরে"> রক্তস্রাব শুরু হয় রাগের পরে</label>
+                        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় বয়ঃসন্ধিকালে"> রক্তস্রাব শুরু হয় বয়ঃসন্ধিকালে</label>
+                        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় সহবাসের পরে"> রক্তস্রাব শুরু হয় সহবাসের পরে</label>
+                        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় আবেগ উত্তেজনা থেকে"> রক্তস্রাব শুরু হয় আবেগ উত্তেজনা থেকে</label>
+                        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় পরিশ্রমের পরে"> রক্তস্রাব শুরু হয় পরিশ্রমের পরে</label>
+                        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় একপ্রকার টিউমার থেকে"> রক্তস্রাব শুরু হয় একপ্রকার টিউমার থেকে</label>
+                        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় ভয় পাওয়ার পরে"> রক্তস্রাব শুরু হয় ভয় পাওয়ার পরে</label>
+                        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় শক্ত পায়খানা করার ফলে"> রক্তস্রাব শুরু হয় শক্ত পায়খানা করার ফলে</label>
+                        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় শিশুদের দুধ খাওয়ানোর ফলে"> রক্তস্রাব শুরু হয় শিশুদের দুধ খাওয়ানোর ফলে</label>
+                        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় হঠাৎ"> রক্তস্রাব শুরু হয় হঠাৎ</label>
+                        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় গরম পানিতে গোসলের পরে"> রক্তস্রাব শুরু হয় গরম পানিতে গোসলের পরে</label>
+                        <h4 class="sub-heading">ঋতুস্রাবের বৃদ্ধি হয় কখন</h4>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে যায় শয়ন করলে"> ঋতুস্রাব বেড়ে যায় শয়ন করলে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে যায় মানসিক পরিশ্রমে"> ঋতুস্রাব বেড়ে যায় মানসিক পরিশ্রমে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে যায় বসে থাকলে"> ঋতুস্রাব বেড়ে যায় বসে থাকলে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে যায় দাঁড়িয়ে থাকলে"> ঋতুস্রাব বেড়ে যায় দাঁড়িয়ে থাকলে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে যায় চলাচলে"> ঋতুস্রাব বেড়ে যায় চলাচলে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে যায় পায়খানার সময়"> ঋতুস্রাব বেড়ে যায় পায়খানার সময়</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে যায় রাতে"> ঋতুস্রাব বেড়ে যায় রাতে</label>
+                        <h4 class="sub-heading">স্রাব বন্ধের মানসিক কারণ</h4>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ রাগ হতে"> ঋতুস্রাব বন্ধ রাগ হতে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ মন কষ্ট থেকে"> ঋতুস্রাব বন্ধ মন কষ্ট থেকে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ আবেগ থেকে"> ঋতুস্রাব বন্ধ আবেগ থেকে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ ভয় হতে"> ঋতুস্রাব বন্ধ ভয় হতে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ শোক হতে"> ঋতুস্রাব বন্ধ শোক হতে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ প্রেমে হতাশ হয়ে"> ঋতুস্রাব বন্ধ প্রেমে হতাশ হয়ে</label>
+                        <h4 class="sub-heading">স্রাব বন্ধের ঠান্ডা ও পানির কারণ</h4>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ গোসল করার পরে"> ঋতুস্রাব বন্ধ গোসল করার পরে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ ঠান্ডা গোসল থেকে"> ঋতুস্রাব বন্ধ ঠান্ডা গোসল থেকে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ ঠান্ডা হতে"> ঋতুস্রাব বন্ধ ঠান্ডা হতে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ ঠান্ডা পানি হাতে লাগিয়ে"> ঋতুস্রাব বন্ধ ঠান্ডা পানি হাতে লাগিয়ে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ পানিতে কাজ করার ফলে"> ঋতুস্রাব বন্ধ পানিতে কাজ করার ফলে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ ভেজার কারণে"> ঋতুস্রাব বন্ধ ভেজার কারণে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ স্যাঁতসেঁতে স্থানে বাস করা হতে"> ঋতুস্রাব বন্ধ স্যাঁতসেঁতে স্থানে বাস করা হতে</label>
+                        <h4 class="sub-heading">স্রাব বন্ধের অন্য কারণ</h4>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ উত্তপ্ত হওয়ার পরে"> ঋতুস্রাব বন্ধ উত্তপ্ত হওয়ার পরে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ শীত শীত লাগে"> ঋতুস্রাব বন্ধ শীত শীত লাগে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ পরিশ্রমের কারণে"> ঋতুস্রাব বন্ধ পরিশ্রমের কারণে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ বিদেশ থেকে আগত লোকের"> ঋতুস্রাব বন্ধ বিদেশ থেকে আগত লোকের</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ মেদবহুল মেয়েলোকের"> ঋতুস্রাব বন্ধ মেদবহুল মেয়েলোকের</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ ঝড়বজ্রপাত থেকে"> ঋতুস্রাব বন্ধ ঝড়বজ্রপাত থেকে</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ বাদকযুক্ত মাসিক বন্ধ"> ঋতুস্রাব বন্ধ বাদকযুক্ত মাসিক বন্ধ</label>
+                        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ মাসিক বন্ধের অনুভূতি শুধু"> ঋতুস্রাব বন্ধ মাসিক বন্ধের অনুভূতি শুধু</label>
+                    </div>
+                </div>
 
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৬. ঋতুস্রাব (Menstruation) এর বিশৃঙ্খলাসমূহ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="symptom6" value="ঋতুস্রাব স্বাভাবিক"> ঋতুস্রাব স্বাভাবিক</label>
-        <label><input type="checkbox" name="symptom6" value="ঋতুস্রাব এ বিশৃংখলা"> ঋতুস্রাব এ বিশৃঙ্খলা</label>
-        <label><input type="checkbox" name="symptom6" value="আমেনোরিয়া (Amenorrhea)"> সম্পূর্ণভাবে ঋতুস্রাব বন্ধ হয়ে যাওয়া (Primary/General)</label>
-        <label><input type="checkbox" name="symptom6" value="সেকেন্ডারি আমেনোরিয়া (Secondary Amenorrhea)"> পূর্বে ঋতুস্রাব শুরু হয়েছিল কিন্তু ৩–৬ মাস বা তার বেশি সময় বন্ধ আছে</label>
-        <label><input type="checkbox" name="symptom6" value="অলিগোমেনোরিয়া (Oligomenorrhea)"> অনেক দিন পর পর মাসিক হয় (মাসিক চক্র দীর্ঘ হওয়া)</label>
-        <label><input type="checkbox" name="symptom6" value="পলিমেনোরিয়া (Polymenorrhea)"> মাসিক ঘন ঘন হয় (চক্র ২১ দিনের কম সময়ে হয়)</label>
-        <label><input type="checkbox" name="symptom6" value="হাইপোমেনোরিয়া (Hypomenorrhea)"> পরিমাণে সামান্য রজস্রাব</label>
-        <label><input type="checkbox" name="symptom6" value="পরিমানে প্রচুর রজস্রাব"> পরিমাণে প্রচুর রজস্রাব</label>
-        <label><input type="checkbox" name="symptom6" value="শার্ট মেন্সট্রুয়াল পিরিয়ড (Short Menstrual Period)"> রজস্রাব অল্প সময় বা অল্প দিন ধরে চলে</label>
-        <label><input type="checkbox" name="symptom6" value="মেনোরেজিয়া (Menorrhagia)"> রজস্রাব দীর্ঘদিন ধরে চলে এবং অতিরিক্ত রক্তপাত হয়</label>
-        <label><input type="checkbox" name="symptom6" value="মেট্রোরেজিয়া (Metrorrhagia)"> মাসিক চক্রের বাইরে অনিয়মিতভাবে জরায়ু থেকে রক্তপাত</label>
-        <label><input type="checkbox" name="symptom6" value="প্রাইমারি আমেনোরিয়া (Primary Amenorrhea)"> কিশোরীর এখনও ঋতুস্রাব শুরু না হওয়া (১৬ বছর বয়স পর্যন্ত)</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১০. রোগীর যৌনতা সংক্রান্ত লক্ষণসমূহ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">সহবাসে মানসিক অবস্থা ও তৃপ্তি</h4>
+                        <label><input type="checkbox" name="symptom8" value="সহবাসে বিতৃষ্ণা"> সহবাসে বিতৃষ্ণা</label>
+                        <label><input type="checkbox" name="symptom8" value="সহবাসে আনন্দ নেই"> সহবাসে আনন্দ নেই</label>
+                        <label><input type="checkbox" name="symptom8" value="সহবাসে পূর্ণ তৃপ্তি হয় না"> সহবাসে পূর্ণ তৃপ্তি হয় না</label>
+                        <label><input type="checkbox" name="symptom8" value="সহবাসে পূর্ণ তৃপ্তি হয়"> সহবাসে পূর্ণ তৃপ্তি হয়</label>
+                        <label><input type="checkbox" name="symptom8" value="সহবাসে পূর্ণ তৃপ্তি সহজে হয়"> সহবাসে পূর্ণ তৃপ্তি সহজে হয়</label>
+                        <label><input type="checkbox" name="symptom8" value="সহবাসে পূর্ণ তৃপ্তি দেরিতে হয়"> সহবাসে পূর্ণ তৃপ্তি দেরিতে হয়</label>
+                        <label><input type="checkbox" name="symptom8" value="সহবাসে আনন্দ বৃদ্ধি পায়"> সহবাসে আনন্দ বৃদ্ধি পায়</label>
+                        <h4 class="sub-heading">সহবাসকালীন শারীরিক অনুভূতি ও কষ্ট</h4>
+                        <label><input type="checkbox" name="symptom8" value="সহবাস ব্যথাকর"> সহবাস ব্যথাকর</label>
+                        <label><input type="checkbox" name="symptom8" value="সহবাসে ব্যথার সাথে পূর্ণ তৃপ্তি হয়"> সহবাসে ব্যথার সাথে পূর্ণ তৃপ্তি হয়</label>
+                        <label><input type="checkbox" name="symptom8" value="সহবাসের সময় যোনি অনুভূতিহীন"> সহবাসের সময় যোনি অনুভূতিহীন</label>
+                        <label><input type="checkbox" name="symptom8" value="যৌন উত্তেজনাকালে ঝিমঝিম করে"> যৌন উত্তেজনাকালে ঝিমঝিম করে</label>
+                        <h4 class="sub-heading">যৌন ইচ্ছা বৃদ্ধি</h4>
+                        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা বৃদ্ধি পায়"> যৌন ইচ্ছা বৃদ্ধি পায়</label>
+                        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা সকালে বিছানায় বৃদ্ধি পায়"> যৌন ইচ্ছা সকালে বিছানায় বৃদ্ধি পায়</label>
+                        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা বিকালে বৃদ্ধি পায়"> যৌন ইচ্ছা বিকালে বৃদ্ধি পায়</label>
+                        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা রাতে বৃদ্ধি পায়"> যৌন ইচ্ছা রাতে বৃদ্ধি পায়</label>
+                        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা শয়নকালে বৃদ্ধি পায়"> যৌন ইচ্ছা শয়নকালে বৃদ্ধি পায়</label>
+                        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা মাথাব্যথার সময় বৃদ্ধি পায়"> যৌন ইচ্ছা মাথাব্যথার সময় বৃদ্ধি পায়</label>
+                        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা মাসিককালে বৃদ্ধি পায়"> যৌন ইচ্ছা মাসিককালে বৃদ্ধি পায়</label>
+                        <label><input type="checkbox" name="symptom8" value="গর্ভাবস্থায় যৌন ইচ্ছা বৃদ্ধি পায়"> গর্ভাবস্থায় যৌন ইচ্ছা বৃদ্ধি পায়</label>
+                        <label><input type="checkbox" name="symptom8" value="বয়স্ক মেয়েদের যৌন ইচ্ছা বৃদ্ধি পায়"> বয়স্ক মেয়েদের যৌন ইচ্ছা বৃদ্ধি পায়</label>
+                        <label><input type="checkbox" name="symptom8" value="হস্তমৈথুনের ইচ্ছা হয়"> হস্তমৈথুনের ইচ্ছা হয়</label>
+                        <h4 class="sub-heading">যৌন ইচ্ছা হ্রাস</h4>
+                        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা কমে গেছে"> যৌন ইচ্ছা কমে গেছে</label>
+                        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা একেবারে নেই"> যৌন ইচ্ছা একেবারে নেই</label>
+                        <h4 class="sub-heading">অন্য লক্ষণ</h4>
+                        <label><input type="checkbox" name="symptom8" value="মাসিক ছাড়া অন্য সময় রক্তস্রাব হয়"> মাসিক ছাড়া অন্য সময় রক্তস্রাব হয়</label>
+                    </div>
+                </div>
 
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৭. ঋতুস্রাব (Menstruation) এর রঙ, প্রকৃতি, বেগ ও অনুভূতি</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <p>ঋতুস্রাবের রঙ</p>
-        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাবের রঙ কালো"> ঋতুস্রাবের রঙ কালো</label>
-        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাবের রঙ উজ্জ্বল লাল"> ঋতুস্রাবের রঙ উজ্জ্বল লাল</label>
-        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাবের রঙ বাদামী"> ঋতুস্রাবের রঙ বাদামী</label>
-        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাবের রঙ সবুজ"> ঋতুস্রাবের রঙ সবুজ</label>
-        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাবের রঙ ফ্যাকাসে"> ঋতুস্রাবের রঙ ফ্যাকাসে</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১১. বুকের দুধ বৃদ্ধি, হ্রাস ও শিশু দুধ খাওয়া সংক্রান্ত লক্ষণসমূহ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">বুকের দুধের পরিবর্তন ও অবস্থা</h4>
+                        <label><input type="checkbox" name="symptom9" value="বুকের দুধ বৃদ্ধি পায়"> বুকের দুধ বৃদ্ধি পায়</label>
+                        <label><input type="checkbox" name="symptom9" value="বুকের দুধ দ্রুত বৃদ্ধি পায়"> বুকের দুধ দ্রুত বৃদ্ধি পায়</label>
+                        <label><input type="checkbox" name="symptom9" value="বুকের দুধ অসমমাত্রায় বৃদ্ধি"> বুকের দুধ অসমমাত্রায় বৃদ্ধি</label>
+                        <label><input type="checkbox" name="symptom9" value="বুক ফোলাভাব"> বুক ফোলাভাব</label>
+                        <label><input type="checkbox" name="symptom9" value="বুকে চাপ বা ভার বোধ"> বুকে চাপ বা ভার বোধ</label>
+                        <label><input type="checkbox" name="symptom9" value="বুকের দুধ হ্রাস পায়"> বুকের দুধ হ্রাস পায়</label>
+                        <label><input type="checkbox" name="symptom9" value="বুকের দুধ হঠাৎ কমে যায়"> বুকের দুধ হঠাৎ কমে যায়</label>
+                        <label><input type="checkbox" name="symptom9" value="বুকের দুধে সংক্রমণ"> বুকের দুধে সংক্রমণ</label>
+                        <label><input type="checkbox" name="symptom9" value="বুকের দুধে ব্যথা হয়"> বুকের দুধে ব্যথা হয়</label>
+                        <label><input type="checkbox" name="symptom9" value="বুকের দুধ ফাঁপা বা স্ফীত হয়"> বুকের দুধ ফাঁপা বা স্ফীত হয়</label>
+                        <label><input type="checkbox" name="symptom9" value="বুকের দুধে গুল্ম বা টিউমার অনুভূত হয়"> বুকের দুধে গুল্ম বা টিউমার অনুভূত হয়</label>
+                        <label><input type="checkbox" name="symptom9" value="দুধ খাওয়ানোর সময় স্তনে ব্যথা"> দুধ খাওয়ানোর সময় স্তনে ব্যথা</label>
+                        <h4 class="sub-heading">শিশু দুধ খাওয়ার সময় লক্ষণসমূহ</h4>
+                        <label><input type="checkbox" name="symptom9" value="শিশু দুধ খেতে অস্বীকার করে"> শিশু দুধ খেতে অস্বীকার করে</label>
+                        <label><input type="checkbox" name="symptom9" value="শিশুর মুখে দুধ আটকে যায়"> শিশুর মুখে দুধ আটকে যায়</label>
+                        <label><input type="checkbox" name="symptom9" value="শিশু দুধ খাওয়ার সময় কাঁদে"> শিশু দুধ খাওয়ার সময় কাঁদে</label>
+                        <label><input type="checkbox" name="symptom9" value="শিশুর ওজন কমে যাচ্ছে"> শিশুর ওজন কমে যাচ্ছে</label>
+                        <label><input type="checkbox" name="symptom9" value="শিশুর দুধ পান করার পর জ্বর হয়"> শিশুর দুধ পান করার পর জ্বর হয়</label>
+                        <label><input type="checkbox" name="symptom9" value="শিশু দুধ খাওয়ার সময় শ্বাসকষ্ট পায়"> শিশু দুধ খাওয়ার সময় শ্বাসকষ্ট পায়</label>
+                        <label><input type="checkbox" name="symptom9" value="শিশু দুধ খেতে ক্লান্ত বা দুর্বল হয়"> শিশু দুধ খেতে ক্লান্ত বা দুর্বল হয়</label>
+                    </div>
+                </div>
 
-        <p>ঋতুস্রাবের প্রকৃতি</p>
-        <label><input type="checkbox" name="symptom4" value="স্রাব গুলি মোটা ঘন"> স্রাব গুলি মোটা ঘন</label>
-        <label><input type="checkbox" name="symptom4" value="স্রাব গুলি পাতলা"> স্রাব গুলি পাতলা</label>
-        <label><input type="checkbox" name="symptom4" value="স্রাব গুলি চাপ চাপ"> স্রাব গুলি চাপ চাপ</label>
-        <label><input type="checkbox" name="symptom4" value="স্রাব গুলি রক্ত যুক্ত"> -স্রাব গুলি রক্ত যুক্ত</label>
-        <label><input type="checkbox" name="symptom4" value="স্রাব গুলি তরল রক্ত চাপ চাপ থাকে"> স্রাব গুলি তরল রক্ত চাপ চাপ থাকে</label>
-        <label><input type="checkbox" name="symptom4" value="স্রাব গুলি ঝিল্লি যুক্ত"> স্রাব গুলি ঝিল্লি যুক্ত</label>
-        <label><input type="checkbox" name="symptom4" value="স্রাব গুলি চটচটে"> স্রাব গুলি চটচটে</label>
-        <label><input type="checkbox" name="symptom4" value="স্রাব গুলি স্রাব বিকৃত হয়"> স্রাব গুলি স্রাব বিকৃত হয়</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১২. স্তনের সমস্যাযুক্ত লক্ষণসমূহ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">স্তনে ব্যথা</h4>
+                        <label><input type="checkbox" name="symptom19" value="স্তনে সাধারণ ব্যথা"> স্তনে সাধারণ ব্যথা</label>
+                        <label><input type="checkbox" name="symptom19" value="মাসিকের আগে স্তনে ব্যথা"> মাসিকের আগে স্তনে ব্যথা</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনে টান লাগা বা টানটান ভাব"> স্তনে টান লাগা বা টানটান ভাব</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তন নরম ও সংবেদনশীল"> স্তন নরম ও সংবেদনশীল</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনে পোড়ানির মতো ব্যথা"> স্তনে পোড়ানির মতো ব্যথা</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনে কুঁচকে ধরা ব্যথা"> স্তনে কুঁচকে ধরা ব্যথা</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনবৃন্তে ব্যথা"> স্তনবৃন্তে ব্যথা</label>
+                        <h4 class="sub-heading">স্তন ফুলে যাওয়া</h4>
+                        <label><input type="checkbox" name="symptom19" value="এক/দুই স্তনই ফুলে গেছে"> এক/দুই স্তনই ফুলে গেছে</label>
+                        <label><input type="checkbox" name="symptom19" value="মাসিকের সময় ফুলে যাওয়া"> মাসিকের সময় ফুলে যাওয়া</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনে গরম ও ফোলা ভাব"> স্তনে গরম ও ফোলা ভাব</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনবৃন্তের আশপাশে ফোলা"> স্তনবৃন্তের আশপাশে ফোলা</label>
+                        <h4 class="sub-heading">স্তন থেকে নিঃসরণ</h4>
+                        <label><input type="checkbox" name="symptom19" value="দুধ বের হওয়া (ল্যাকটেশন)"> দুধ বের হওয়া (ল্যাকটেশন)</label>
+                        <label><input type="checkbox" name="symptom19" value="পুঁজ / হলুদ রঙের নিঃসরণ"> পুঁজ / হলুদ রঙের নিঃসরণ</label>
+                        <label><input type="checkbox" name="symptom19" value="রক্তমিশ্রিত নিঃসরণ"> রক্তমিশ্রিত নিঃসরণ</label>
+                        <label><input type="checkbox" name="symptom19" value="পানি পানি তরল বের হওয়া"> পানি পানি তরল বের হওয়া</label>
+                        <label><input type="checkbox" name="symptom19" value="নিঃসরণ স্তনবৃন্ত দিয়ে"> নিঃসরণ স্তনবৃন্ত দিয়ে</label>
+                        <h4 class="sub-heading">স্তনে গুটি, চাকা ও টিউমার</h4>
+                        <label><input type="checkbox" name="symptom19" value="শক্ত চাকা"> শক্ত চাকা</label>
+                        <label><input type="checkbox" name="symptom19" value="নরম বা কষ্টকর গুটি"> নরম বা কষ্টকর গুটি</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনে টিউমার"> স্তনে টিউমার</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনের চাকা যা ছুঁলেই ব্যথা হয়"> স্তনের চাকা যা ছুঁলেই ব্যথা হয়</label>
+                        <label><input type="checkbox" name="symptom19" value="চাকা ধীরে ধীরে বড় হচ্ছে"> চাকা ধীরে ধীরে বড় হচ্ছে</label>
+                        <label><input type="checkbox" name="symptom19" value="চাকার চারপাশে ত্বক টানটান"> চাকার চারপাশে ত্বক টানটান</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনের একপাশ ভারী বা শক্ত অনুভব"> স্তনের একপাশ ভারী বা শক্ত অনুভব</label>
+                        <label><input type="checkbox" name="symptom19" value="চাকা নড়াচড়া করে না"> চাকা নড়াচড়া করে না</label>
+                        <h4 class="sub-heading">স্তনবৃন্তের সমস্যা ও ফাটল</h4>
+                        <label><input type="checkbox" name="symptom19" value="স্তনবৃন্তে ফাটল"> স্তনবৃন্তে ফাটল</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনবৃন্তে রক্ত পড়া"> স্তনবৃন্তে রক্ত পড়া</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনবৃন্ত ঢুকে যাওয়া"> স্তনবৃন্ত ঢুকে যাওয়া</label>
+                        <h4 class="sub-heading">অন্যান্য সাধারণ ও জটিল লক্ষণ</h4>
+                        <label><input type="checkbox" name="symptom19" value="স্তনে চুলকানি"> স্তনে চুলকানি</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনে জ্বালাপোড়া"> স্তনে জ্বালাপোড়া</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তন ভারী ও শক্ত অনুভব হয়"> স্তন ভারী ও শক্ত অনুভব হয়</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনে ঠান্ডা অনুভব হয়"> স্তনে ঠান্ডা অনুভব হয়</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনে ফোঁড়া / আলসার"> স্তনে ফোঁড়া / আলসার</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনের আকার পরিবর্তন"> স্তনের আকার পরিবর্তন</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনের ত্বকে ডিম্পল"> স্তনের ত্বকে ডিম্পল</label>
+                        <label><input type="checkbox" name="symptom19" value="স্তনে চুলকানি বা ত্বক পুরু হয়ে যাওয়া"> স্তনে চুলকানি বা ত্বক পুরু হয়ে যাওয়া</label>
+                    </div>
+                </div>
 
-        <p>ঋতুস্রাবের বেগ ও অনুভূতি</p>
-        <label><input type="checkbox" name="symptom4" value="স্রাব ঘুম কালে বেগে বের হয়"> স্রাব ঘুম কালে বেগে বের হয়</label>
-        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাব হবে এমন অনুভুতি হয়"> ঋতুস্রাব হবে এমন অনুভূতি হয়</label>
-        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাবের সময় ভারবোধ হয়"> ঋতুস্রাবের সময় ভারবোধ হয়</label>
-        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাব চলা কালে গরম লাগে"> ঋতুস্রাব চলা কালে গরম লাগে</label>
-        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাব চলা কালে উত্তাপের ঝলকা আসে"> ঋতুস্রাব চলা কালে উত্তাপের ঝলকা আসে</label>
-        <label><input type="checkbox" name="symptom4" value="ঋতুস্রাব চলা কালে চেহারা পরিবর্তন হয়"> ঋতুস্রাব চলা কালে চেহারা পরিবর্তন হয়</label>
-        <label><input type="checkbox" name="symptom4" value="স্রাব হঠাৎ করে একটানা বের হয়"> স্রাব হঠাৎ করে একটানা বের হয়</label>
-        <label><input type="checkbox" name="symptom4" value="স্রাব থেমে থেমে হয়"> স্রাব থেমে থেমে হয়</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৩. জরায়ু ও ডিম্বাশয়ের সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">জরায়ু ও ডিম্বাশয়</h4>
+                        <label><input type="checkbox" name="female_uterus" value="জরায়ুতে টিউমার বা ফাইব্রয়েড"> জরায়ুতে টিউমার বা ফাইব্রয়েড</label>
+                        <label><input type="checkbox" name="female_uterus" value="ডিম্বাশয়ে সিস্ট"> ডিম্বাশয়ে সিস্ট</label>
+                        <label><input type="checkbox" name="female_uterus" value="জরায়ু নেমে আসা"> জরায়ু নেমে আসা</label>
+                        <h4 class="sub-heading">তলপেটের লক্ষণ</h4>
+                        <label><input type="checkbox" name="female_uterus" value="তলপেটে ভারী ভাব"> তলপেটে ভারী ভাব</label>
+                        <label><input type="checkbox" name="female_uterus" value="তলপেটে চাকা অনুভূত হয়"> তলপেটে চাকা অনুভূত হয়</label>
+                        <label><input type="checkbox" name="female_uterus" value="সহবাসে তলপেটে ব্যথা"> সহবাসে তলপেটে ব্যথা</label>
+                        <h4 class="sub-heading">প্রস্রাবের লক্ষণ</h4>
+                        <label><input type="checkbox" name="female_uterus" value="প্রস্রাবে জ্বালা"> প্রস্রাবে জ্বালা</label>
+                        <label><input type="checkbox" name="female_uterus" value="বারবার প্রস্রাবের বেগ"> বারবার প্রস্রাবের বেগ</label>
+                    </div>
+                </div>
 
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৮. ঋতুস্রাব (Menstruation) এর বেদনা সংক্রান্ত অনুভূতি</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <p>ব্যথার ধরন বা কষ্টটি কিরকম</p>
-        <label><input type="checkbox" name="symptom5" value="কাটার মত বেদনা"> কাটার মত বেদনা</label>
-        <label><input type="checkbox" name="symptom5" value="চিমটি দেয়ার মত বেদনা"> চিমটি দেয়ার মত বেদনা</label>
-        <label><input type="checkbox" name="symptom5" value="ছিড়ে যাওয়ার মত বেদনা"> ছিড়ে যাওয়ার মত বেদনা</label>
-        <label><input type="checkbox" name="symptom5" value="হার ছিদ্র করার মত বেদনা"> হাড় ছিদ্র করার মত বেদনা</label>
-        <label><input type="checkbox" name="symptom5" value="হানতে থাকার মত বেদনা"> হানতে থাকার মত বেদনা</label>
-        <label><input type="checkbox" name="symptom5" value="হুল বিদ্ধ এর মত বেদনা"> হুল বিদ্ধ এর মত বেদনা</label>
-        <label><input type="checkbox" name="symptom5" value="টেনে ধরার মত বেদনা"> টেনে ধরার মত বেদনা</label>
-        <label><input type="checkbox" name="symptom5" value="খিল ধরা বা ঠোস লাগে এমন বেদনা"> খিল ধরা বা ঠোস লাগে এমন বেদনা</label>
-        <label><input type="checkbox" name="symptom5" value="প্রসবের মত বেদনা"> প্রসবের মত বেদনা</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৪. গর্ভাবস্থা ও প্রসব পরবর্তী লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">গর্ভাবস্থা</h4>
+                        <label><input type="checkbox" name="female_pregnancy" value="গর্ভাবস্থায় বমি বমি ভাব"> গর্ভাবস্থায় বমি বমি ভাব</label>
+                        <label><input type="checkbox" name="female_pregnancy" value="গর্ভাবস্থায় রক্তপাত"> গর্ভাবস্থায় রক্তপাত</label>
+                        <h4 class="sub-heading">গর্ভপাত ও বন্ধ্যাত্ব</h4>
+                        <label><input type="checkbox" name="female_pregnancy" value="গর্ভপাতের ইতিহাস"> গর্ভপাতের ইতিহাস</label>
+                        <label><input type="checkbox" name="female_pregnancy" value="বারবার গর্ভপাত"> বারবার গর্ভপাত</label>
+                        <label><input type="checkbox" name="female_pregnancy" value="সন্তান হচ্ছে না"> সন্তান হচ্ছে না</label>
+                        <h4 class="sub-heading">প্রসবের পরে</h4>
+                        <label><input type="checkbox" name="female_pregnancy" value="প্রসবের পর স্রাব বেশি দিন ধরে চলে"> প্রসবের পর স্রাব বেশি দিন ধরে চলে</label>
+                        <label><input type="checkbox" name="female_pregnancy" value="প্রসবের পর দুর্বলতা"> প্রসবের পর দুর্বলতা</label>
+                        <label><input type="checkbox" name="female_pregnancy" value="সিজারের ইতিহাস"> সিজারের ইতিহাস</label>
+                    </div>
+                </div>
 
-        <p>ব্যথার সাথে মাসিকের সম্পর্ক</p>
-        <label><input type="checkbox" name="symptom5" value="ব্যাথা হয় মাসিক এর পরে"> ব্যথা হয় মাসিক এর পরে</label>
-        <label><input type="checkbox" name="symptom5" value="ব্যাথা হয় মাসিক এর পুর্বে"> ব্যথা হয় মাসিক এর পূর্বে</label>
-        <label><input type="checkbox" name="symptom5" value="ব্যাথা হয় মাসিক এর সময়ে"> ্বাথা হয় মাসিক এর সময়ে</label>
-        <label><input type="checkbox" name="symptom5" value="ব্যাথা আসে আকষ্মিক ভাবে"> ব্যথা আসে আকস্মিক ভাবে</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৫. সতর্ক লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">জরুরি লক্ষণ</h4>
+                        <label><input type="checkbox" name="female_warning" value="অতিরিক্ত রক্তপাত"> অতিরিক্ত রক্তপাত</label>
+                        <label><input type="checkbox" name="female_warning" value="রক্তপাতসহ মাথা ঘোরা বা অজ্ঞান ভাব"> রক্তপাতসহ মাথা ঘোরা বা অজ্ঞান ভাব</label>
+                        <label><input type="checkbox" name="female_warning" value="তলপেটে তীব্র ব্যথা"> তলপেটে তীব্র ব্যথা</label>
+                        <label><input type="checkbox" name="female_warning" value="জ্বরসহ দুর্গন্ধযুক্ত স্রাব"> জ্বরসহ দুর্গন্ধযুক্ত স্রাব</label>
+                        <label><input type="checkbox" name="female_warning" value="গর্ভাবস্থায় রক্তপাত হলে সতর্ক"> গর্ভাবস্থায় রক্তপাত হলে সতর্ক</label>
+                        <label><input type="checkbox" name="female_warning" value="স্তনের চাকা দ্রুত বড় হচ্ছে"> স্তনের চাকা দ্রুত বড় হচ্ছে</label>
+                        <label><input type="checkbox" name="female_warning" value="স্তনবৃন্ত দিয়ে রক্তমিশ্রিত নিঃসরণ"> স্তনবৃন্ত দিয়ে রক্তমিশ্রিত নিঃসরণ</label>
+                    </div>
+                </div>
 
-        <p>ব্যথা ব্যতীত অন্যান্য অস্বস্তি/প্রদাহ</p>
-        <label><input type="checkbox" name="symptom5" value="প্রদাহ হয় মাসিক এর সময়ে"> প্রদাহ হয় মাসিক এর সময়ে</label>
-        <label><input type="checkbox" name="symptom5" value="প্রদাহ হয় ঠান্ডা পানিতে ধোয়ার পরে"> প্রদাহ হয় ঠান্ডা পানিতে ধোয়ার পরে</label>
-        <label><input type="checkbox" name="symptom5" value="কোমলতা প্রদাহ"> কোমলতা প্রদাহ</label>
-        <label><input type="checkbox" name="symptom5" value="প্রদাহ হয় হাঁটলে"> প্রদাহ হয় হাঁটলে</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৬. সমস্যা যাতে কমে</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">যাতে আরাম পান</h4>
+                        <label><input type="checkbox" name="female_decrease" value="গরম সেঁক দিলে"> গরম সেঁক দিলে</label>
+                        <label><input type="checkbox" name="female_decrease" value="বিশ্রাম নিলে"> বিশ্রাম নিলে</label>
+                        <label><input type="checkbox" name="female_decrease" value="মাসিক শুরু হলে ব্যথা কমে"> মাসিক শুরু হলে ব্যথা কমে</label>
+                        <label><input type="checkbox" name="female_decrease" value="হাঁটাচলা করলে"> হাঁটাচলা করলে</label>
+                        <label><input type="checkbox" name="female_decrease" value="শুয়ে থাকলে"> শুয়ে থাকলে</label>
+                        <label><input type="checkbox" name="female_decrease" value="পেটে চাপ দিলে"> পেটে চাপ দিলে</label>
+                    </div>
+                </div>
 
-        <p>ব্যথার বিস্তৃতি বা সঞ্চরণ</p>
-        <label><input type="checkbox" name="symptom5" value="ব্যাথা প্রসারিত হয়"> ব্যথা প্রসারিত হয়</label>
-        <label><input type="checkbox" name="symptom5" value="ব্যাথা প্রসারিত হয় মলদ্বার পর্যন্ত"> ্বাথা প্রসারিত হয় মলদ্বার পর্যন্ত</label>
-        <label><input type="checkbox" name="symptom5" value="ব্যাথা প্রসারিত হয় ডান থেকে বামে"> ্বাথা প্রসারিত হয় ডান থেকে বামে</label>
-        <label><input type="checkbox" name="symptom5" value="ব্যাথা প্রসারিত হয় উরু পর্যন্ত"> ্বাথা প্রসারিত হয় উরু পর্যন্ত</label>
-        <label><input type="checkbox" name="symptom5" value="ব্যাথা প্রসারিত হয় পিঠ ও পাছা পর্যন্ত"> ্বাথা প্রসারিত হয় পিঠ ও পাছা পর্যন্ত</label>
-
-        <p>বাদক বেদনা (Dysmenorrhea)</p>
-        <label><input type="checkbox" name="symptom5" value="বাদক বেদনা স্রাব এর পরে"> বাদক বেদনা স্রাব এর পর</label>
-        <label><input type="checkbox" name="symptom5" value="বাদক বেদনা স্রাবের অনুপস্থিত কালে"> বাদক বেদনা স্রাবের অনুপস্থিত কালে</label>
-        <label><input type="checkbox" name="symptom5" value="বাদক বেদনা পেট কামরা কামরি যুক্ত"> বাদক বেদনা পেট কামড়াকামড়ি যুক্ত</label>
-
-        <p>সহগামী অন্যান্য লক্ষণ</p>
-        <label><input type="checkbox" name="symptom5" value="বমি বমি ভাব"> বমি বমি ভাব</label>
-        <label><input type="checkbox" name="symptom5" value="মাথাব্যথা"> মাথাব্যথা</label>
-        <label><input type="checkbox" name="symptom5" value="কোমরে ব্যথা"> কোমরে ব্যথা</label>
-        <label><input type="checkbox" name="symptom5" value="স্তনে ব্যথা"> স্তনে ব্যথা</label>
-        <label><input type="checkbox" name="symptom5" value="ত্বকে ব্রণ বা র‍্যাশ"> ত্বকে ব্রণ বা র‍্যাশ</label>
-        <label><input type="checkbox" name="symptom5" value="অতিরিক্ত ক্লান্তি বা অবসাদ"> অতিরিক্ত ক্লান্তি বা অবসাদ</label>
-        <label><input type="checkbox" name="symptom5" value="মেজাজের ওঠানামা"> মেজাজের ওঠানামা</label>
-    </div>
-</div>
-
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৯. ঋতুস্রাব (Menstruation) এর শুরু, বন্ধ ও বৃদ্ধি সংক্রান্ত লক্ষণ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <p>রক্তস্রাব কখন বা কোন ঘটনার পরে শুরু হয়?</p>
-        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় দুই মাসিকের মাঝের সময়ে"> রক্তস্রাব শুরু হয় দুই মাসিকের মাঝের সময়ে</label>
-        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় রাগের পরে"> রক্তস্রাব শুরু হয় রাগের পরে</label>
-        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় বয়সন্ধি কালে"> রক্তস্রাব শুরু হয় বয়সন্ধি কালে</label>
-        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় সহবাস এর পরে"> -রক্তস্রাব শুরু হয় সহবাস এর পরে</label>
-        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় আবেগ উত্তেজনা থেকে"> রক্তস্রাব শুরু হয় আবেগ উত্তেজনা থেকে</label>
-        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় পরিশ্রমের পরে"> রক্তস্রাব শুরু হয় পরিশ্রমের পরে</label>
-        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় একপ্রকার টিউমার থেকে"> -রক্তস্রাব শুরু হয় একপ্রকার টিউমার থেকে</label>
-        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় ভয় পাওয়ার পরে"> রক্তস্রাব শুরু হয় ভয় পাওয়ার পরে</label>
-        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় শক্ত পায়খানা করার ফলে"> রক্তস্রাব শুরু হয় শক্ত পায়খানা করার ফলে</label>
-        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় শিশুদের দুধ খাওয়ানোর ফলে"> রক্তস্রাব শুরু হয় শিশুদের দুধ খাওয়ানোর ফলে</label>
-        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় হঠাৎ"> রক্তস্রাব শুরু হয় হঠাৎ</label>
-        <label><input type="checkbox" name="symptom14" value="রক্তস্রাব শুরু হয় গরম পানিতে গোসলের পরে"> রক্তস্রাব শুরু হয় গরম পানিতে গোসলের পরে</label>
-
-        <p>ঋতুস্রাবের বৃদ্ধি হয় কখন?</p>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে যায় শয়ন করলে"> ঋতুস্রাব বেড়ে যায় শয়ন করলে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে যায় মানসিক পরিশ্রমে"> ঋতুস্রাব বেড়ে যায় মানসিক পরিশ্রমে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে যায় বসে থাকলে"> ঋতুস্রাব বেড়ে যায় বসে থাকলে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে যায় দাঁড়িয়ে থাকলে"> ঋতুস্রাব বেড়ে যায় দাঁড়িয়ে থাকলে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে চলাচলে"> ঋতুস্রাব বেড়ে যায় চলাচলে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে যায় পায়খানার সময়"> ঋতুস্রাব বেড়ে যায় পায়খানার সময়</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বেড়ে যায় রাতে"> ঋতুস্রাব বেড়ে যায় রাতে</label>
-
-        <p>ঠিক কি কারণে স্রাব বন্ধ হয়েছে (Suppression 原因)?</p>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ রাগ হতে"> ঋতুস্রাব বন্ধ রাগ হতে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ মন কষ্ট থেকে"> ঋতুস্রাব বন্ধ মন কষ্ট থেকে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ আবেগ থেকে"> ঋতুস্রাব বন্ধ আবেগ থেকে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ ভয় হতে"> ঋতুস্রাব বন্ধ ভয় হতে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ শোক হতে"> ঋতুস্রাব বন্ধ শোক হতে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ প্রেমে হতাশ হয়ে"> ঋতুস্রাব বন্ধ প্রেমে হতাশ হয়ে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ গোসল করার পরে"> ঋতুস্রাব বন্ধ গোসল করার পরে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ ঠান্ডা গোসল থেকে"> ঋতুস্রাব বন্ধ ঠান্ডা গোসল থেকে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ ঠান্ডা হতে"> ঋতুস্রাব বন্ধ ঠান্ডা হতে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ ঠান্ডা পানি হাতে লাগিয়ে"> ঋতুস্রাব বন্ধ ঠান্ডা পানি হাতে লাগিয়ে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ পানিতে কাজ করার ফলে"> ঋতুস্রাব বন্ধ পানিতে কাজ করার ফলে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ ভেজার কারণে"> ঋতুস্রাব বন্ধ ভেজার কারণে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ শ্যাত শ্যাতে স্থানে বাস করা হতে"> ঋতুস্রাব বন্ধ স্যাঁতসেঁতে স্থানে বাস করা হতে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ উত্তপ্ত হওয়ার পরে"> ঋতুস্রাব বন্ধ উত্তপ্ত হওয়ার পরে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ শীত শীত লাগে"> ঋতুস্রাব বন্ধ শীত শীত লাগে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ পরিশ্রমের কারণে"> ঋতুস্রাব বন্ধ পরিশ্রমের কারণে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ বিদেশ থেকে আগত লোকের"> ঋতুস্রাব বন্ধ বিদেশ থেকে আগত লোকের</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ মেদ বহুল মেয়ে লোকের"> ঋতুস্রাব বন্ধ মেদবহুল মেয়েলোকের</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ ঝড় বজ্র্য থেকে"> ঋতুস্রাব বন্ধ ঝড়-বজ্রপাত থেকে</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ বাদক যুক্ত মাসিক বন্ধ"> ঋতুস্রাব বন্ধ বাদক যুক্ত মাসিক বন্ধ</label>
-        <label><input type="checkbox" name="symptom14" value="ঋতুস্রাব বন্ধ মাসিক বন্ধ এর অনুভুতি শুধু"> ঋতুস্রাব বন্ধ মাসিক বন্ধ এর অনুভূতি শুধু</label>
-    </div>
-</div>
-
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>১০. রোগীর যৌনতা সংক্রান্ত লক্ষণসমূহ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <p>সহবাসে মানসিক অবস্থা ও তৃপ্তি</p>
-        <label><input type="checkbox" name="symptom8" value="সহবাসে বিতৃষ্ণা"> সহবাসে বিতৃষ্ণা</label>
-        <label><input type="checkbox" name="symptom8" value="सहबासे आनन्द नेइ"> সহবাসে আনন্দ নেই</label>
-        <label><input type="checkbox" name="symptom8" value="সহবাসে পূর্ণ তৃপ্তি হয় না"> সহবাসে পূর্ণ তৃপ্তি হয় না</label>
-        <label><input type="checkbox" name="symptom8" value="সহবাসে পূর্ণ তৃপ্তি হয়"> সহবাসে পূর্ণ তৃপ্তি হয়</label>
-        <label><input type="checkbox" name="symptom8" value="সহবাসে পূর্ণ তৃপ্তি সহজে হয়"> সহবাসে পূর্ণ তৃপ্তি সহজে হয়</label>
-        <label><input type="checkbox" name="symptom8" value="সহবাসে পূর্ণ তৃপ্তি দেরিতে হয়"> সহবাসে পূর্ণ তৃপ্তি দেরিতে হয়</label>
-        <label><input type="checkbox" name="symptom8" value="সহবাসে আনন্দ বৃদ্ধি পায়"> সহবাসে আনন্দ বৃদ্ধি পায়</label>
-
-        <p>সহবাসকালীন শারীরিক অনুভূতি ও কষ্ট</p>
-        <label><input type="checkbox" name="symptom8" value="সহবাস ব্যথাকর"> সহবাস ব্যথাকর</label>
-        <label><input type="checkbox" name="symptom8" value="সহবাসে ব্যথার সাথে পূর্ণ তৃপ্তি হয়"> সহবাসে ব্যথার সাথে পূর্ণ তৃপ্তি হয়</label>
-        <label><input type="checkbox" name="symptom8" value="সহবাসের সময় যোনী অনুভুতিহীন"> সহবাসের সময় যোনি অনুভূতিহীন</label>
-        <label><input type="checkbox" name="symptom8" value="যৌন উত্তেজনা কালে ঝিম ঝিম করে"> যৌন উত্তেজনা কালে ঝিমঝিম করে</label>
-
-        <p>যৌন ইচ্ছা সংক্রান্ত পরিবর্তন</p>
-        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা বৃদ্ধি পায়">  যৌন ইচ্ছা বৃদ্ধি পায়</label>
-        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা সকালে বিছানায় বৃদ্ধি পায়"> যৌন ইচ্ছা সকালে বিছানায় বৃদ্ধি পায়</label>
-        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা বিকালে বৃদ্ধি পায়"> যৌন ইচ্ছা বিকালে বৃদ্ধি পায়</label>
-        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা রাতে বৃদ্ধি পায়">  যৌন ইচ্ছা রাতে বৃদ্ধি পায়</label>
-        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা শয়নকালে বৃদ্ধি পায়"> যৌন ইচ্ছা শয়নকালে বৃদ্ধি পায়</label>
-        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা মাথা ব্যথার সময় বৃদ্ধি পায়"> যৌন ইচ্ছা মাথাব্যথার সময় বৃদ্ধি পায়</label>
-        <label><input type="checkbox" name="symptom8" value="যৌন ইচ্ছা মাসিক কালে বৃদ্ধি পায়"> যৌন ইচ্ছা মাসিককালে বৃদ্ধি পায়</label>
-        <label><input type="checkbox" name="symptom8" value="গর্ভাবস্থায় যৌন ইচ্ছা বৃদ্ধি পায়"> গর্ভাবস্থায় যৌন ইচ্ছা বৃদ্ধি পায়</label>
-        <label><input type="checkbox" name="symptom8" value="মাসিক ছাড়া অন্য সময় রক্তস্রাব হয়">  মাসিক ছাড়া অন্য সময় রক্তস্রাব হয়</label>
-        <label><input type="checkbox" name="symptom8" value="বয়স্ক মেয়েদের যৌন ইচ্ছা বৃদ্ধি পায়"> বয়স্ক মেয়েদের যৌন ইচ্ছা বৃদ্ধি পায়</label>
-        <label><input type="checkbox" name="symptom8" value="হস্ত মৌথুন এর ইচ্ছা হয়"> হস্তমৈথুনের ইচ্ছা হয়</label>
-    </div>
-</div>
-
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>১১. বুকের দুধ বৃদ্ধি, হ্রাস ও শিশু দুধ খাওয়া সংক্রান্ত লক্ষণসমূহ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <p>বুকের দুধের পরিবর্তন ও অবস্থা</p>
-        <label><input type="checkbox" name="symptom9" value="বুকের দুধ বৃদ্ধি পায়"> বুকের দুধ বৃদ্ধি পায়</label>
-        <label><input type="checkbox" name="symptom9" value="বুকের দুধ দ্রুত বৃদ্ধি পায়"> বুকের দুধ দ্রুত বৃদ্ধি পায়</label>
-        <label><input type="checkbox" name="symptom9" value="বুকের দুধ অসমমাত্রায় বৃদ্ধি"> বুকের দুধ অসমমাত্রায় বৃদ্ধি</label>
-        <label><input type="checkbox" name="symptom9" value="বুক ফোলাভাব"> বুক ফোলাভাব</label>
-        <label><input type="checkbox" name="symptom9" value="বুকে চাপ বা ভার বোধ"> বুকে চাপ বা ভার বোধ</label>
-        <label><input type="checkbox" name="symptom9" value="বুকের দুধ হ্রাস পায়"> বুকের দুধ হ্রাস পায়</label>
-        <label><input type="checkbox" name="symptom9" value="বুকের দুধ হঠাৎ কমে যায়"> বুকের দুধ হঠাৎ কমে যায়</label>
-        <label><input type="checkbox" name="symptom9" value="বুকের দুধে সংক্রমণ"> বুকের দুধে সংক্রমণ</label>
-        <label><input type="checkbox" name="symptom9" value="বুকের দুধে ব্যথা হয়"> বুকের দুধে ব্যথা হয়</label>
-        <label><input type="checkbox" name="symptom9" value="বুকের দুধ ফাঁপা বা স্ফীত হয়"> বুকের দুধ ফাঁপা বা স্ফীত হয়</label>
-        <label><input type="checkbox" name="symptom9" value="বুকের দুধে গুল্ম বা টিউমার অনুভূত হয়"> বুকের দুধে গুল্ম বা টিউমার অনুভূত হয়</label>
-
-        <p>শিশু দুধ খাওয়ার সময় লক্ষণসমূহ</p>
-        <label><input type="checkbox" name="symptom9" value="শিশু দুধ খেতে অস্বীকার করে">  শিশু দুধ খেতে অস্বীকার করে</label>
-        <label><input type="checkbox" name="symptom9" value="শিশুর মুখে দুধ আটকে যায়">  শিশুর মুখে দুধ আটকে যায়</label>
-        <label><input type="checkbox" name="symptom9" value="শিশু দুধ খাওয়ার সময় কাঁদে">  শিশু দুধ খাওয়ার সময় কাঁদে</label>
-        <label><input type="checkbox" name="symptom9" value="শিশুর ওজন কমে যাচ্ছে">  শিশুর ওজন কমে যাচ্ছে</label>
-        <label><input type="checkbox" name="symptom9" value="শিশুর দুধ পান করার পর জ্বর হয়">  শিশুর দুধ পান করার পর জ্বর হয়</label>
-        <label><input type="checkbox" name="symptom9" value="Break child_milk_difficulty">  শিশু দুধ খাওয়ার সময় শ্বাসকষ্ট পায়</label>
-        <label><input type="checkbox" name="symptom9" value="শিশু দুধ খেতে ক্লান্ত বা দুর্বল হয়">  শিশু দুধ খেতে ক্লান্ত বা দুর্বল হয়</label>
-    </div>
-</div>
-
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>১২. স্তনের সমস্যাযুক্ত লক্ষণসমূহ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <p>স্তনে ব্যথা</p>
-        <label><input type="checkbox" name="symptom19" value="স্তনে সাধারণ ব্যথা"> স্তনে সাধারণ ব্যথা</label>
-        <label><input type="checkbox" name="symptom19" value="মাসিকের আগে স্তনে ব্যথা"> মাসিকের আগে স্তনে ব্যথা</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনে টান লাগা বা টানটান ভাব"> স্তনে টান লাগা বা টানটান ভাব</label>
-        <label><input type="checkbox" name="symptom19" value="স্তন নরম ও সংবেদনশীল"> স্তন নরম ও সংবেদনশীল</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনে পুড়া ধরণের ব্যথা"> স্তনে পোড়ানির মত ব্যথা</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনে কুঁচকে ধরা ব্যথা"> স্তনে কুঁচকে ধরা ব্যথা</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনবৃন্তে ব্যথা"> স্তনবৃন্তে ব্যথা</label>
-
-        <p>স্তন ফুলে যাওয়া</p>
-        <label><input type="checkbox" name="symptom19" value="এক/দুই স্তনই ফুলে গেছে"> এক/দুই স্তনই ফুলে গেছে</label>
-        <label><input type="checkbox" name="symptom19" value="মাসিকের সময় ফুলে যাওয়া"> মাসিকের সময় ফুলে যাওয়া</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনে গরম ও ফোলা ভাব"> স্তনে গরম ও ফোলা ভাব</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনবৃন্তের আশপাশে ফোলা"> স্তনবৃন্তের আশপাশে ফোলা</label>
-
-        <p>স্তন থেকে নিঃসরণ (Discharge)</p>
-        <label><input type="checkbox" name="symptom19" value="দুধ বের হওয়া (ল্যাকটেশন)"> দুধ বের হওয়া (ল্যাকটেশন)</label>
-        <label><input type="checkbox" name="symptom19" value="পুঁজ / হলুদ রঙের নিঃসরণ"> পুঁজ / হলুদ রঙের নিঃসরণ</label>
-        <label><input type="checkbox" name="symptom19" value="রক্তমিশ্রিত নিঃসরণ"> রক্তমিশ্রিত নিঃসরণ</label>
-        <label><input type="checkbox" name="symptom19" value="পানি পানি তরল বের হওয়া"> পানি পানি তরল বের হওয়া</label>
-        <label><input type="checkbox" name="symptom19" value="নিঃসরণ স্তনবৃন্ত দিয়ে"> নিঃসরণ স্তনবৃন্ত দিয়ে</label>
-
-        <p>স্তনে গুটি / চাকা / টিউমার</p>
-        <label><input type="checkbox" name="symptom19" value="শক্ত চাকা"> শক্ত চাকা</label>
-        <label><input type="checkbox" name="symptom19" value="নরম বা কষ্টকর গুটি"> নরম বা কষ্টকর গুটি</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনে টিউমার"> স্তনে টিউমার</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনের চাকা যা ছুঁলেই ব্যথা হয়"> স্তনের চাকা যা ছুঁলেই ব্যথা হয়</label>
-        <label><input type="checkbox" name="symptom19" value="চাকা ধীরে ধীরে বড় হচ্ছে"> চাকা ধীরে ধীরে বড় হচ্ছে</label>
-        <label><input type="checkbox" name="symptom19" value="চাকার চারপাশে ত্বক টানটান"> চাকার চারপাশে ত্বক টানটান</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনের একপাশ ভারী বা শক্ত অনুভব"> স্তনের একপাশ ভারী বা শক্ত অনুভব</label>
-        <label><input type="checkbox" name="symptom19" value="চাকা নড়াচড়া করে না"> চাকা নড়াচড়া করে না</label>
-
-        <p>স্তনবৃন্তের সমস্যা ও ফাটল</p>
-        <label><input type="checkbox" name="symptom19" value="স্তনবৃন্তে ফাটল"> স্তনবৃন্তে ফাটল</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনবৃন্তে রক্ত পড়া"> স্তনবৃন্তে রক্ত পড়া</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনবৃন্ত ঢুকে যাওয়া"> স্তনবৃন্ত ঢুকে যাওয়া</label>
-
-        <p>অন্যান্য সাধারণ ও জটিল লক্ষণ (ক্যান্সার সন্দেহ সহ)</p>
-        <label><input type="checkbox" name="symptom19" value="স্তনে চুলকানি"> স্তনে চুলকানি</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনে জ্বালাপোড়া"> স্তনে জ্বালাপোড়া</label>
-        <label><input type="checkbox" name="symptom19" value="স্তন ভারী ও শক্ত অনুভব হয়"> স্তন ভারী ও শক্ত অনুভব হয়</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনে ঠান্ডা অনুভব হয়"> স্তনে ঠান্ডা অনুভব হয়</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনে ফোঁড়া / আলসার"> স্তনে ফোঁড়া / আলসার</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনের আকার পরিবর্তন"> স্তনের আকার পরিবর্তন</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনের ত্বকে ডিম্পল"> স্তনের ত্বকে ডিম্পল</label>
-        <label><input type="checkbox" name="symptom19" value="স্তনে চুলকানি বা ত্বক পুরু হয়ে যাওয়া"> স্তনে চুলকানি বা ত্বক পুরু হয়ে যাওয়া</label>
-    </div>
-</div>
+                <div id="section-30-container"><p style="padding:12px;color:#718096;">৩০ নম্বর লোড হচ্ছে...</p></div>
+                <script src="assets/js/section-30.js?v=2"></script>
 
                 <div id="additional-sections-container"></div>
 
@@ -847,7 +571,7 @@
                                     });
                                 }
                             })
-                            .catch(error => console.error('⚠️ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
                     });
                 </script>
 
@@ -941,3 +665,4 @@
 
 </body>
 </html>
+
