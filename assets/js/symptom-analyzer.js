@@ -33,6 +33,51 @@ function getCheckedValues(name) {
     return Array.from(checked).map(cb => cb.value).join(', ');
 }
 
+// ---------- পেজের নিজস্ব ৩-২৯ নম্বর শিরোনামের লক্ষণ নেওয়া ----------
+function getOwnSectionSymptoms(commonNames) {
+    const skipNames = new Set(commonNames.concat(['diseaseDescription', 'pationtinfo']));
+    let text = '';
+
+    document.querySelectorAll('#symptomForm .section').forEach(section => {
+        if (section.closest('#section30Modal') || section.closest('#section-30-container')) return;
+
+        const titleElement = section.querySelector('h3 span:first-child') || section.querySelector('h3');
+        if (!titleElement) return;
+
+        const rawTitle = titleElement.textContent.trim();
+        const englishTitle = rawTitle.replace(/[০-৯]/g, digit => '০১২৩৪৫৬৭৮৯'.indexOf(digit));
+        const match = englishTitle.match(/^\s*(\d+)\s*\./);
+        if (!match) return;
+
+        const sectionNumber = parseInt(match[1], 10);
+        if (sectionNumber < 3 || sectionNumber > 29) return;
+
+        const values = [];
+
+        section.querySelectorAll('input[type="checkbox"]:checked, input[type="radio"]:checked').forEach(field => {
+            if (!skipNames.has(field.name) && field.value) values.push(field.value);
+        });
+
+        section.querySelectorAll('textarea').forEach(field => {
+            if (!skipNames.has(field.name) && field.value.trim()) values.push(field.value.trim());
+        });
+
+        section.querySelectorAll('select').forEach(field => {
+            if (!skipNames.has(field.name) && field.value) {
+                const option = field.options[field.selectedIndex];
+                values.push(option ? option.textContent.trim() : field.value);
+            }
+        });
+
+        if (values.length) {
+            const label = rawTitle.replace(/^\s*[০-৯0-9]+\s*\.\s*/, '').trim();
+            text += label + ': ' + values.join(', ') + '\n';
+        }
+    });
+
+    return text;
+}
+
 // ---------- প্রম্পট জেনারেট ----------
 function generateSymptomPrompt() {
     const patientInfo = document.querySelector('textarea[name="pationtinfo"]')?.value || '';
@@ -75,10 +120,15 @@ function generateSymptomPrompt() {
         { name: 'body_type', label: 'লিঙ্গ, শারীরিক গঠন ও মায়াজম' }
     ];
 
+    const commonNames = checkboxNames.map(item => item.name);
+
     checkboxNames.forEach(item => {
         const values = getCheckedValues(item.name);
         if (values) {
             symptoms += `${item.label}: ${values}\n`;
+        }
+        if (item.name === 'startedWhen') {
+            symptoms += getOwnSectionSymptoms(commonNames);
         }
     });
 
