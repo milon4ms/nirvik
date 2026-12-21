@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> মুত্রনালীর সকল সমস্যার কেসটেকিং - নির্ভীক হোমিও</title>
+    <title>মূত্রনালীর সব সমস্যার কেসটেকিং - নির্ভীক হোমিও</title>
 
     <!-- ============================================================ -->
     <!-- অ্যাক্সেস কন্ট্রোল – শুধুমাত্র পেইড ইউজার প্রবেশ করতে পারবে     -->
@@ -37,358 +37,9 @@
             }
         }
     </script>
- 
-    <style>
-        body {
-            font-family: 'SolaimanLipi', system-ui, sans-serif;
-            -webkit-user-select: none;
-            /* Safari */
-            -moz-user-select: none;
-            /* Firefox */
-            -ms-user-select: none;
-            /* IE */
-            user-select: none;
-            /* Standard */
-        }
 
-        /* রেজাল্ট এলাকা কপি প্রটেক্ট */
-        #result {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        /* টেক্সট এরিয়া ও ইনপুট ফিল্ড - ইউজার যেন টাইপ করতে পারে */
-        textarea,
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
-            -webkit-user-select: text;
-            -moz-user-select: text;
-            -ms-user-select: text;
-            user-select: text;
-        }
-
-        /* চেকবক্স ও লেবেল - সিলেক্ট বন্ধ */
-        .checkbox-group label {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        .container-custom {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            padding: 30px;
-        }
-
-        .page-header {
-            text-align: center;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #e2e8f0;
-            margin-bottom: 25px;
-        }
-
-        .page-header h1 {
-            font-size: 28px;
-            color: #2d3748;
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .page-header p {
-            color: #718096;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        /* ===== সেকশন স্টাইল ===== */
-        .section {
-            background: #f7fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            margin-bottom: 16px;
-            overflow: hidden;
-            transition: all 0.2s;
-        }
-
-        .section:hover {
-            border-color: #00b8a9;
-        }
-
-        .section h3 {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-            font-size: 18px;
-            padding: 12px 18px;
-            cursor: pointer;
-            user-select: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.2s;
-        }
-
-        .section h3:hover {
-            background: linear-gradient(135deg, #00897b, #00695c);
-        }
-
-        .section h3 .arrow {
-            font-size: 12px;
-            transition: transform 0.3s;
-            display: inline-block;
-        }
-
-        .section h3 .arrow.open {
-            transform: rotate(180deg);
-        }
-
-        .checkbox-group {
-            padding: 16px 20px;
-            display: none;
-            flex-wrap: wrap;
-            gap: 8px 16px;
-            background: white;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .checkbox-group.open {
-            display: flex;
-        }
-
-        .checkbox-group label {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 14px;
-            color: #2d3748;
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 6px;
-            transition: background 0.15s;
-        }
-
-        .checkbox-group label:hover {
-            background: #edf2f7;
-        }
-
-        .checkbox-group input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: #00b8a9;
-            cursor: pointer;
-        }
-
-        .section-content {
-            display: none;
-        }
-
-        .section-content.open {
-            display: block;
-        }
-
-        textarea,
-        input[type="text"] {
-            width: 100%;
-            padding: 10px 14px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 15px;
-            font-family: inherit;
-            transition: border-color 0.2s;
-            background: white;
-            margin: 0;
-        }
-
-        textarea:focus,
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #00b8a9;
-            box-shadow: 0 0 0 3px rgba(0, 184, 169, 0.1);
-        }
-
-        .section textarea {
-            border: none;
-            border-radius: 0;
-            padding: 16px 20px;
-            background: #f7fafc;
-        }
-
-        .section textarea:focus {
-            background: white;
-            box-shadow: inset 0 0 0 2px #00b8a9;
-        }
-
-        /* ===== বাটন স্টাইল (JS তৈরি করবে) ===== */
-        .button-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 20px 0 10px;
-            padding: 16px 0;
-            border-top: 2px solid #e2e8f0;
-        }
-
-        .btn {
-            padding: 8px 14px;
-            font-size: 13px;
-            font-weight: 600;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            font-family: inherit;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-        }
-
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-        }
-
-        .btn-copy {
-            background: #718096;
-            color: white;
-        }
-
-        .btn-gemini {
-            background: #4285f4;
-            color: white;
-        }
-
-        .btn-chatgpt {
-            background: #10a37f;
-            color: white;
-        }
-
-        .btn-grok {
-            background: #000000;
-            color: white;
-        }
-
-        .btn-deepseek {
-            background: #4a6cf7;
-            color: white;
-        }
-
-        .btn-perplexity {
-            background: #1f2937;
-            color: white;
-        }
-
-        .btn-pink {
-            background: linear-gradient(135deg, #d53f8c, #b83280);
-            color: white;
-        }
-
-        .btn-sm {
-            padding: 6px 12px;
-            font-size: 12px;
-            border-radius: 6px;
-        }
-
-        #result {
-            background: #f7fafc;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 20px 24px;
-            min-height: 120px;
-            margin-top: 20px;
-            font-size: 15px;
-            line-height: 1.8;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            transition: all 0.3s;
-        }
-
-        #result:empty::before {
-            content: '📋 এখানে রোগ বিশ্লেষণ/প্রম্পট দেখাবে...';
-            color: #a0aec0;
-            font-style: italic;
-        }
-
-        #result h5 {
-            color: #00b8a9;
-            font-size: 16px;
-            margin-bottom: 12px;
-        }
-
-        #result p {
-            margin-bottom: 6px;
-            padding: 4px 0;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-
-        #result p strong {
-            color: #2d3748;
-            min-width: 140px;
-            display: inline-block;
-        }
-
-        .footer-note {
-            text-align: center;
-            padding-top: 20px;
-            margin-top: 20px;
-            border-top: 2px solid #e2e8f0;
-            font-size: 13px;
-            color: #a0aec0;
-        }
-
-        @media (max-width: 700px) {
-            .container-custom {
-                padding: 16px;
-            }
-
-            .page-header h1 {
-                font-size: 22px;
-            }
-
-            .section h3 {
-                font-size: 16px;
-                padding: 10px 14px;
-            }
-
-            .checkbox-group {
-                padding: 12px 14px;
-                gap: 4px 10px;
-            }
-
-            .checkbox-group label {
-                font-size: 13px;
-            }
-
-            .btn {
-                padding: 6px 10px;
-                font-size: 11px;
-            }
-
-            .button-group {
-                gap: 6px;
-            }
-
-            #result p strong {
-                min-width: 100px;
-                display: inline;
-            }
-        }
-    </style>
+    <!-- কমন স্টাইল -->
+    <link rel="stylesheet" href="assets/snippets/common-style.css">
 </head>
 <body class="bg-gradient-to-br from-teal-50 to-cyan-50 min-h-screen flex flex-col">
 
@@ -401,389 +52,654 @@
 
             <!-- পেজ হেডার -->
             <div class="page-header">
-                <h1> মুত্রনালীর সকল সমস্যার কেসটেকিং </h1>
+                <h1>🌿 মূত্রনালীর সব সমস্যার কেসটেকিং</h1>
                 <p>রোগীর সম্পূর্ণ লক্ষণ সংগ্রহ ও AI-সহায়তা বিশ্লেষণ</p>
             </div>
 
             <!-- ===== ফর্ম ===== -->
             <form id="symptomForm">
 
+                <div id="section-1-to-2-container"></div>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        fetch('assets/snippets/section-1-to-2.html')
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error('স্নিপেট ফাইলটি খুঁজে পাওয়া যায়নি (404)');
+                                }
+                                return response.text();
+                            })
+                            .then(htmlData => {
+                                const container = document.getElementById('section-1-to-2-container');
+                                if (container) {
+                                    container.innerHTML = htmlData;
+                                    console.log('✅ Section 1 to 2 সফলভাবে লোড হয়েছে!');
+
+                                    container.querySelectorAll('.checkbox-group').forEach(group => {
+                                        group.style.display = 'none';
+                                        group.classList.remove('open');
+                                    });
+                                }
+                            })
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                    });
+                </script>
+
+
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>১. রোগের বর্ণনা ও রোগের কারণ</span>
+                        <span>৩. প্রস্রাবের সময়কার কষ্ট</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <textarea name="diseaseDescription" style="width: 100%; min-height: 100px; padding: 10px; margin-top: 5px; box-sizing: border-box;"></textarea>
+                        <h4 class="sub-heading">ব্যথা ও জ্বালা</h4>
+                        <label><input type="checkbox" name="urination_pain" value="প্রস্রাবের সময় ব্যথা"> প্রস্রাবের সময় ব্যথা</label>
+                        <label><input type="checkbox" name="urination_pain" value="প্রস্রাবের আগে ব্যথা বাড়ে"> প্রস্রাবের আগে ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="urination_pain" value="প্রস্রাবের পরে ব্যথা বাড়ে"> প্রস্রাবের পরে ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="urination_pain" value="প্রস্রাবের সময় জ্বালা"> প্রস্রাবের সময় জ্বালা</label>
+                        <label><input type="checkbox" name="urination_pain" value="প্রস্রাবের শুরুতে জ্বালা"> প্রস্রাবের শুরুতে জ্বালা</label>
+                        <label><input type="checkbox" name="urination_pain" value="প্রস্রাবের শেষে জ্বালা"> প্রস্রাবের শেষে জ্বালা</label>
+                        <label><input type="checkbox" name="urination_pain" value="মূত্রনালীর মুখে জ্বালা"> মূত্রনালীর মুখে জ্বালা</label>
+                        <label><input type="checkbox" name="urination_pain" value="কাটার মতো ব্যথা"> কাটার মতো ব্যথা</label>
+                        <label><input type="checkbox" name="urination_pain" value="খোঁচা খোঁচা অনুভূতি"> খোঁচা খোঁচা অনুভূতি</label>
+                        <label><input type="checkbox" name="urination_pain" value="শূল ব্যথা"> শূল ব্যথা</label>
+                        <label><input type="checkbox" name="urination_pain" value="টান ধরা ব্যথা"> টান ধরা ব্যথা</label>
+                        <label><input type="checkbox" name="urination_pain" value="চাপ অনুভূতি"> চাপ অনুভূতি</label>
+                        <h4 class="sub-heading">অন্য অনুভূতি</h4>
+                        <label><input type="checkbox" name="urination_pain" value="মূত্রনালীতে চুলকানি"> মূত্রনালীতে চুলকানি</label>
+                        <label><input type="checkbox" name="urination_pain" value="প্রস্রাবের সময় কাঁপুনি"> প্রস্রাবের সময় কাঁপুনি</label>
+                        <label><input type="checkbox" name="urination_pain" value="খিঁচুনি"> খিঁচুনি</label>
+                        <label><input type="checkbox" name="urination_pain" value="প্রস্রাব গরম লাগে"> প্রস্রাব গরম লাগে</label>
+                        <label><input type="checkbox" name="urination_pain" value="ঠান্ডা ভাব"> ঠান্ডা ভাব</label>
+                        <label><input type="checkbox" name="urination_pain" value="ঝিনঝিন অনুভূতি"> ঝিনঝিন অনুভূতি</label>
+                        <label><input type="checkbox" name="urination_pain" value="প্রস্রাবের সময় উদ্বেগ"> প্রস্রাবের সময় উদ্বেগ</label>
+                        <label><input type="checkbox" name="urination_pain" value="প্রস্রাবের সময় টেনশন"> প্রস্রাবের সময় টেনশন</label>
+                        <label><input type="checkbox" name="urination_pain" value="প্রস্রাব করতে কষ্ট"> প্রস্রাব করতে কষ্ট</label>
+                        <label><input type="checkbox" name="urination_pain" value="প্রস্রাবের সময় অস্বস্তি"> প্রস্রাবের সময় অস্বস্তি</label>
+                        <label><input type="checkbox" name="urination_pain" value="অবশ ভাব"> অবশ ভাব</label>
+                        <label><input type="checkbox" name="urination_pain" value="শিশুরা প্রস্রাবের সময় কাঁদে"> শিশুরা প্রস্রাবের সময় কাঁদে</label>
+                        <label><input type="checkbox" name="urination_pain" value="শরীর দুর্বল ও ওজন কমে"> শরীর দুর্বল ও ওজন কমে</label>
+                        <h4 class="sub-heading">কোথায় ব্যথা</h4>
+                        <label><input type="checkbox" name="urination_pain" value="ব্যথা কুঁচকি বা লিঙ্গে ছড়িয়ে পড়ে"> ব্যথা কুঁচকি বা লিঙ্গে ছড়িয়ে পড়ে</label>
+                        <label><input type="checkbox" name="urination_pain" value="কিডনি অঞ্চলে ব্যথা"> কিডনি অঞ্চলে ব্যথা</label>
+                        <label><input type="checkbox" name="urination_pain" value="কিডনি থেকে নিচে টান ধরা ব্যথা"> কিডনি থেকে নিচে টান ধরা ব্যথা</label>
+                        <label><input type="checkbox" name="urination_pain" value="তলপেটে চাপ বা ভারী লাগে"> তলপেটে চাপ বা ভারী লাগে</label>
+                        <label><input type="checkbox" name="urination_pain" value="তলপেটে স্থায়ী ব্যথা"> তলপেটে স্থায়ী ব্যথা</label>
+                        <h4 class="sub-heading">কখন হয়</h4>
+                        <label><input type="checkbox" name="urination_pain" value="এই সমস্যা প্রস্রাবের আগে হয়"> এই সমস্যা প্রস্রাবের আগে হয়</label>
+                        <label><input type="checkbox" name="urination_pain" value="এই সমস্যা প্রস্রাবের পরে হয়"> এই সমস্যা প্রস্রাবের পরে হয়</label>
+                        <label><input type="checkbox" name="urination_pain" value="এই সমস্যা প্রস্রাবের চলাকালীন হয়"> এই সমস্যা প্রস্রাবের চলাকালীন হয়</label>
+                        <label><input type="checkbox" name="urination_pain" value="এই সমস্যা সবসময় থাকে"> এই সমস্যা সবসময় থাকে</label>
                     </div>
                 </div>
 
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>২.রোগ শুরুর সময়কাল</span>
+                        <span>৪. প্রস্রাবের রঙ ও প্রকৃতি</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <label><input name="startedWhen" type="checkbox" value="১-৩ দিন"> ১-৩ দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="৪-২১দিন"> ৪-২১দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="১৫দিন-১মাস"> ১৫দিন-১মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="১মাস-৩মাস"> ১মাস-৩মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="অনেক পুরাতন"> অনেক পুরাতন</label>
-                        <label><input name="startedWhen" type="checkbox" value="হঠাৎ শুরু"> হঠাৎ শুরু</label>
-                        <label><input name="startedWhen" type="checkbox" value="ধীরে শুরু"> ধীরে শুরু</label><br>
-                        <label><input name="startedWhen" type="checkbox" value="গ্রীষ্মে শুরু"> গ্রীষ্মে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বর্ষায় শুরু"> বর্ষায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="শীতে শুরু"> শীতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="শরতে শুরু"> শরতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="হেমন্তে শুরু"> হেমন্তে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সকালে শুরু"> সকালে</label>
-                        <label><input name="startedWhen" type="checkbox" value="দুপুরে শুরু"> দুপুরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বিকেলে শুরু"> বিকেলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সন্ধ্যায় শুরু"> সন্ধ্যায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="মধ্যরাতে শুরু"> মধ্যরাতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ভোরে শুরু"> ভোরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুম থেকে উঠলে শুরু"> ঘুম থেকে উঠলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুমাতে গেলে শুরু"> ঘুমাতে গেলে</label>
+                        <h4 class="sub-heading">রঙ</h4>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব সাদা"> প্রস্রাব সাদা</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব লালচে"> প্রস্রাব লালচে</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব গাঢ় হলুদ"> প্রস্রাব গাঢ় হলুদ</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব সবুজাভ"> প্রস্রাব সবুজাভ</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব কালচে"> প্রস্রাব কালচে</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব বাদামি"> প্রস্রাব বাদামি</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব স্বচ্ছ পানির মতো"> প্রস্রাব স্বচ্ছ পানির মতো</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব দুধের মতো"> প্রস্রাব দুধের মতো</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব ঘোলাটে"> প্রস্রাব ঘোলাটে</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব ধূসরাভ"> প্রস্রাব ধূসরাভ</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাবের রঙ বদলায়"> প্রস্রাবের রঙ বদলায়</label>
+                        <h4 class="sub-heading">প্রকৃতি</h4>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব ঘন"> প্রস্রাব ঘন</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব পাতলা"> প্রস্রাব পাতলা</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাবে রক্ত মেশানো"> প্রস্রাবে রক্ত মেশানো</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাবে রক্তের দলা"> প্রস্রাবে রক্তের দলা</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাবে পুঁজ মেশানো"> প্রস্রাবে পুঁজ মেশানো</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাবে কফ মেশানো"> প্রস্রাবে কফ মেশানো</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাবে তেল ভাসে"> প্রস্রাবে তেল ভাসে</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব ফেনাযুক্ত"> প্রস্রাব ফেনাযুক্ত</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব শ্লেষ্মাযুক্ত"> প্রস্রাব শ্লেষ্মাযুক্ত</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব দুর্গন্ধযুক্ত"> প্রস্রাব দুর্গন্ধযুক্ত</label>
+                        <label><input type="checkbox" name="urine" value="প্রস্রাব ধীরে পড়ে"> প্রস্রাব ধীরে পড়ে</label>
+                        <h4 class="sub-heading">তলানি</h4>
+                        <label><input type="checkbox" name="urine" value="তলানি পড়ে"> তলানি পড়ে</label>
+                        <label><input type="checkbox" name="urine" value="ইটের গুঁড়োর তলানি"> ইটের গুঁড়োর তলানি</label>
+                        <label><input type="checkbox" name="urine" value="সাদা তলানি"> সাদা তলানি</label>
+                        <label><input type="checkbox" name="urine" value="বালির মতো তলানি"> বালির মতো তলানি</label>
                     </div>
                 </div>
 
-             <!-- ৩. প্রস্রাবের সময়কার কষ্ট -->
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৩. প্রস্রাবের সময়কার কষ্ট</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="urination_pain" value="ব্যথা"> ব্যথা</label>
-        <label><input type="checkbox" name="urination_pain" value="ব্যথা আগে বাড়ে"> ব্যথা আগে বাড়ে</label>
-        <label><input type="checkbox" name="urination_pain" value="ব্যথা পরে বাড়ে"> ব্যথা পরে বাড়ে</label>
-        <label><input type="checkbox" name="urination_pain" value="ব্যথা কুঁচকি বা লিঙ্গে ছড়িয়ে পড়া"> ব্যথা কুঁচকি বা লিঙ্গে ছড়িয়ে পড়া</label>
-        <label><input type="checkbox" name="urination_pain" value="জ্বালা"> জ্বালা</label>
-        <label><input type="checkbox" name="urination_pain" value="প্রসাবের শেষে জ্বালা"> প্রসাবের শেষে জ্বালা</label>
-        <label><input type="checkbox" name="urination_pain" value="কাটার মতো ব্যথা"> কাটার মতো ব্যথা</label>
-        <label><input type="checkbox" name="urination_pain" value="खोঁচা খোঁচা অনুভূতি"> খোঁচা খোঁচা অনুভূতি</label>
-        <label><input type="checkbox" name="urination_pain" value="চাপ অনুভূতি"> চাপ অনুভূতি</label>
-        <label><input type="checkbox" name="urination_pain" value="শূল"> শূল</label>
-        <label><input type="checkbox" name="urination_pain" value="উদ্বেগ"> উদ্বেগ</label>
-        <label><input type="checkbox" name="urination_pain" value="টান ধরা"> টান ধরা</label>
-        <label><input type="checkbox" name="urination_pain" value="চুলকানি"> চুলকানি</label>
-        <label><input type="checkbox" name="urination_pain" value="কাঁপুনি"> কাঁпуনি</label>
-        <label><input type="checkbox" name="urination_pain" value="খিঁচুনি"> খিঁচুনি</label>
-        <label><input type="checkbox" name="urination_pain" value="তীব্র উত্তাপ"> তীব্র উত্তাপ</label>
-        <label><input type="checkbox" name="urination_pain" value="ঠান্ডা ভাব"> ঠান্ডা ভাব</label>
-        <label><input type="checkbox" name="urination_pain" value="ঝিন ঝিন অনুভূতি"> ঝিন ঝিন অনুভূতি</label>
-        <label><input type="checkbox" name="urination_pain" value="টেনশন"> টেনশন</label>
-        <label><input type="checkbox" name="urination_pain" value="কষ্ট"> কষ্ট</label>
-        <label><input type="checkbox" name="urination_pain" value="শিশুরা প্রস্রাবের সময় কাঁদে"> শিশুরা প্রস্রাবের সময় কাঁদে</label>
-        <label><input type="checkbox" name="urination_pain" value="অস্বস্তি"> অস্বস্তি</label>
-        <label><input type="checkbox" name="urination_pain" value="অবশভাব"> অবশভাব</label>
-        <label><input type="checkbox" name="urination_pain" value="কিডনি অঞ্চলে ব্যথা"> কিডনি অঞ্চলে ব্যথা</label>
-        <label><input type="checkbox" name="urination_pain" value="কিডনি থেকে নিচে টান ধরা ব্যথা"> কিডনি থেকে নিচে টান ধরা ব্যথা</label>
-        <label><input type="checkbox" name="urination_pain" value="নিচ পেটে চাপ বা ভার অনুভূতি"> নিচ পেটে চাপ বা ভার অনুভূতি</label>
-        <label><input type="checkbox" name="urination_pain" value="তলপেটে স্থায়ী ব্যথা"> তলপেটে স্থায়ী ব্যথা</label>
-        <label><input type="checkbox" name="urination_pain" value="দুর্বলতা ও ওজন হ্রাস"> দুর্বলতা ও ওজন হ্রাস</label>
-        <label><input type="checkbox" name="urination_pain" value="এই সমস্যা প্রসাবের আগে হয়"> এই সমস্যা প্রসাবের আগে হয়</label>
-        <label><input type="checkbox" name="urination_pain" value="এই সমস্যা প্রসাবের পরে হয়"> এই সমস্যা প্রসাবের পরে হয়</label>
-        <label><input type="checkbox" name="urination_pain" value="এই সমস্যা প্রসাবের চলাকালীন হয়"> এই সমস্যা প্রসাবের চলাকালীন হয়</label>
-        <label><input type="checkbox" name="urination_pain" value="এই সমস্যা সবসময় থাকে"> এই সমস্যা সবসময় থাকে</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৫. প্রস্রাবের পরিমাণ ও গন্ধ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পরিমাণ ও ধারা</h4>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাব অল্প অল্প হয়"> প্রস্রাব অল্প অল্প হয়</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাব বার বার হয়"> প্রস্রাব বার বার হয়</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাব পরিমাণে অল্প"> প্রস্রাব পরিমাণে অল্প</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাব পরিমাণে বেশি"> প্রস্রাব পরিমাণে বেশি</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাব ঝরঝর করে বের হয়"> প্রস্রাব ঝরঝর করে বের হয়</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাব থেমে থেমে আসে"> প্রস্রাব থেমে থেমে আসে</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাব একেবারে বন্ধ হয়ে যায়"> প্রস্রাব একেবারে বন্ধ হয়ে যায়</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাব কষ্টে হয়"> প্রস্রাব কষ্টে হয়</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="পানি কম খেলেও প্রস্রাব বেশি হয়"> পানি কম খেলেও প্রস্রাব বেশি হয়</label>
+                        <h4 class="sub-heading">গন্ধ</h4>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাব গন্ধহীন"> প্রস্রাব গন্ধহীন</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাবে মিষ্টি গন্ধ"> প্রস্রাবে মিষ্টি গন্ধ</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাবে তীব্র গন্ধ"> প্রস্রাবে তীব্র গন্ধ</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাবে ঝাঁঝালো গন্ধ"> প্রস্রাবে ঝাঁঝালো গন্ধ</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাবে পচা মাছের গন্ধ"> প্রস্রাবে পচা মাছের গন্ধ</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাবে মদ বা বিয়ারের গন্ধ"> প্রস্রাবে মদ বা বিয়ারের গন্ধ</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাবে অম্ল গন্ধ"> প্রস্রাবে অম্ল গন্ধ</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাবে সংক্রমণের মতো গন্ধ"> প্রস্রাবে সংক্রমণের মতো গন্ধ</label>
+                        <label><input type="checkbox" name="urine_amount_smell" value="প্রস্রাবে ডায়াবেটিসের মতো গন্ধ"> প্রস্রাবে ডায়াবেটিসের মতো গন্ধ</label>
+                    </div>
+                </div>
 
-<!-- ৪. প্রস্রাবের রঙ ও প্রকৃতি -->
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৪. প্রস্রাবের রঙ ও প্রকৃতি</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <!-- রঙ -->
-        <label><input type="checkbox" name="urine" value="সাদা"> সাদা</label>
-        <label><input type="checkbox" name="urine" value="লালচে"> -লালচে</label>
-        <label><input type="checkbox" name="urine" value="গাঢ় হলুদ"> গাঢ় হলুদ</label>
-        <label><input type="checkbox" name="urine" value="সবুজাভ"> সবুজাভ</label>
-        <label><input type="checkbox" name="urine" value="কালচে"> কালচে</label>
-        <label><input type="checkbox" name="urine" value="বাদামি"> বাদামি</label>
-        <label><input type="checkbox" name="urine" value="স্বচ্ছ পানির মতো"> স্বচ্ছ পানির মতো</label>
-        <label><input type="checkbox" name="urine" value="দুধ-সদৃশ"> দুধ-সদৃশ</label>
-        <label><input type="checkbox" name="urine" value="ঘোলাটে"> ঘোলাটে</label>
-        <label><input type="checkbox" name="urine" value="ধূসরাভ"> ধূসরাভ</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৬. প্রস্রাবের সময় ভঙ্গিমা ও আচরণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">কীভাবে প্রস্রাব হয়</h4>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="চাপ দিয়ে প্রস্রাব করে"> চাপ দিয়ে প্রস্রাব করে</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="পেট চেপে প্রস্রাব করে"> পেট চেপে প্রস্রাব করে</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="দাঁড়িয়ে প্রস্রাব হয়"> দাঁড়িয়ে প্রস্রাব হয়</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="বসে প্রস্রাব হয়"> বসে প্রস্রাব হয়</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="হাঁটতে হাঁটতে প্রস্রাব হয়"> হাঁটতে হাঁটতে প্রস্রাব হয়</label>
+                        <h4 class="sub-heading">যাতে স্বস্তি</h4>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="ভঙ্গি বদলালে কষ্ট কমে"> ভঙ্গি বদলালে কষ্ট কমে</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="কোমর বা পেট চাপলে স্বস্তি"> কোমর বা পেট চাপলে স্বস্তি</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="হাঁটু ভাঁজ করলে স্বস্তি"> হাঁটু ভাঁজ করলে স্বস্তি</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="পায়ের অবস্থান বদলালে স্বস্তি"> পায়ের অবস্থান বদলালে স্বস্তি</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="পেটে হাত রাখলে স্বস্তি"> পেটে হাত রাখলে স্বস্তি</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="মাথা সামনে ঝুঁকালে স্বস্তি"> মাথা সামনে ঝুঁকালে স্বস্তি</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="দম আটকে রাখলে স্বস্তি"> দম আটকে রাখলে স্বস্তি</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="নড়াচড়ায় স্বস্তি"> নড়াচড়ায় স্বস্তি</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="চুপচাপ বসে থাকলে স্বস্তি"> চুপচাপ বসে থাকলে স্বস্তি</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="চিৎকার করলে স্বস্তি"> চিৎকার করলে স্বস্তি</label>
+                        <h4 class="sub-heading">যাতে কষ্ট বাড়ে</h4>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="ভঙ্গি বদলালে কষ্ট বাড়ে"> ভঙ্গি বদলালে কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="পেছনে ঝুঁকলে কষ্ট বাড়ে"> পেছনে ঝুঁকলে কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="দম ছাড়লে কষ্ট বাড়ে"> দম ছাড়লে কষ্ট বাড়ে</label>
+                        <h4 class="sub-heading">প্রস্রাবের আগে ও পরে</h4>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="প্রস্রাবের আগে অস্থিরতা"> প্রস্রাবের আগে অস্থিরতা</label>
+                        <label><input type="checkbox" name="urination_posture_behavior" value="প্রস্রাবের পর মনে হয় রয়ে গেছে"> প্রস্রাবের পর মনে হয় রয়ে গেছে</label>
+                    </div>
+                </div>
 
-        <!-- প্রকৃতি -->
-        <label><input type="checkbox" name="urine" value="ঘন"> ঘন</label>
-        <label><input type="checkbox" name="urine" value="পাতলা"> পাতলা</label>
-        <label><input type="checkbox" name="urine" value="রক্ত মেশানো"> রক্ত মেশানো</label>
-        <label><input type="checkbox" name="urine" value="পূজ মেশানো"> পুজ মেশানো</label>
-        <label><input type="checkbox" name="urine" value="কফ মেশানো"> কফ মেশানো</label>
-        <label><input type="checkbox" name="urine" value="তেল ভাসে"> তেল ভাসে</label>
-        <label><input type="checkbox" name="urine" value="তলানি পড়ে"> তলানি পড়ে</label>
-        <label><input type="checkbox" name="urine" value="ইটের গুঁড়োর তলানি"> ইটের গুঁড়োর তলানি</label>
-        <label><input type="checkbox" name="urine" value="ফেনাযুক্ত"> ফেনাযুক্ত</label>
-        <label><input type="checkbox" name="urine" value="শ্লেষ্মাযুক্ত"> শ্লেষ্মাযুক্ত</label>
-        <label><input type="checkbox" name="urine" value="দুর্গন্ধযুক্ত"> দুর্গন্ধযুক্ত</label>
-        <label><input type="checkbox" name="urine" value="ধীরে পড়ে"> ধীরে পড়ে</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৭. প্রস্রাব বের হওয়ার সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">শুরু করতে সমস্যা</h4>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব শুরু করার আগে দেরি হয়"> প্রস্রাব শুরু করার আগে দেরি হয়</label>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব শুরু করতে কষ্ট হয়"> প্রস্রাব শুরু করতে কষ্ট হয়</label>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব শুরু করতে চাপ দিতে হয়"> প্রস্রাব শুরু করতে চাপ দিতে হয়</label>
+                        <h4 class="sub-heading">ধারা</h4>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব ধীরে ধীরে বের হয়"> প্রস্রাব ধীরে ধীরে বের হয়</label>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব ফোঁটা ফোঁটা পড়ে"> প্রস্রাব ফোঁটা ফোঁটা পড়ে</label>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব তাড়াহুড়ো করে আসে"> প্রস্রাব তাড়াহুড়ো করে আসে</label>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাবের ধারা দুই ভাগ হয়ে যায়"> প্রস্রাবের ধারা দুই ভাগ হয়ে যায়</label>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাবের ধারা ছিটকে পড়ে"> প্রস্রাবের ধারা ছিটকে পড়ে</label>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাবের সময় শরীর কেঁপে ওঠে"> প্রস্রাবের সময় শরীর কেঁপে ওঠে</label>
+                        <h4 class="sub-heading">বন্ধ হয়ে যাওয়া</h4>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব হঠাৎ থেমে যায়"> প্রস্রাব হঠাৎ থেমে যায়</label>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব আটকে যায়"> প্রস্রাব আটকে যায়</label>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব একেবারে বন্ধ"> প্রস্রাব একেবারে বন্ধ</label>
+                        <label><input type="checkbox" name="urination_issue" value="জ্বরের সাথে প্রস্রাব বন্ধ হয়"> জ্বরের সাথে প্রস্রাব বন্ধ হয়</label>
+                        <label><input type="checkbox" name="urination_issue" value="মূত্রথলি ফুলে যাওয়ার অনুভূতি"> মূত্রথলি ফুলে যাওয়ার অনুভূতি</label>
+                        <h4 class="sub-heading">শেষ হওয়ার পর</h4>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব অসম্পূর্ণ হয়"> প্রস্রাব অসম্পূর্ণ হয়</label>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব পুরোপুরি শেষ হয় না"> প্রস্রাব পুরোপুরি শেষ হয় না</label>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব শেষে দীর্ঘ সময় ধরে চুইয়ে পড়ে"> প্রস্রাব শেষে দীর্ঘ সময় ধরে চুইয়ে পড়ে</label>
+                        <label><input type="checkbox" name="urination_issue" value="প্রস্রাবের পর শিথিলতা হয় না"> প্রস্রাবের পর শিথিলতা হয় না</label>
+                    </div>
+                </div>
 
-<!-- ৫. প্রসাবের পরিমাণ ও গন্ধ -->
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৫. প্রসাবের পরিমাণ ও গন্ধ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <!-- পরিমাণ -->
-        <label><input type="checkbox" name="urine_amount_smell" value="অল্প অল্প হয়"> অল্প অল্প হয়</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="প্রসাব বার বার হয়"> প্রসাব বার বার হয়</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="পরিমাণে অল্প"> পরিমাণে অল্প</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="পরিমাণে বেশি"> পরিমাণে বেশি</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="প্রসাব ঝরঝর করে বের হয়"> প্রসাব ঝরঝর করে বের হয়</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="প্রসাব থেমে থেমে আসে"> প্রসাব থেমে থেমে আসে</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="প্রসাব একেবারে বন্ধ হয়ে যায়"> প্রসাব একেবারে বন্ধ হয়ে যায়</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="প্রসাব কষ্টে হয়"> প্রসাব কষ্টে হয়</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৮. অনিচ্ছাকৃত প্রস্রাব</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">কখন ঝরে</h4>
+                        <label><input type="checkbox" name="involuntary_urination" value="হাঁচি কাশি বা হাসির সময় প্রস্রাব ঝরে"> হাঁচি কাশি বা হাসির সময় প্রস্রাব ঝরে</label>
+                        <label><input type="checkbox" name="involuntary_urination" value="ঘুমের মধ্যে প্রস্রাব হয়ে যায়"> ঘুমের মধ্যে প্রস্রাব হয়ে যায়</label>
+                        <label><input type="checkbox" name="involuntary_urination" value="রাতে ঘুমের সময় প্রস্রাব হয়ে যায়"> রাতে ঘুমের সময় প্রস্রাব হয়ে যায়</label>
+                        <label><input type="checkbox" name="involuntary_urination" value="শারীরিক চাপের সময় প্রস্রাব ঝরে"> শারীরিক চাপের সময় প্রস্রাব ঝরে</label>
+                        <label><input type="checkbox" name="involuntary_urination" value="ভারী জিনিস তুললে প্রস্রাব ঝরে"> ভারী জিনিস তুললে প্রস্রাব ঝরে</label>
+                        <label><input type="checkbox" name="involuntary_urination" value="নারীদের প্রসবের পর প্রস্রাব ঝরে"> নারীদের প্রসবের পর প্রস্রাব ঝরে</label>
+                        <h4 class="sub-heading">ধরে রাখতে সমস্যা</h4>
+                        <label><input type="checkbox" name="involuntary_urination" value="প্রস্রাব ধরে রাখতে পারে না"> প্রস্রাব ধরে রাখতে পারে না</label>
+                        <label><input type="checkbox" name="involuntary_urination" value="হঠাৎ প্রস্রাবের প্রবণতা আসে"> হঠাৎ প্রস্রাবের প্রবণতা আসে</label>
+                        <label><input type="checkbox" name="involuntary_urination" value="প্রস্রাবের নিয়ন্ত্রণ কম"> প্রস্রাবের নিয়ন্ত্রণ কম</label>
+                        <label><input type="checkbox" name="involuntary_urination" value="বাথরুমে পৌঁছানোর আগেই প্রস্রাব হয়ে যায়"> বাথরুমে পৌঁছানোর আগেই প্রস্রাব হয়ে যায়</label>
+                        <label><input type="checkbox" name="involuntary_urination" value="প্রস্রাবের সময় অস্বস্তি"> প্রস্রাবের সময় অস্বস্তি</label>
+                    </div>
+                </div>
 
-        <!-- গন্ধ -->
-        <label><input type="checkbox" name="urine_amount_smell" value="গন্ধহীন"> গন্ধহীন</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="মিষ্টি গন্ধযুক্ত"> মিষ্টি গন্ধযুক্ত</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="তীব্র গন্ধযুক্ত"> তীব্র গন্ধযুক্ত</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="ঝাঁঝালো গন্ধ"> ঝাঁঝালো গন্ধ</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="পচা মাছের গন্ধযুক্ত প্রসাব"> পচা মাছের গন্ধযুক্ত প্রসাব</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="মদ বা বিয়ারের গন্ধযুক্ত"> মদ বা বিয়ারের গন্ধযুক্ত</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="অম্ল গন্ধযুক্ত প্রসাব"> অম্ল গন্ধযুক্ত প্রসাব</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="সংক্রমণে গন্ধযুক্ত প্রসাব"> সংক্রমণে গন্ধযুক্ত প্রসাব</label>
-        <label><input type="checkbox" name="urine_amount_smell" value="ডায়াবেটিসে গন্ধযুক্ত প্রসাব"> ডায়াবেটিসে গন্ধযুক্ত প্রসাব</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৯. কখন বারবার প্রস্রাব আসে</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">সাধারণ</h4>
+                        <label><input type="checkbox" name="frequent_urination_time" value="বারবার প্রস্রাবের তাগিদ"> বারবার প্রস্রাবের তাগিদ</label>
+                        <h4 class="sub-heading">সময় অনুযায়ী</h4>
+                        <label><input type="checkbox" name="frequent_urination_time" value="দিনের বেলায় বারবার প্রস্রাব হয়"> দিনের বেলায় বারবার প্রস্রাব হয়</label>
+                        <label><input type="checkbox" name="frequent_urination_time" value="রাতের বেলায় বারবার প্রস্রাব হয়"> রাতের বেলায় বারবার প্রস্রাব হয়</label>
+                        <label><input type="checkbox" name="frequent_urination_time" value="ভোরবেলায় প্রস্রাব বেশি হয়"> ভোরবেলায় প্রস্রাব বেশি হয়</label>
+                        <label><input type="checkbox" name="frequent_urination_time" value="শোয়ার পর বারবার প্রস্রাব হয়"> শোয়ার পর বারবার প্রস্রাব হয়</label>
+                        <h4 class="sub-heading">যাতে বাড়ে</h4>
+                        <label><input type="checkbox" name="frequent_urination_time" value="সামান্য পানি খেলেই প্রস্রাব হয়"> সামান্য পানি খেলেই প্রস্রাব হয়</label>
+                        <label><input type="checkbox" name="frequent_urination_time" value="খাওয়ার পর বারবার প্রস্রাব হয়"> খাওয়ার পর বারবার প্রস্রাব হয়</label>
+                        <label><input type="checkbox" name="frequent_urination_time" value="ঠান্ডা লাগলে বারবার প্রস্রাব হয়"> ঠান্ডা লাগলে বারবার প্রস্রাব হয়</label>
+                        <label><input type="checkbox" name="frequent_urination_time" value="সামান্য হাঁটাচলা করলেই প্রস্রাব হয়"> সামান্য হাঁটাচলা করলেই প্রস্রাব হয়</label>
+                    </div>
+                </div>
 
-<!-- ৬. প্রস্রাবের সময় ভঙ্গিমা ও আচরণ -->
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৬. প্রস্রাবের সময় ভঙ্গিমা ও আচরণ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="urination_posture_behavior" value="চাপ"> চাপ</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="পেট চেপে"> পেট চেপে</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="দাঁড়িয়ে"> দাঁড়িয়ে</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="বসে"> বসে</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="হাঁটতে"> হাঁটতে</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="ভঙ্গিমা পরিবর্তন কষ্ট কমে"> ভঙ্গিমা পরিবর্তন কষ্ট কমে</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="ভঙ্গিমা পরিবর্তন কষ্ট বাড়ে"> ভঙ্গিমা পরিবর্তন কষ্ট বাড়ে</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="কোমর/পেট স্বস্তি"> কোমর/পেট স্বস্তি</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="হাঁটু ভাঁজ স্বস্তি"> হাঁটু ভাঁজ স্বস্তি</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="পা পরিবর্তন স্বস্তি"> পা পরিবর্তন স্বস্তি</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="হাত পেটে স্বস্তি"> হাত পেটে স্বস্তি</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="মাথা সামনের দিকে স্বস্তি"> মাথা সামনের দিকে স্বস্তি</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="পিছনে কষ্ট বাড়ে"> পিছনে কষ্ট বাড়ে</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="দম বন্ধ স্বস্তি"> দম বন্ধ স্বস্তি</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="দম ছাড় কষ্ট বাড়ে"> দম ছাড় কষ্ট বাড়ে</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="নড়াচড়া স্বস্তি"> নড়াচড়া স্বস্তি</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="চুপচাপ বসে স্বস্তি"> চুপচাপ বসে স্বস্তি</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="চিৎকার স্বস্তি"> চিৎকার স্বস্তি</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="প্রস্রাবের পর অসম্পূর্ণতার অনুভূতি"> প্রস্রাবের পর মনেহয়ে যেন রয়ে গেছে</label>
-        <label><input type="checkbox" name="urination_posture_behavior" value="প্রস্রাবের আগে অস্থিরতা"> প্রস্রাবের আগে অস্থিরতা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১০. কিডনির লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ফোলা ও সাধারণ</h4>
+                        <label><input type="checkbox" name="kidney_symptoms" value="মুখ ও পা ফোলা"> মুখ ও পা ফোলা</label>
+                        <label><input type="checkbox" name="kidney_symptoms" value="চোখের পাতা ফোলা"> চোখের পাতা ফোলা</label>
+                        <label><input type="checkbox" name="kidney_symptoms" value="বমি ভাব"> বমি ভাব</label>
+                        <label><input type="checkbox" name="kidney_symptoms" value="শরীর দুর্বল"> শরীর দুর্বল</label>
+                        <label><input type="checkbox" name="kidney_symptoms" value="মাথা ভারী লাগে"> মাথা ভারী লাগে</label>
+                        <label><input type="checkbox" name="kidney_symptoms" value="রক্তচাপ বেড়ে যায়"> রক্তচাপ বেড়ে যায়</label>
+                        <h4 class="sub-heading">ব্যথা</h4>
+                        <label><input type="checkbox" name="kidney_symptoms" value="কোমর থেকে মূত্রনালী পর্যন্ত তীব্র টান"> কোমর থেকে মূত্রনালী পর্যন্ত তীব্র টান</label>
+                        <label><input type="checkbox" name="kidney_symptoms" value="কোমর বা পিঠের দুই পাশে ব্যথা"> কোমর বা পিঠের দুই পাশে ব্যথা</label>
+                        <label><input type="checkbox" name="kidney_symptoms" value="কিডনির জায়গায় চাপ দিলে ব্যথা"> কিডনির জায়গায় চাপ দিলে ব্যথা</label>
+                        <label><input type="checkbox" name="kidney_symptoms" value="টান বা শূল অনুভব"> টান বা শূল অনুভব</label>
+                        <label><input type="checkbox" name="kidney_symptoms" value="ব্যথা কোমর থেকে নিচে ছড়িয়ে পড়ে"> ব্যথা কোমর থেকে নিচে ছড়িয়ে পড়ে</label>
+                        <label><input type="checkbox" name="kidney_symptoms" value="কিডনির জায়গায় গরম ভাব"> কিডনির জায়গায় গরম ভাব</label>
+                        <h4 class="sub-heading">প্রস্রাবে</h4>
+                        <label><input type="checkbox" name="kidney_symptoms" value="ঘোলা প্রস্রাব"> ঘোলা প্রস্রাব</label>
+                        <label><input type="checkbox" name="kidney_symptoms" value="প্রস্রাব কমে গেছে"> প্রস্রাব কমে গেছে</label>
+                        <label><input type="checkbox" name="kidney_symptoms" value="প্রস্রাবে কণিকা বা পাথর পড়ে"> প্রস্রাবে কণিকা বা পাথর পড়ে</label>
+                        <label><input type="checkbox" name="kidney_symptoms" value="প্রস্রাবে পাথর পড়ে"> প্রস্রাবে পাথর পড়ে</label>
+                    </div>
+                </div>
 
-<!-- ৭.নির্গমন সংক্রান্ত সমস্যা -->
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৭.নির্গমন সংক্রান্ত সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব শুরু করার আগে দেরি হয়"> প্রস্রাব শুরু করার আগে দেরি হয়</label>
-        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব শুরু করতে কষ্ট হয়"> প্রস্রাব শুরু করতে কষ্ট হয়</label>
-        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব শুরু করতে চাপ দিতে হয়"> প্রস্রাব শুরু করতে চাপ দিতে হয়</label>
-        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব অসম্পূর্ণ হওয়া"> প্রস্রাব অসম্পূর্ণ হওয়া</label>
-        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব হঠাৎ থেমে যাওয়া"> প্রস্রাব হঠাৎ থেমে যাওয়া</label>
-        <label><input type="checkbox" name="urination_issue" value="prosrba_dhire_dhire_ber_hoya"> প্রস্রাব ধীরে ধীরে বের হওয়া</label>
-        <label><input type="checkbox" name="urination_issue" value="প্রস্রাবের পর শিথিলতা না হওয়া"> প্রস্রাবের পর শিথিলতা না হওয়া</label>
-        <label><input type="checkbox" name="urination_issue" value="ফোঁটা ফোঁটা পড়ে"> ফোঁটা ফোঁটা পড়ে</label>
-        <label><input type="checkbox" name="urination_issue" value="তাড়াহুড়ো করে আসে"> তাড়াহুড়ো করে আসে</label>
-        <label><input type="checkbox" name="urination_issue" value="আটকে যায়"> আটকে যায়</label>
-        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব বন্ধ"> প্রস্রাব বন্ধ</label>
-        <label><input type="checkbox" name="urination_issue" value="জ্বরের সাথে প্রস্রাব বন্ধ হওয়া"> জ্বরের সাথে প্রস্রাব বন্ধ হওয়া</label>
-        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব পুরোপুরি শেষ হয় না"> প্রস্রাব পুরোপুরি শেষ হয় না</label>
-        <label><input type="checkbox" name="urination_issue" value="প্রস্রাব শেষে দীর্ঘ সময় ধরে চুইয়ে পড়ে"> প্রস্রাব শেষে দীর্ঘ সময় ধরে চুইয়ে পড়ে</label>
-        <label><input type="checkbox" name="urination_issue" value="শরীর কেপে উঠে"> শরীর কেপে উঠে</label>
-        <label><input type="checkbox" name="urination_issue" value="মূত্রথলি ফুলে যাওয়া অনুভূতি"> মূত্রথলি ফুলে যাওয়া অনুভূতি</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১১. শিশুর বিছানায় প্রস্রাব</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">প্রস্রাবের প্রকৃতি</h4>
+                        <label><input type="checkbox" name="child_bed_wetting" value="প্রস্রাব ঘোলা"> প্রস্রাব ঘোলা</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="চুনের মতো ঘোলা"> চুনের মতো ঘোলা</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="প্রস্রাবে সর পড়ে"> প্রস্রাবে সর পড়ে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="হালকা লাল হলুদ তলানি"> হালকা লাল হলুদ তলানি</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="বিছানায় দাগ পড়ে"> বিছানায় দাগ পড়ে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="প্রস্রাবে খুব দুর্গন্ধ"> প্রস্রাবে খুব দুর্গন্ধ</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="প্রস্রাবের গন্ধ বেশি"> প্রস্রাবের গন্ধ বেশি</label>
+                        <h4 class="sub-heading">আচরণ ও অনুভূতি</h4>
+                        <label><input type="checkbox" name="child_bed_wetting" value="প্রস্রাবের সময় সমস্যা হয়"> প্রস্রাবের সময় সমস্যা হয়</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="প্রস্রাবের যাতনার ভয়ে কাঁদে"> প্রস্রাবের যাতনার ভয়ে কাঁদে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="প্রস্রাবের সময় কাঁদে"> প্রস্রাবের সময় কাঁদে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="টের পায় না সে প্রস্রাব করছে"> টের পায় না সে প্রস্রাব করছে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="মেয়েরা অজান্তে প্রস্রাব করে"> মেয়েরা অজান্তে প্রস্রাব করে</label>
+                        <h4 class="sub-heading">সময় ও পরিস্থিতি</h4>
+                        <label><input type="checkbox" name="child_bed_wetting" value="ঘুমানো মাত্র প্রস্রাব করে"> ঘুমানো মাত্র প্রস্রাব করে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="রাতের প্রথম ভাগে বিছানায় প্রস্রাব করে"> রাতের প্রথম ভাগে বিছানায় প্রস্রাব করে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="চলতে ফিরতে প্রস্রাব করে ফেলে"> চলতে ফিরতে প্রস্রাব করে ফেলে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="দিনে কাপড়ে প্রস্রাব করে ফেলে"> দিনে কাপড়ে প্রস্রাব করে ফেলে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="প্রস্রাবের চাপ সহ্য হয় না"> প্রস্রাবের চাপ সহ্য হয় না</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="বিছানা থেকে উঠতে উঠতে প্রস্রাব করে"> বিছানা থেকে উঠতে উঠতে প্রস্রাব করে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="ঘন ঘন প্রস্রাব হয়"> ঘন ঘন প্রস্রাব হয়</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="প্রস্রাব করার ভয়ে বারবার জাগে"> প্রস্রাব করার ভয়ে বারবার জাগে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="ঘুম থেকে জাগানো যায় না"> ঘুম থেকে জাগানো যায় না</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="স্বপ্ন দেখে প্রস্রাব করছে"> স্বপ্ন দেখে প্রস্রাব করছে</label>
+                        <h4 class="sub-heading">সাথে অন্য লক্ষণ</h4>
+                        <label><input type="checkbox" name="child_bed_wetting" value="প্রচুর ঘাম হয়"> প্রচুর ঘাম হয়</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="দাঁতে পোকা ধরেছে"> দাঁতে পোকা ধরেছে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="চোখের নিচে কালো দাগ"> চোখের নিচে কালো দাগ</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="শিশু ভয় পায়"> শিশু ভয় পায়</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="উৎকণ্ঠা"> উৎকণ্ঠা</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="মা বাবার গনোরিয়া ছিল"> মা বাবার গনোরিয়া ছিল</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="পেট খারাপ থাকে"> পেট খারাপ থাকে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="শিশুর কৃমি আছে"> শিশুর কৃমি আছে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="শিশুর মূত্রপাথরি আছে"> শিশুর মূত্রপাথরি আছে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="গরমকালে কম শীতকালে বেশি"> গরমকালে কম শীতকালে বেশি</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="দাঁত কটকট করে"> দাঁত কটকট করে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="লেপের বাইরে পা রেখে ঘুমায়"> লেপের বাইরে পা রেখে ঘুমায়</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="গোসল করতে চায় না"> গোসল করতে চায় না</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="মিষ্টি খেতে ভালোবাসে"> মিষ্টি খেতে ভালোবাসে</label>
+                        <h4 class="sub-heading">শরীরের গঠন ও মন</h4>
+                        <label><input type="checkbox" name="child_bed_wetting" value="শিশু শীর্ণকায়"> শিশু শীর্ণকায়</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="শরীর থলথলে"> শরীর থলথলে</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="কঙ্কালসার দেহ"> কঙ্কালসার দেহ</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="গলায় থাইরয়েড গ্রন্থির বিকৃতি"> গলায় থাইরয়েড গ্রন্থির বিকৃতি</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="শারীরিক খর্বতা"> শারীরিক খর্বতা</label>
+                        <label><input type="checkbox" name="child_bed_wetting" value="বোকার মতো আচরণ করে"> বোকার মতো আচরণ করে</label>
+                    </div>
+                </div>
 
-<!-- ৮. অনিচ্ছাকৃত প্রস্রাব -->
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৮. অনিচ্ছাকৃত প্রস্রাব</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="involuntary_urination" value="হাঁচি বা কাশি/হাসির সময় প্রস্রাব"> হাঁচি বা কাশি/হাসির সময় প্রস্রাব</label>
-        <label><input type="checkbox" name="involuntary_urination" value="ঘুমের মধ্যে প্রস্রাব"> ঘুমের মধ্যে প্রস্রাব</label>
-        <label><input type="checkbox" name="involuntary_urination" value="প্রস্রাব ধরে রাখতে না পারা"> প্রস্রাব ধরে রাখতে না পারা</label>
-        <label><input type="checkbox" name="involuntary_urination" value="হঠাৎ প্রস্রাবের প্রবণতা"> হঠাৎ প্রস্রাবের প্রবণতা</label>
-        <label><input type="checkbox" name="involuntary_urination" value="রাতে ঘুমের সময় প্রস্রাব"> রাতে ঘুমের সময় প্রস্রাব</label>
-        <label><input type="checkbox" name="involuntary_urination" value="মূত্রশয়নের নিয়ন্ত্রণ কম"> মূত্রশয়নের নিয়ন্ত্রণ কম</label>
-        <label><input type="checkbox" name="involuntary_urination" value="শারীরিক চাপের সময় প্রস্রাব"> শারীরিক চাপের সময় প্রস্রাব</label>
-        <label><input type="checkbox" name="involuntary_urination" value="প্রস্রাবের সময় অস্বস্তি"> প্রস্রাবের সময় অস্বস্তি</label>
-        <label><input type="checkbox" name="involuntary_urination" value="নারীদের প্রসবের পর প্রস্রাব ঝরা"> নারীদের প্রসবের পর প্রস্রাব ঝরা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১২. প্রোস্টেটের লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">প্রোস্টেটের অবস্থা</h4>
+                        <label><input type="checkbox" name="prostate_symptoms" value="প্রোস্টেট থেকে রস ক্ষরণ"> প্রোস্টেট থেকে রস ক্ষরণ</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="প্রোস্টেট থেকে রক্তস্রাব"> প্রোস্টেট থেকে রক্তস্রাব</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="প্রোস্টেট বড় হয়ে যাওয়া"> প্রোস্টেট বড় হয়ে যাওয়া</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="প্রোস্টেট শক্ত হয়ে যাওয়া"> প্রোস্টেট শক্ত হয়ে যাওয়া</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="প্রোস্টেটে প্রদাহ"> প্রোস্টেটে প্রদাহ</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="প্রোস্টেটে পুঁজ দেখা যায়"> প্রোস্টেটে পুঁজ দেখা যায়</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="প্রোস্টেট ফুলে যাওয়া"> প্রোস্টেট ফুলে যাওয়া</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="প্রোস্টেটে ক্যানসার আছে"> প্রোস্টেটে ক্যানসার আছে</label>
+                        <h4 class="sub-heading">অনুভূতি ও ব্যথা</h4>
+                        <label><input type="checkbox" name="prostate_symptoms" value="টানবোধ"> টানবোধ</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="অস্বস্তি"> অস্বস্তি</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="ঝাঁকি দিয়ে ওঠে"> ঝাঁকি দিয়ে ওঠে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="থরথর করে কাঁপে"> থরথর করে কাঁপে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="প্রোস্টেটে উত্তাপ"> প্রোস্টেটে উত্তাপ</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="গুরগুর অনুভূতি"> গুরগুর অনুভূতি</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="বলের উপর বসে থাকার অনুভূতি"> বলের উপর বসে থাকার অনুভূতি</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="পূর্ণতার অনুভূতি"> পূর্ণতার অনুভূতি</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="ভারবোধ"> ভারবোধ</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="কামড়ানোর মতো ব্যথা"> কামড়ানোর মতো ব্যথা</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="যেন দংশন করে"> যেন দংশন করে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="জ্বালা করে"> জ্বালা করে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="টানতে থাকার মতো ব্যথা"> টানতে থাকার মতো ব্যথা</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="টেনে ধরার মতো ব্যথা"> টেনে ধরার মতো ব্যথা</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="দপদপ করে"> দপদপ করে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="লাঠিপেটার মতো ব্যথা"> লাঠিপেটার মতো ব্যথা</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="সূচ ফোড়ার মতো ব্যথা"> সূচ ফোড়ার মতো ব্যথা</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="চেপে ধরার মতো ব্যথা"> চেপে ধরার মতো ব্যথা</label>
+                        <h4 class="sub-heading">কখন কষ্ট হয়</h4>
+                        <label><input type="checkbox" name="prostate_symptoms" value="সকালে কষ্ট হয়"> সকালে কষ্ট হয়</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="দুপুরের পরে কষ্ট হয়"> দুপুরের পরে কষ্ট হয়</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="বিকালে কষ্ট হয়"> বিকালে কষ্ট হয়</label>
+                        <h4 class="sub-heading">কখন বাড়ে</h4>
+                        <label><input type="checkbox" name="prostate_symptoms" value="হস্তমৈথুনের পরে কষ্ট বাড়ে"> হস্তমৈথুনের পরে কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="গনোরিয়ার পরে লক্ষণ দেখা দিয়েছে"> গনোরিয়ার পরে লক্ষণ দেখা দিয়েছে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="গনোরিয়ার লক্ষণ চলছে"> গনোরিয়ার লক্ষণ চলছে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="গনোরিয়া চলাকালে কষ্ট বাড়ে"> গনোরিয়া চলাকালে কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="নাক ঝাড়লে কষ্ট বাড়ে"> নাক ঝাড়লে কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="সহবাসের পরে কষ্ট বাড়ে"> সহবাসের পরে কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="বসার সময় কষ্ট বাড়ে"> বসার সময় কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="দাঁড়ালে কষ্ট হয়"> দাঁড়ালে কষ্ট হয়</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="দাঁড়ালে কষ্ট বাড়ে"> দাঁড়ালে কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="হাঁটলে কষ্ট বাড়ে"> হাঁটলে কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="ঝাঁকুনি দিলে কষ্ট বাড়ে"> ঝাঁকুনি দিলে কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="মলত্যাগের পরে কষ্ট বাড়ে"> মলত্যাগের পরে কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="প্রস্রাবের পরে কষ্ট বাড়ে"> প্রস্রাবের পরে কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="প্রস্রাবের সময় কষ্ট বাড়ে"> প্রস্রাবের সময় কষ্ট বাড়ে</label>
+                        <h4 class="sub-heading">যাতে উপশম</h4>
+                        <label><input type="checkbox" name="prostate_symptoms" value="হাঁটলে উপশম হয়"> হাঁটলে উপশম হয়</label>
+                        <h4 class="sub-heading">প্রস্রাবের ধারা</h4>
+                        <label><input type="checkbox" name="prostate_symptoms" value="রাতে বারবার প্রস্রাবের জন্য উঠতে হয়"> রাতে বারবার প্রস্রাবের জন্য উঠতে হয়</label>
+                        <label><input type="checkbox" name="prostate_symptoms" value="প্রস্রাবের ধারা সরু হয়ে গেছে"> প্রস্রাবের ধারা সরু হয়ে গেছে</label>
+                    </div>
+                </div>
 
-<!-- ৯.বারবার প্রসাব আসার সময় -->
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৯.বারবার প্রসাব আসার সময়</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="frequent_urination_time" value="বারবার প্রস্রাবের তাগিদ"> বারবার প্রস্রাবের তাগিদ</label>
-        <label><input type="checkbox" name="frequent_urination_time" value="রাতের বেলায় বারবার প্রসাব হয়"> রাতের বেলায় বারবার প্রসাব হয়</label>
-        <label><input type="checkbox" name="frequent_urination_time" value="দিনে দিনে বারবার প্রসাব হয়"> দিনে দিনে বারবার প্রসাব হয়</label>
-        <label><input type="checkbox" name="frequent_urination_time" value="সামান্য পানীয় গ্রহণের পরই প্রসাব হয়"> সামান্য পানীয় গ্রহণের পরই প্রসাব হয়</label>
-        <label><input type="checkbox" name="frequent_urination_time" value="শোয়ার পর বারবার প্রসাব হয়"> শোয়ার পর বারবার প্রসাব হয়</label>
-        <label><input type="checkbox" name="frequent_urination_time" value="ভোরবেলায় প্রসাব বেশি হয়"> ভোরবেলায় প্রসাব বেশি হয়</label>
-        <label><input type="checkbox" name="frequent_urination_time" value="ঠান্ডা লাগলে বারবার প্রসাব হয়"> ঠান্ডা লাগলে বারবার প্রসাব হয়</label>
-        <label><input type="checkbox" name="frequent_urination_time" value="সামান্য হাঁটাচলা করলেই প্রসাব হয়"> সামান্য হাঁটাচলা করলেই প্রসাব হয়</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৩. মূত্রনালী থেকে স্রাব</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">স্রাব</h4>
+                        <label><input type="checkbox" name="urethral_discharge" value="মূত্রনালী থেকে সাদা স্রাব"> মূত্রনালী থেকে সাদা স্রাব</label>
+                        <label><input type="checkbox" name="urethral_discharge" value="মূত্রনালী থেকে হলুদ স্রাব"> মূত্রনালী থেকে হলুদ স্রাব</label>
+                        <label><input type="checkbox" name="urethral_discharge" value="মূত্রনালী থেকে সবুজ স্রাব"> মূত্রনালী থেকে সবুজ স্রাব</label>
+                        <label><input type="checkbox" name="urethral_discharge" value="পুঁজের মতো স্রাব"> পুঁজের মতো স্রাব</label>
+                        <label><input type="checkbox" name="urethral_discharge" value="রক্তমিশ্রিত স্রাব"> রক্তমিশ্রিত স্রাব</label>
+                        <label><input type="checkbox" name="urethral_discharge" value="সকালে স্রাব বেশি হয়"> সকালে স্রাব বেশি হয়</label>
+                        <label><input type="checkbox" name="urethral_discharge" value="স্রাবে দুর্গন্ধ"> স্রাবে দুর্গন্ধ</label>
+                        <label><input type="checkbox" name="urethral_discharge" value="মূত্রনালীর মুখ লাল"> মূত্রনালীর মুখ লাল</label>
+                    </div>
+                </div>
 
-<!-- ১০.কিডনির সমস্যা সংক্রান্ত লক্ষণসমূহ -->
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>১০.কিডনির সমস্যা সংক্রান্ত লক্ষণসমূহ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="kidney_symptoms" value="মুখ ও পা ফোলা"> মুখ ও পা ফোলা</label>
-        <label><input type="checkbox" name="kidney_symptoms" value="ঘোলা প্রস্রাব"> ঘোলা প্রস্রাব</label>
-        <label><input type="checkbox" name="kidney_symptoms" value="বমি ভাব"> বমি ভাব</label>
-        <label><input type="checkbox" name="kidney_symptoms" value="দুর্বলতা"> দুর্বলতা</label>
-        <label><input type="checkbox" name="kidney_symptoms" value="মাথা ভারী"> মাথা ভারী</label>
-        <label><input type="checkbox" name="kidney_symptoms" value="রক্তচাপ বৃদ্ধি"> রক্তচাপ বৃদ্ধি</label>
-        <label><input type="checkbox" name="kidney_symptoms" value="প্রস্রাবে কণিকা বা পাথর পড়া"> প্রস্রাবে কণিকা বা পাথর পড়া</label>
-        <label><input type="checkbox" name="kidney_symptoms" value="কোমর থেকে মূত্রনালী পর্যন্ত তীব্র টান"> কোমর থেকে মূত্রনালী পর্যন্ত তীব্র টান</label>
-        <label><input type="checkbox" name="kidney_symptoms" value="কোমর বা পিঠের দুই পাশে ব্যথা"> কোমর বা পিঠের দুই পাশে ব্যথা</label>
-        <label><input type="checkbox" name="kidney_symptoms" value="কিডনির জায়গায় চাপ দিলে ব্যথা"> কিডনির জায়গায় চাপ দিলে ব্যথা</label>
-        <label><input type="checkbox" name="kidney_symptoms" value="টান বা শূল অনুভব"> টান বা শূল অনুভব</label>
-        <label><input type="checkbox" name="kidney_symptoms" value="ব্যথা কোমর থেকে নিচে ছড়িয়ে পড়ে"> ব্যথা কোমর থেকে নিচে ছড়িয়ে পড়ে</label>
-        <label><input type="checkbox" name="kidney_symptoms" value="কিডনির জায়গায় গরম ভাব"> কিডনির জায়গায় গরম ভাব</label>
-        <label><input type="checkbox" name="kidney_symptoms" value="প্রস্রাবে পাথর পড়া"> প্রস্রাবে পাথর পড়া</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৪. সংক্রমণের ইতিহাস</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ইতিহাস</h4>
+                        <label><input type="checkbox" name="urinary_infection" value="বারবার প্রস্রাবে সংক্রমণ হয়"> বারবার প্রস্রাবে সংক্রমণ হয়</label>
+                        <label><input type="checkbox" name="urinary_infection" value="গনোরিয়া হয়েছিল"> গনোরিয়া হয়েছিল</label>
+                        <label><input type="checkbox" name="urinary_infection" value="সিফিলিস হয়েছিল"> সিফিলিস হয়েছিল</label>
+                        <label><input type="checkbox" name="urinary_infection" value="ক্যাথেটার দেওয়া হয়েছিল"> ক্যাথেটার দেওয়া হয়েছিল</label>
+                        <label><input type="checkbox" name="urinary_infection" value="অপারেশনের পর সমস্যা শুরু হয়েছে"> অপারেশনের পর সমস্যা শুরু হয়েছে</label>
+                    </div>
+                </div>
 
-<!-- ১১.শিশুর বিছানায় প্রসাব সংক্রান্ত লক্ষণসমূহ -->
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>১১.শিশুর বিছানায় প্রসাব সংক্রান্ত লক্ষণসমূহ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <p>মলের/প্রস্রাবের প্রকৃতি</p>
-        <label><input type="checkbox" name="child_bed_wetting" value="প্রসাব ঘোলা"> প্রসাব ঘোলা</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="চুনের মত ঘোলা"> চুনের মত ঘোলা</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="প্রসাবে সর পরে"> প্রসাবে সর পরে</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="হালকা লাল হলুদ তলানি"> হালকা লাল হলুদ তলানি</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="বিছানায় দাগ পড়ে"> বিছানায় দাগ পড়ে</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="খুব দুর্গন্ধ"> খুব দুর্গন্ধ</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="প্রসাবের গন্ধ কেমন"> প্রসাবের গন্ধ কেমন</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৫. পাথরের ইতিহাস</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পাথর</h4>
+                        <label><input type="checkbox" name="stone_history" value="কিডনিতে পাথর আছে"> কিডনিতে পাথর আছে</label>
+                        <label><input type="checkbox" name="stone_history" value="মূত্রথলিতে পাথর আছে"> মূত্রথলিতে পাথর আছে</label>
+                        <label><input type="checkbox" name="stone_history" value="আগে পাথর বের হয়েছে"> আগে পাথর বের হয়েছে</label>
+                        <label><input type="checkbox" name="stone_history" value="পাথরের অপারেশন হয়েছে"> পাথরের অপারেশন হয়েছে</label>
+                    </div>
+                </div>
 
-        <p>আচরণ ও অনুভূতি</p>
-        <label><input type="checkbox" name="child_bed_wetting" value="প্রসাব করার সময় কোন সমস্যা হয় কি"> প্রসাব করার সময় কোন সমস্যা হয় কি</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="প্রসাবে যাতনা ভয়ে কাঁদে"> প্রসাবে যাতনা ভয়ে কাঁদে</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="প্রস্রাবের সময় কাঁদে"> প্রস্রাবের সময় কাঁদে</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="টের পায় না সে প্রস্রাব করছে"> টের পায় না সে প্রস্রাব করছে</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="মেয়েরা অজান্তে প্রস্রাব করে"> মেয়েরা অজান্তে প্রস্রাব করে</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৬. পরীক্ষা করা হয়েছে কিনা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পরীক্ষা</h4>
+                        <label><input type="checkbox" name="urinary_test" value="প্রস্রাব পরীক্ষা করা হয়েছে"> প্রস্রাব পরীক্ষা করা হয়েছে</label>
+                        <label><input type="checkbox" name="urinary_test" value="প্রস্রাব কালচার করা হয়েছে"> প্রস্রাব কালচার করা হয়েছে</label>
+                        <label><input type="checkbox" name="urinary_test" value="আলট্রাসনোগ্রাম করা হয়েছে"> আলট্রাসনোগ্রাম করা হয়েছে</label>
+                        <label><input type="checkbox" name="urinary_test" value="রক্তে ক্রিয়েটিনিন পরীক্ষা করা হয়েছে"> রক্তে ক্রিয়েটিনিন পরীক্ষা করা হয়েছে</label>
+                        <label><input type="checkbox" name="urinary_test" value="কোনো পরীক্ষা করা হয়নি"> কোনো পরীক্ষা করা হয়নি</label>
+                    </div>
+                </div>
 
-        <p>সময় ও পরিস্থিতি</p>
-        <label><input type="checkbox" name="child_bed_wetting" value="ঘুমানো মাত্র প্রস্রাব করে"> ঘুমানো মাত্র প্রস্রাব করে</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="প্রথম রাতে প্রসব করে"> প্রথম রাতে প্রসব করে</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="চলতে ফিরতে প্রস্রাব করে ফেলে"> চলতে ফিরতে প্রস্রাব করে ফেলে</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="প্রসাবের চাপ সহ্য হয় না"> প্রসাবের চাপ সহ্য হয় না</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="বিছানা থেকে উঠতে উঠতে প্রস্রাব করে"> বিছানা থেকে উঠতে উঠতে প্রস্রাব করে</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="ঘন ঘন প্রস্রাব"> ঘন ঘন প্রস্রাব</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="প্রসাব করার ভয়ে বারবার জাগে"> প্রসাব করার ভয়ে বারবার জাগে</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="শিশুকে নিদ্রา থেকে জাগানো যায় না"> শিশুকে নিদ্রা থেকে জাগানো যায় না</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="স্বপ্ন দেখে প্রস্রাব করছে"> স্বপ্ন দেখে প্রস্রাব করছে</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৭. রিপোর্টে যা এসেছে</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">রিপোর্ট</h4>
+                        <label><input type="checkbox" name="urinary_report" value="রিপোর্টে সংক্রমণ এসেছে"> রিপোর্টে সংক্রমণ এসেছে</label>
+                        <label><input type="checkbox" name="urinary_report" value="রিপোর্টে পুঁজের কোষ বেশি"> রিপোর্টে পুঁজের কোষ বেশি</label>
+                        <label><input type="checkbox" name="urinary_report" value="রিপোর্টে রক্ত এসেছে"> রিপোর্টে রক্ত এসেছে</label>
+                        <label><input type="checkbox" name="urinary_report" value="রিপোর্টে সুগার এসেছে"> রিপোর্টে সুগার এসেছে</label>
+                        <label><input type="checkbox" name="urinary_report" value="রিপোর্ট স্বাভাবিক এসেছে"> রিপোর্ট স্বাভাবিক এসেছে</label>
+                        <label><input type="checkbox" name="urinary_report" value="রিপোর্ট এখনো আসেনি"> রিপোর্ট এখনো আসেনি</label>
+                    </div>
+                </div>
 
-        <p>সহগামী সাধারণ লক্ষণসমূহ</p>
-        <label><input type="checkbox" name="child_bed_wetting" value="প্রচুর ঘাম"> প্রচুর ঘাম</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="দাঁতে পোকা খাওয়া"> দাঁতে পোকা খাওয়া</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="কাল গর্ত"> কাল গর্ত</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="ভয়"> ভয়</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="উৎকন্ठा"> উৎকন্ठा</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="মা-বাবার গনোরিয়া"> মা-বাবার গনোরিয়া</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="পেট খারাপ"> পেট খারাপ</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="কৃমি"> কৃমি</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="শিশুর মূত্রপাথরি"> শিশুর মূত্রপাথরি</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="গরমকালে কম শীতকাল বেশি"> গরমকালে কম শীতকাল বেশি</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="দাঁত কট কট করে"> দাঁত কট কট করে</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="লেপের বাইরে পা রেখে ঘুমায়"> লেপের বাইরে পা রেখে ঘুমায়</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="গোসল করতে অনিচ্ছুক"> গোসল করতে অনিচ্ছুক</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="মিষ্টি প্রিয়"> মিষ্টি প্রিয়</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৮. পানি খাওয়ার সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পানি খাওয়া</h4>
+                        <label><input type="checkbox" name="water_relation" value="পানি কম খায়"> পানি কম খায়</label>
+                        <label><input type="checkbox" name="water_relation" value="পানি বেশি খায়"> পানি বেশি খায়</label>
+                        <label><input type="checkbox" name="water_relation" value="পানি খেলেই প্রস্রাবের বেগ আসে"> পানি খেলেই প্রস্রাবের বেগ আসে</label>
+                        <label><input type="checkbox" name="water_relation" value="রাতে পানি খেলে বারবার উঠতে হয়"> রাতে পানি খেলে বারবার উঠতে হয়</label>
+                    </div>
+                </div>
 
-        <p>শারীরিক গঠন ও মনস্তত্ত্ব</p>
-        <label><input type="checkbox" name="child_bed_wetting" value=" hishu_shirnokai"> শিশু শীর্ণকায়</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="থলথলে"> থলথলে</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="কঙ্কালসার দেহ"> কঙ্কালসার দেহ</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="গলায় থাইরয়েড গ্রন্থির বিকৃতি"> গলায় থাইরয়েড গ্রন্থির বিকৃতি</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="শারীরিক খর্বতা"> শারীরিক খর্বতা</label>
-        <label><input type="checkbox" name="child_bed_wetting" value="বোকার মত আচরণ করে"> বোকার মত আচরণ করে</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৯. খাবারের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">খাবারের সাথে সম্পর্ক</h4>
+                        <label><input type="checkbox" name="urinary_food" value="ঝাল খেলে জ্বালা বাড়ে"> ঝাল খেলে জ্বালা বাড়ে</label>
+                        <label><input type="checkbox" name="urinary_food" value="টক খেলে কষ্ট বাড়ে"> টক খেলে কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="urinary_food" value="চা কফি খেলে প্রস্রাব বাড়ে"> চা কফি খেলে প্রস্রাব বাড়ে</label>
+                        <label><input type="checkbox" name="urinary_food" value="মদ খেলে কষ্ট বাড়ে"> মদ খেলে কষ্ট বাড়ে</label>
+                    </div>
+                </div>
 
-<!-- ১২.প্রস্টেট সংক্রান্ত সমস্যার লক্ষণসমূহ -->
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>১২.প্রস্টেট সংক্রান্ত সমস্যার লক্ষণসমূহ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="prostate_symptoms" value="রস ক্ষরন"> রস ক্ষরন</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="রক্তস্রাব"> -রক্তস্রাব</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="বৃদ্ধি হওয়া"> বৃদ্ধি হওয়া</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="কঠিন হয়ে যায়"> কঠিন হয়ে যায়</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="টানবোধ"> টানবোধ</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="অস্বস্তি"> অস্বস্তি</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="ঝাকি দিয়ে ওঠে"> ঝাকি দিয়ে ওঠে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="থর থর করে কাপে"> থর থর করে কাপে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="উত্তাপ"> উত্তাপ</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="প্রদাহ"> প্রদাহ</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="পুজ দেখা যায়"> পুজ দেখা যায়</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="স্ফিতি"> স্ফিতি</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="গুর গুর করা অনুভুতি"> গুর গুর করা অনুভুতি</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="বল এর উপর বসে থাকার অনুভুতি"> বলের উপর বসে থাকার অনুভুতি</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="পূর্ণতা"> পূর্ণতা</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="ভারবোধ"> ভারবোধ</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="বিকালে"> বিকালে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="দুপুরের পরে"> দুপুরের পরে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="সকালে"> সকালে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="হস্তমৌথুনের পরে"> হস্তমৌথুনের পরে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="গনেরিয়ার পরে লক্ষন"> গনেরিয়ার পরে লক্ষন</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="গনেরিয়ার লক্ষন চলছে"> গনেরিয়ার লক্ষন চলছে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="কামরানোর মত"> কামরানোর মত</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="যেন দংশন করে"> যেন দংশন করে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="জ্বালা করে"> জ্বালা করে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="টানতে থাকার মত"> টানতে থাকার মত</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="টেনে ধরার মত"> টেনে ধরার মত</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="দপদপ করে"> দপদপ করে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="লাঠিপেটা"> লাঠিপেটা</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="সু্যচ বিদ্ধকর"> সুচ বিদ্ধকর</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="চেপে ধরার মত"> চেপে ধরার মত</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="নাক ঝাড়লে"> নাক ঝাড়লে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="সহবাসের পরে"> সহবাসের পরে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="গনেরিয়া চলা কালে"> গনেরিয়া চলা কালে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="বসার সময়"> বসার সময়</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="দাঁড়ানো"> দাঁড়ানো</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="मलत्याগের পরে"> মলত্যাগের পরে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="মুত্রত্যাগের পরে"> মুত্রত্যাগের পরে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="মুত্রত্যাগের সময়"> মুত্রত্যাগের সময়</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="ক্যান্সার রোগে"> ক্যান্সার রোগে</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="ঝাকুনি দিলে বৃদ্ধি"> ঝাকুনি দিলে বৃদ্ধি</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="দাড়ালে বৃদ্ধি"> দাড়ালে বৃদ্ধি</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="হাটলে বৃদ্ধি"> হাটলে বৃদ্ধি</label>
-        <label><input type="checkbox" name="prostate_symptoms" value="হাটলে উপশম"> হাটলে উপশম</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২০. সহবাসের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">সহবাসের সাথে সম্পর্ক</h4>
+                        <label><input type="checkbox" name="urinary_sex" value="সহবাসের পর জ্বালা বাড়ে"> সহবাসের পর জ্বালা বাড়ে</label>
+                        <label><input type="checkbox" name="urinary_sex" value="সহবাসের পর প্রস্রাবের বেগ বাড়ে"> সহবাসের পর প্রস্রাবের বেগ বাড়ে</label>
+                        <label><input type="checkbox" name="urinary_sex" value="বীর্যপাতের সময় ব্যথা"> বীর্যপাতের সময় ব্যথা</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২১. মাসিকের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">মাসিকের সাথে সম্পর্ক</h4>
+                        <label><input type="checkbox" name="urinary_period" value="মাসিকের আগে কষ্ট বাড়ে"> মাসিকের আগে কষ্ট বাড়ে</label>
+                        <label><input type="checkbox" name="urinary_period" value="মাসিকের সময় জ্বালা বাড়ে"> মাসিকের সময় জ্বালা বাড়ে</label>
+                        <label><input type="checkbox" name="urinary_period" value="মাসিক বন্ধ হয়ে গেছে"> মাসিক বন্ধ হয়ে গেছে</label>
+                        <label><input type="checkbox" name="urinary_period" value="গর্ভাবস্থায় বারবার প্রস্রাব হয়"> গর্ভাবস্থায় বারবার প্রস্রাব হয়</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২২. জ্বরের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">জ্বরের সাথে সম্পর্ক</h4>
+                        <label><input type="checkbox" name="urinary_fever" value="জ্বরের সাথে কাঁপুনি হয়"> জ্বরের সাথে কাঁপুনি হয়</label>
+                        <label><input type="checkbox" name="urinary_fever" value="জ্বর এলে প্রস্রাব কমে যায়"> জ্বর এলে প্রস্রাব কমে যায়</label>
+                        <label><input type="checkbox" name="urinary_fever" value="প্রস্রাবের কষ্টের সাথে জ্বর থাকে"> প্রস্রাবের কষ্টের সাথে জ্বর থাকে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৩. অন্য রোগের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">অন্য রোগ</h4>
+                        <label><input type="checkbox" name="urinary_other" value="ডায়াবেটিস আছে"> ডায়াবেটিস আছে</label>
+                        <label><input type="checkbox" name="urinary_other" value="রক্তচাপ বেশি"> রক্তচাপ বেশি</label>
+                        <label><input type="checkbox" name="urinary_other" value="থাইরয়েডের সমস্যা আছে"> থাইরয়েডের সমস্যা আছে</label>
+                        <label><input type="checkbox" name="urinary_other" value="যক্ষ্মা হয়েছিল"> যক্ষ্মা হয়েছিল</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৪. ওষুধের ইতিহাস</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ওষুধের ইতিহাস</h4>
+                        <label><input type="checkbox" name="urinary_medicine" value="অ্যান্টিবায়োটিক খেয়েছে"> অ্যান্টিবায়োটিক খেয়েছে</label>
+                        <label><input type="checkbox" name="urinary_medicine" value="বারবার অ্যান্টিবায়োটিক খেতে হয়"> বারবার অ্যান্টিবায়োটিক খেতে হয়</label>
+                        <label><input type="checkbox" name="urinary_medicine" value="হোমিওপ্যাথি ওষুধ খেয়েছে"> হোমিওপ্যাথি ওষুধ খেয়েছে</label>
+                        <label><input type="checkbox" name="urinary_medicine" value="কোনো ওষুধ খায়নি"> কোনো ওষুধ খায়নি</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৫. ঘুমের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ঘুমের সাথে সম্পর্ক</h4>
+                        <label><input type="checkbox" name="urinary_sleep" value="রাতে বারবার উঠতে হয়"> রাতে বারবার উঠতে হয়</label>
+                        <label><input type="checkbox" name="urinary_sleep" value="প্রস্রাবের বেগে ঘুম ভাঙে"> প্রস্রাবের বেগে ঘুম ভাঙে</label>
+                        <label><input type="checkbox" name="urinary_sleep" value="ঘুম কম হয়"> ঘুম কম হয়</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৬. মানসিক অবস্থা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">মানসিক অবস্থা</h4>
+                        <label><input type="checkbox" name="urinary_mind" value="প্রস্রাব নিয়ে দুশ্চিন্তা"> প্রস্রাব নিয়ে দুশ্চিন্তা</label>
+                        <label><input type="checkbox" name="urinary_mind" value="বাইরে গেলে প্রস্রাবের ভয়"> বাইরে গেলে প্রস্রাবের ভয়</label>
+                        <label><input type="checkbox" name="urinary_mind" value="মন খারাপ থাকে"> মন খারাপ থাকে</label>
+                        <label><input type="checkbox" name="urinary_mind" value="লজ্জা পায়"> লজ্জা পায়</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৭. দৈনন্দিন কাজে প্রভাব</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">দৈনন্দিন প্রভাব</h4>
+                        <label><input type="checkbox" name="urinary_daily" value="বাইরে যেতে ভয় পায়"> বাইরে যেতে ভয় পায়</label>
+                        <label><input type="checkbox" name="urinary_daily" value="কাজে মন বসে না"> কাজে মন বসে না</label>
+                        <label><input type="checkbox" name="urinary_daily" value="ভ্রমণে কষ্ট হয়"> ভ্রমণে কষ্ট হয়</label>
+                        <label><input type="checkbox" name="urinary_daily" value="দীর্ঘক্ষণ বসে থাকতে কষ্ট হয়"> দীর্ঘক্ষণ বসে থাকতে কষ্ট হয়</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৮. প্রস্রাবের বেগ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">বেগ</h4>
+                        <label><input type="checkbox" name="urinary_urge" value="হঠাৎ তীব্র বেগ আসে"> হঠাৎ তীব্র বেগ আসে</label>
+                        <label><input type="checkbox" name="urinary_urge" value="বেগ এলে ধরে রাখা যায় না"> বেগ এলে ধরে রাখা যায় না</label>
+                        <label><input type="checkbox" name="urinary_urge" value="বেগ আসে কিন্তু প্রস্রাব হয় না"> বেগ আসে কিন্তু প্রস্রাব হয় না</label>
+                        <label><input type="checkbox" name="urinary_urge" value="বেগ কম অনুভূত হয়"> বেগ কম অনুভূত হয়</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৯. সতর্ক লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">জরুরি লক্ষণ</h4>
+                        <label><input type="checkbox" name="urinary_warning" value="প্রস্রাব একেবারে বন্ধ"> প্রস্রাব একেবারে বন্ধ</label>
+                        <label><input type="checkbox" name="urinary_warning" value="প্রস্রাবে রক্ত"> প্রস্রাবে রক্ত</label>
+                        <label><input type="checkbox" name="urinary_warning" value="জ্বরসহ কাঁপুনি"> জ্বরসহ কাঁপুনি</label>
+                        <label><input type="checkbox" name="urinary_warning" value="তলপেট ফুলে গেছে"> তলপেট ফুলে গেছে</label>
+                        <label><input type="checkbox" name="urinary_warning" value="বমি হচ্ছে"> বমি হচ্ছে</label>
+                        <label><input type="checkbox" name="urinary_warning" value="প্রস্রাব খুব কমে গেছে"> প্রস্রাব খুব কমে গেছে</label>
+                    </div>
+                </div>
+
+                <div id="section-30-container"><p style="padding:12px;color:#718096;">৩০ নম্বর লোড হচ্ছে...</p></div>
+                <script src="assets/js/section-30.js?v=2"></script>
 
                 <div id="additional-sections-container"></div>
 
@@ -810,7 +726,7 @@
                                     });
                                 }
                             })
-                            .catch(error => console.error('⚠️ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
                     });
                 </script>
 
@@ -904,3 +820,4 @@
 
 </body>
 </html>
+
