@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> দাতের সকল সমস্যার কেসটেকিং - নির্ভীক হোমিও</title>
+    <title>দাঁতের সব সমস্যার কেসটেকিং - নির্ভীক হোমিও</title>
 
     <!-- ============================================================ -->
     <!-- অ্যাক্সেস কন্ট্রোল – শুধুমাত্র পেইড ইউজার প্রবেশ করতে পারবে     -->
@@ -38,357 +38,8 @@
         }
     </script>
 
-    <style>
-        body {
-            font-family: 'SolaimanLipi', system-ui, sans-serif;
-            -webkit-user-select: none;
-            /* Safari */
-            -moz-user-select: none;
-            /* Firefox */
-            -ms-user-select: none;
-            /* IE */
-            user-select: none;
-            /* Standard */
-        }
-
-        /* রেজাল্ট এলাকা কপি প্রটেক্ট */
-        #result {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        /* টেক্সট এরিয়া ও ইনপুট ফিল্ড - ইউজার যেন টাইপ করতে পারে */
-        textarea,
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
-            -webkit-user-select: text;
-            -moz-user-select: text;
-            -ms-user-select: text;
-            user-select: text;
-        }
-
-        /* চেকবক্স ও লেবেল - সিলেক্ট বন্ধ */
-        .checkbox-group label {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        .container-custom {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            padding: 30px;
-        }
-
-        .page-header {
-            text-align: center;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #e2e8f0;
-            margin-bottom: 25px;
-        }
-
-        .page-header h1 {
-            font-size: 28px;
-            color: #2d3748;
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .page-header p {
-            color: #718096;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        /* ===== সেকশন স্টাইল ===== */
-        .section {
-            background: #f7fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            margin-bottom: 16px;
-            overflow: hidden;
-            transition: all 0.2s;
-        }
-
-        .section:hover {
-            border-color: #00b8a9;
-        }
-
-        .section h3 {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-            font-size: 18px;
-            padding: 12px 18px;
-            cursor: pointer;
-            user-select: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.2s;
-        }
-
-        .section h3:hover {
-            background: linear-gradient(135deg, #00897b, #00695c);
-        }
-
-        .section h3 .arrow {
-            font-size: 12px;
-            transition: transform 0.3s;
-            display: inline-block;
-        }
-
-        .section h3 .arrow.open {
-            transform: rotate(180deg);
-        }
-
-        .checkbox-group {
-            padding: 16px 20px;
-            display: none;
-            flex-wrap: wrap;
-            gap: 8px 16px;
-            background: white;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .checkbox-group.open {
-            display: flex;
-        }
-
-        .checkbox-group label {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 14px;
-            color: #2d3748;
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 6px;
-            transition: background 0.15s;
-        }
-
-        .checkbox-group label:hover {
-            background: #edf2f7;
-        }
-
-        .checkbox-group input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: #00b8a9;
-            cursor: pointer;
-        }
-
-        .section-content {
-            display: none;
-        }
-
-        .section-content.open {
-            display: block;
-        }
-
-        textarea,
-        input[type="text"] {
-            width: 100%;
-            padding: 10px 14px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 15px;
-            font-family: inherit;
-            transition: border-color 0.2s;
-            background: white;
-            margin: 0;
-        }
-
-        textarea:focus,
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #00b8a9;
-            box-shadow: 0 0 0 3px rgba(0, 184, 169, 0.1);
-        }
-
-        .section textarea {
-            border: none;
-            border-radius: 0;
-            padding: 16px 20px;
-            background: #f7fafc;
-        }
-
-        .section textarea:focus {
-            background: white;
-            box-shadow: inset 0 0 0 2px #00b8a9;
-        }
-
-        /* ===== বাটন স্টাইল (JS তৈরি করবে) ===== */
-        .button-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 20px 0 10px;
-            padding: 16px 0;
-            border-top: 2px solid #e2e8f0;
-        }
-
-        .btn {
-            padding: 8px 14px;
-            font-size: 13px;
-            font-weight: 600;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            font-family: inherit;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-        }
-
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-        }
-
-        .btn-copy {
-            background: #718096;
-            color: white;
-        }
-
-        .btn-gemini {
-            background: #4285f4;
-            color: white;
-        }
-
-        .btn-chatgpt {
-            background: #10a37f;
-            color: white;
-        }
-
-        .btn-grok {
-            background: #000000;
-            color: white;
-        }
-
-        .btn-deepseek {
-            background: #4a6cf7;
-            color: white;
-        }
-
-        .btn-perplexity {
-            background: #1f2937;
-            color: white;
-        }
-
-        .btn-pink {
-            background: linear-gradient(135deg, #d53f8c, #b83280);
-            color: white;
-        }
-
-        .btn-sm {
-            padding: 6px 12px;
-            font-size: 12px;
-            border-radius: 6px;
-        }
-
-        #result {
-            background: #f7fafc;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 20px 24px;
-            min-height: 120px;
-            margin-top: 20px;
-            font-size: 15px;
-            line-height: 1.8;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            transition: all 0.3s;
-        }
-
-        #result:empty::before {
-            content: '📋 এখানে রোগ বিশ্লেষণ/প্রম্পট দেখাবে...';
-            color: #a0aec0;
-            font-style: italic;
-        }
-
-        #result h5 {
-            color: #00b8a9;
-            font-size: 16px;
-            margin-bottom: 12px;
-        }
-
-        #result p {
-            margin-bottom: 6px;
-            padding: 4px 0;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-
-        #result p strong {
-            color: #2d3748;
-            min-width: 140px;
-            display: inline-block;
-        }
-
-        .footer-note {
-            text-align: center;
-            padding-top: 20px;
-            margin-top: 20px;
-            border-top: 2px solid #e2e8f0;
-            font-size: 13px;
-            color: #a0aec0;
-        }
-
-        @media (max-width: 700px) {
-            .container-custom {
-                padding: 16px;
-            }
-
-            .page-header h1 {
-                font-size: 22px;
-            }
-
-            .section h3 {
-                font-size: 16px;
-                padding: 10px 14px;
-            }
-
-            .checkbox-group {
-                padding: 12px 14px;
-                gap: 4px 10px;
-            }
-
-            .checkbox-group label {
-                font-size: 13px;
-            }
-
-            .btn {
-                padding: 6px 10px;
-                font-size: 11px;
-            }
-
-            .button-group {
-                gap: 6px;
-            }
-
-            #result p strong {
-                min-width: 100px;
-                display: inline;
-            }
-        }
-    </style>
+    <!-- কমন স্টাইল -->
+    <link rel="stylesheet" href="assets/snippets/common-style.css">
 </head>
 <body class="bg-gradient-to-br from-teal-50 to-cyan-50 min-h-screen flex flex-col">
 
@@ -401,279 +52,494 @@
 
             <!-- পেজ হেডার -->
             <div class="page-header">
-                <h1> দাতের সকল সমস্যার কেসটেকিং </h1>
+                <h1>🌿 দাঁতের সব সমস্যার কেসটেকিং</h1>
                 <p>রোগীর সম্পূর্ণ লক্ষণ সংগ্রহ ও AI-সহায়তা বিশ্লেষণ</p>
             </div>
 
             <!-- ===== ফর্ম ===== -->
             <form id="symptomForm">
 
+                <div id="section-1-to-2-container"></div>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        fetch('assets/snippets/section-1-to-2.html')
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error('স্নিপেট ফাইলটি খুঁজে পাওয়া যায়নি (404)');
+                                }
+                                return response.text();
+                            })
+                            .then(htmlData => {
+                                const container = document.getElementById('section-1-to-2-container');
+                                if (container) {
+                                    container.innerHTML = htmlData;
+                                    console.log('✅ Section 1 to 2 সফলভাবে লোড হয়েছে!');
+
+                                    container.querySelectorAll('.checkbox-group').forEach(group => {
+                                        group.style.display = 'none';
+                                        group.classList.remove('open');
+                                    });
+                                }
+                            })
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                    });
+                </script>
+
+
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>১. রোগের বর্ণনা ও রোগের কারণ</span>
+                        <span>৩. ব্যথা সম্পর্কিত লক্ষণ</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <textarea name="diseaseDescription" style="width: 100%; min-height: 100px; padding: 10px; margin-top: 5px; box-sizing: border-box;"></textarea>
+                        <h4 class="sub-heading">ব্যথার ধরন</h4>
+                        <label><input type="checkbox" name="toothPain" value="ধকধক ব্যথা"> ধকধক ব্যথা</label>
+                        <label><input type="checkbox" name="toothPain" value="টান ধরা ব্যথা"> টান ধরা ব্যথা</label>
+                        <label><input type="checkbox" name="toothPain" value="ছুঁচ ফোড়ার মতো ব্যথা"> ছুঁচ ফোড়ার মতো ব্যথা</label>
+                        <label><input type="checkbox" name="toothPain" value="শিরশির ব্যথা"> শিরশির ব্যথা</label>
+                        <label><input type="checkbox" name="toothPain" value="স্নায়বিক ব্যথা"> স্নায়বিক ব্যথা</label>
+                        <h4 class="sub-heading">ব্যথা বাড়ে কমে যাতে</h4>
+                        <label><input type="checkbox" name="toothPain" value="গরমে ব্যথা কমে"> গরমে ব্যথা কমে</label>
+                        <label><input type="checkbox" name="toothPain" value="ঠান্ডায় ব্যথা বাড়ে"> ঠান্ডায় ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="toothPain" value="ঠান্ডায় ব্যথা কমে"> ঠান্ডায় ব্যথা কমে</label>
+                        <label><input type="checkbox" name="toothPain" value="গরমে ব্যথা বাড়ে"> গরমে ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="toothPain" value="রাতে ব্যথা বাড়ে"> রাতে ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="toothPain" value="ঠান্ডা পানি মুখে রাখলে ব্যথা কমে"> ঠান্ডা পানি মুখে রাখলে ব্যথা কমে</label>
+                        <h4 class="sub-heading">কখন ব্যথা হয়</h4>
+                        <label><input type="checkbox" name="toothPain" value="খাওয়ার সময় ব্যথা"> খাওয়ার সময় ব্যথা</label>
+                        <label><input type="checkbox" name="toothPain" value="কামড়াতে ব্যথা"> কামড়াতে ব্যথা</label>
+                        <label><input type="checkbox" name="toothPain" value="স্পর্শে ব্যথা"> স্পর্শে ব্যথা</label>
                     </div>
                 </div>
 
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>২.রোগ শুরুর সময়কাল</span>
+                        <span>৪. মাড়ি সম্পর্কিত লক্ষণ</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <label><input name="startedWhen" type="checkbox" value="১-৩ দিন"> ১-৩ দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="৪-২১দিন"> ৪-২১দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="১৫দিন-১মাস"> ১৫দিন-১মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="১মাস-৩মাস"> ১মাস-৩মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="অনেক পুরাতন"> অনেক পুরাতন</label>
-                        <label><input name="startedWhen" type="checkbox" value="হঠাৎ শুরু"> হঠাৎ শুরু</label>
-                        <label><input name="startedWhen" type="checkbox" value="ধীরে শুরু"> ধীরে শুরু</label><br>
-                        <label><input name="startedWhen" type="checkbox" value="গ্রীষ্মে শুরু"> গ্রীষ্মে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বর্ষায় শুরু"> বর্ষায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="শীতে শুরু"> শীতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="শরতে শুরু"> শরতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="হেমন্তে শুরু"> হেমন্তে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সকালে শুরু"> সকালে</label>
-                        <label><input name="startedWhen" type="checkbox" value="দুপুরে শুরু"> দুপুরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বিকেলে শুরু"> বিকেলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সন্ধ্যায় শুরু"> সন্ধ্যায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="মধ্যরাতে শুরু"> মধ্যরাতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ভোরে শুরু"> ভোরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুম থেকে উঠলে শুরু"> ঘুম থেকে উঠলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুমাতে গেলে শুরু"> ঘুমাতে গেলে</label>
+                        <h4 class="sub-heading">মাড়ির অবস্থা</h4>
+                        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি ফোলা"> মাড়ি ফোলা</label>
+                        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি সরে যাওয়া"> মাড়ি সরে যাওয়া</label>
+                        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি নরম"> মাড়ি নরম</label>
+                        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি ঢিলা"> মাড়ি ঢিলা</label>
+                        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি পচা"> মাড়ি পচা</label>
+                        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি সংকুচিত"> মাড়ি সংকুচিত</label>
+                        <h4 class="sub-heading">মাড়ির রঙ ও পুঁজ</h4>
+                        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি কালচে"> মাড়ি কালচে</label>
+                        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি লাল হয়ে যাওয়া"> মাড়ি লাল হয়ে যাওয়া</label>
+                        <label><input type="checkbox" name="gumSymptoms" value="মাড়িতে পুঁজ"> মাড়িতে পুঁজ</label>
+                        <label><input type="checkbox" name="gumSymptoms" value="মাড়িতে ফোড়া"> মাড়িতে ফোড়া</label>
+                        <h4 class="sub-heading">ব্যথা ও রক্ত</h4>
+                        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি ব্যথা"> মাড়ি ব্যথা</label>
+                        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি থেকে রক্ত পড়ে"> মাড়ি থেকে রক্ত পড়ে</label>
                     </div>
                 </div>
 
-               <!-- ৩. ব্যথা সম্পর্কিত লক্ষণ -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৩. ব্যথা সম্পর্কিত লক্ষণ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="toothPain" value="ধকধক ব্যথা"> ধকধক ব্যথা</label>
-        <label><input type="checkbox" name="toothPain" value="টান ধরা ব্যথা"> টান ধরা ব্যথা</label>
-        <label><input type="checkbox" name="toothPain" value="ছুঁচ ফোড়ার মতো ব্যথা"> chuich ফোড়ার মতো ব্যথা</label>
-        <label><input type="checkbox" name="toothPain" value="গরমে কমে ব্যথা"> গরমে কমে ব্যথা</label>
-        <label><input type="checkbox" name="toothPain" value="ঠান্ডায় বাড়ে ব্যথা"> ঠান্ডায় বাড়ে ব্যথা</label>
-        <label><input type="checkbox" name="toothPain" value="রাতে বেড়ে ব্যথা"> রাতে বেড়ে ব্যথা</label>
-        <label><input type="checkbox" name="toothPain" value="খাওয়ার সময় ব্যথা"> খাওয়ার সময় ব্যথা</label>
-        <label><input type="checkbox" name="toothPain" value="কামড়াতে ব্যথা"> কামড়াতে ব্যথা</label>
-        <label><input type="checkbox" name="toothPain" value="স্পর্শে ব্যথা"> স্পর্শে ব্যথা</label>
-        <label><input type="checkbox" name="toothPain" value="শিরশির ব্যথা"> শিরশির ব্যথা</label>
-        <label><input type="checkbox" name="toothPain" value="স্নায়বিক ব্যথা"> স্নায়বিক ব্যথা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৫. দাঁত নড়বড়ে হওয়া</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">দাঁত নড়া</h4>
+                        <label><input type="checkbox" name="looseTooth" value="দাঁত ঢিলা"> দাঁত ঢিলা</label>
+                        <label><input type="checkbox" name="looseTooth" value="কামড়ালে নড়ে"> কামড়ালে নড়ে</label>
+                        <label><input type="checkbox" name="looseTooth" value="মাড়ি দুর্বলতার জন্য নড়ে"> মাড়ি দুর্বলতার জন্য নড়ে</label>
+                        <label><input type="checkbox" name="looseTooth" value="দাঁত পড়ার অনুভূতি"> দাঁত পড়ার অনুভূতি</label>
+                        <label><input type="checkbox" name="looseTooth" value="সামনের দাঁত নড়ে"> সামনের দাঁত নড়ে</label>
+                        <label><input type="checkbox" name="looseTooth" value="পেছনের দাঁত নড়ে"> পেছনের দাঁত নড়ে</label>
+                    </div>
+                </div>
 
-<!-- ৪. মাড়ি সম্পর্কিত লক্ষণ -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৪. মাড়ি সম্পর্কিত লক্ষণ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি ফোলা"> মাড়ি ফোলা</label>
-        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি ছুলে যাওয়া"> মাড়ি ছুলে যাওয়া</label>
-        <label><input type="checkbox" name="gumSymptoms" value="রক্ত পড়া"> রক্ত পড়া</label>
-        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি নরম"> মাড়ি নরম</label>
-        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি ঢিলা"> মাড়ি ঢিলা</label>
-        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি পচা"> মাড়ি পচা</label>
-        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি ব্যথা"> মাড়ি ব্যথা</label>
-        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি কালচে"> মাড়ি কালচে</label>
-        <label><input type="checkbox" name="gumSymptoms" value="মাড়ি সঙ্কুচিত"> মাড়ি সঙ্কুচিত</label>
-        <label><input type="checkbox" name="gumSymptoms" value="মাড়িতে পুঁজ"> মাড়িতে পুঁজ</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৬. দাঁত ক্ষয় ও গর্ত</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ক্ষয় ও গর্ত</h4>
+                        <label><input type="checkbox" name="toothDecay" value="দাঁত পচা"> দাঁত পচা</label>
+                        <label><input type="checkbox" name="toothDecay" value="দাঁতে গর্ত হওয়া"> দাঁতে গর্ত হওয়া</label>
+                        <label><input type="checkbox" name="toothDecay" value="দাঁতে কালো দাগ"> দাঁতে কালো দাগ</label>
+                        <label><input type="checkbox" name="toothDecay" value="দাঁত ক্ষয়ে ছোট হয়ে যাওয়া"> দাঁত ক্ষয়ে ছোট হয়ে যাওয়া</label>
+                        <label><input type="checkbox" name="toothDecay" value="শিশুর দাঁতে ক্ষয়"> শিশুর দাঁতে ক্ষয়</label>
+                        <h4 class="sub-heading">ব্যথা</h4>
+                        <label><input type="checkbox" name="toothDecay" value="গরমে ব্যথা"> গরমে ব্যথা</label>
+                        <label><input type="checkbox" name="toothDecay" value="ঠান্ডায় ব্যথা"> ঠান্ডায় ব্যথা</label>
+                        <label><input type="checkbox" name="toothDecay" value="মিষ্টিতে ব্যথা"> মিষ্টিতে ব্যথা</label>
+                        <h4 class="sub-heading">খাবার আটকানো</h4>
+                        <label><input type="checkbox" name="toothDecay" value="গর্তে খাবার আটকে থাকে"> গর্তে খাবার আটকে থাকে</label>
+                    </div>
+                </div>
 
-<!-- ৫. দাঁত নড়বড়ে হওয়া -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৫. দাঁত নড়বড়ে হওয়া</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="looseTooth" value="দাঁত ঢিলা"> দাঁত ঢিলা</label>
-        <label><input type="checkbox" name="looseTooth" value="কামড়ালে নড়ে"> কামড়ালে নড়ে</label>
-        <label><input type="checkbox" name="looseTooth" value="মাড়ি দুর্বলতার জন্য নড়ে"> মাড়ি দুর্বলতার জন্য নড়ে</label>
-        <label><input type="checkbox" name="looseTooth" value="দাঁত পড়ার অনুভূতি"> দাঁত পড়ার অনুভূতি</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৭. সংবেদনশীলতা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">কিসে শিরশির করে</h4>
+                        <label><input type="checkbox" name="toothSensitivity" value="ঠান্ডায় শিরশির করে"> ঠান্ডায় শিরশির করে</label>
+                        <label><input type="checkbox" name="toothSensitivity" value="গরমে শিরশির করে"> গরমে শিরশির করে</label>
+                        <label><input type="checkbox" name="toothSensitivity" value="মিষ্টিতে শিরশির করে"> মিষ্টিতে শিরশির করে</label>
+                        <label><input type="checkbox" name="toothSensitivity" value="টক খাবারে শিরশির করে"> টক খাবারে শিরশির করে</label>
+                        <label><input type="checkbox" name="toothSensitivity" value="বাতাস লাগলে শিরশির করে"> বাতাস লাগলে শিরশির করে</label>
+                        <label><input type="checkbox" name="toothSensitivity" value="ব্রাশ করলে শিরশির করে"> ব্রাশ করলে শিরশির করে</label>
+                    </div>
+                </div>
 
-<!-- ৬. দাঁত ক্ষয় ও গর্ত -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৬. দাঁত ক্ষয় ও গর্ত</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="toothDecay" value="দাঁত পচা"> দাঁত পচা</label>
-        <label><input type="checkbox" name="toothDecay" value="গর্ত হওয়া"> গর্ত হওয়া</label>
-        <label><input type="checkbox" name="toothDecay" value="কালো দাগ"> কালো দাগ</label>
-        <label><input type="checkbox" name="toothDecay" value="গরমে ব্যথা"> গরমে ব্যথা</label>
-        <label><input type="checkbox" name="toothDecay" value="ঠান্ডায় ব্যথা">切换</label>
-        <label><input type="checkbox" name="toothDecay" value="মিষ্টিতে ব্যথা"> মিষ্টিতে ব্যথা</label>
-        <label><input type="checkbox" name="toothDecay" value="খাবার আটকে থাকা"> খাবার আটকে থাকা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৮. দাঁত গজানো</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">শিশুর লক্ষণ</h4>
+                        <label><input type="checkbox" name="teethingSymptoms" value="অস্থিরতা"> অস্থিরতা</label>
+                        <label><input type="checkbox" name="teethingSymptoms" value="কান্নাকাটি"> কান্নাকাটি</label>
+                        <label><input type="checkbox" name="teethingSymptoms" value="লালা পড়ে"> লালা পড়ে</label>
+                        <label><input type="checkbox" name="teethingSymptoms" value="রাতে ঘুম না হওয়া"> রাতে ঘুম না হওয়া</label>
+                        <label><input type="checkbox" name="teethingSymptoms" value="কামড়াতে চায়"> কামড়াতে চায়</label>
+                        <label><input type="checkbox" name="teethingSymptoms" value="মাড়ি চুলকানো"> মাড়ি চুলকানো</label>
+                        <label><input type="checkbox" name="teethingSymptoms" value="মাড়ি ফুলে যাওয়া"> মাড়ি ফুলে যাওয়া</label>
+                        <label><input type="checkbox" name="teethingSymptoms" value="দাঁত উঠতে দেরি"> দাঁত উঠতে দেরি</label>
+                        <h4 class="sub-heading">সাথে যা থাকে</h4>
+                        <label><input type="checkbox" name="teethingSymptoms" value="ডায়রিয়াসহ দাঁত ওঠা"> ডায়রিয়াসহ দাঁত ওঠা</label>
+                        <label><input type="checkbox" name="teethingSymptoms" value="জ্বরসহ দাঁত ওঠা"> জ্বরসহ দাঁত ওঠা</label>
+                    </div>
+                </div>
 
-<!-- ৭. সংবেদনশীলতা -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৭. সংবেদনশীলতা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="toothSensitivity" value="ঠান্ডায় সংবেদন"> ঠান্ডা সংবেদন</label>
-        <label><input type="checkbox" name="toothSensitivity" value="গরমে সংবেদন"> গরমে সংবেদন</label>
-        <label><input type="checkbox" name="toothSensitivity" value="মিষ্টিতে সংবেদন"> মিষ্টিতে সংবেদন</label>
-        <label><input type="checkbox" name="toothSensitivity" value="টক খাবারে সংবেদন"> টক খাবারে সংবেদন</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৯. দাঁতের গঠনগত সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">দাঁতের রঙ ও দাগ</h4>
+                        <label><input type="checkbox" name="toothStructure" value="হলদে দাঁত"> হলদে দাঁত</label>
+                        <label><input type="checkbox" name="toothStructure" value="বাদামি দাগ"> বাদামি দাগ</label>
+                        <label><input type="checkbox" name="toothStructure" value="দাগযুক্ত দাঁত"> দাগযুক্ত দাঁত</label>
+                        <h4 class="sub-heading">দাঁতের গঠন</h4>
+                        <label><input type="checkbox" name="toothStructure" value="সহজেই ক্ষয়প্রবণ দাঁত"> সহজেই ক্ষয়প্রবণ দাঁত</label>
+                        <label><input type="checkbox" name="toothStructure" value="ভঙ্গুর দাঁত"> ভঙ্গুর দাঁত</label>
+                        <label><input type="checkbox" name="toothStructure" value="দাঁত বাঁকা"> দাঁত বাঁকা</label>
+                        <label><input type="checkbox" name="toothStructure" value="দাঁতের মাঝে ফাঁক"> দাঁতের মাঝে ফাঁক</label>
+                        <label><input type="checkbox" name="toothStructure" value="ছোট দাঁত"> ছোট দাঁত</label>
+                        <label><input type="checkbox" name="toothStructure" value="বড় দাঁত"> বড় দাঁত</label>
+                    </div>
+                </div>
 
-<!-- ৮. দাঁত গজানো -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৮. দাঁত গজানো</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="teethingSymptoms" value="অস্থিরতা"> অস্থিরতা</label>
-        <label><input type="checkbox" name="teethingSymptoms" value="কান্নাকাটি"> কান্নাকাটি</label>
-        <label><input type="checkbox" name="teethingSymptoms" value="লালা পড়া"> লালা পড়া</label>
-        <label><input type="checkbox" name="teethingSymptoms" value="ডায়রিয়া সহ দাঁত ওঠা"> ডায়রিয়া সহ দাঁত ওঠা</label>
-        <label><input type="checkbox" name="teethingSymptoms" value="জ্বর সহ দাঁত ওঠা"> জ্বর সহ দাঁত ওঠা</label>
-        <label><input type="checkbox" name="teethingSymptoms" value="রাতে ঘুম না হওয়া"> রাতে ঘুম না হওয়া</label>
-        <label><input type="checkbox" name="teethingSymptoms" value="কামড়াতে চাই"> কামড়াতে চাই</label>
-        <label><input type="checkbox" name="teethingSymptoms" value="মাড়ি চুলকানো"> মাড়ি চুলকানো</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১০. ভাঙা ও চিপা দাঁত</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ভাঙা ও চিপা</h4>
+                        <label><input type="checkbox" name="damagedTooth" value="দাঁত চিপা"> দাঁত চিপা</label>
+                        <label><input type="checkbox" name="damagedTooth" value="দাঁত ভাঙা"> দাঁত ভাঙা</label>
+                        <label><input type="checkbox" name="damagedTooth" value="আঘাতে দাঁত ভাঙা"> আঘাতে দাঁত ভাঙা</label>
+                        <label><input type="checkbox" name="damagedTooth" value="দাঁতের টুকরো ভেঙে পড়া"> দাঁতের টুকরো ভেঙে পড়া</label>
+                        <h4 class="sub-heading">কখন চিপা লাগে</h4>
+                        <label><input type="checkbox" name="damagedTooth" value="খাওয়ার সময় চিপা লাগা"> খাওয়ার সময় চিপা লাগা</label>
+                        <label><input type="checkbox" name="damagedTooth" value="শক্ত খাবার খেলে চিপা লাগে"> শক্ত খাবার খেলে চিপা লাগে</label>
+                    </div>
+                </div>
 
-<!-- ৯. দাঁতের গঠনগত সমস্যা -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৯. দাঁতের গঠনগত সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="toothStructure" value="হলদে দাঁত"> হলদে দাঁত</label>
-        <label><input type="checkbox" name="toothStructure" value="বাদামী দাগ"> বাদামী দাগ</label>
-        <label><input type="checkbox" name="toothStructure" value="সহজেই ক্ষয়প্রবণ দাঁত"> সহজেই ক্ষয়প্রবণ দাঁত</label>
-        <label><input type="checkbox" name="toothStructure" value="ভঙ্গুর দাঁত"> ভঙ্গুর দাঁত</label>
-        <label><input type="checkbox" name="toothStructure" value="দাগযুক্ত দাঁত"> দাগযুক্ত দাঁত</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১১. মুখের দুর্গন্ধ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">দুর্গন্ধ</h4>
+                        <label><input type="checkbox" name="mouthOdor" value="মুখে দুর্গন্ধ"> মুখে দুর্গন্ধ</label>
+                        <label><input type="checkbox" name="mouthOdor" value="মাড়ির পুঁজ থেকে গন্ধ"> মাড়ির পুঁজ থেকে গন্ধ</label>
+                        <label><input type="checkbox" name="mouthOdor" value="দাঁতের চারপাশে বাজে গন্ধ"> দাঁতের চারপাশে বাজে গন্ধ</label>
+                        <label><input type="checkbox" name="mouthOdor" value="সকালে মুখে দুর্গন্ধ বেশি"> সকালে মুখে দুর্গন্ধ বেশি</label>
+                        <label><input type="checkbox" name="mouthOdor" value="কথা বললে দুর্গন্ধ বোঝা যায়"> কথা বললে দুর্গন্ধ বোঝা যায়</label>
+                    </div>
+                </div>
 
-<!-- ১০. কুঁদা / চিপা / ভাঙা দাঁত -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১০. কুঁদা / চিপা / ভাঙা দাঁত</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="damagedTooth" value="দাঁত চিপা"> দাঁত চিপা</label>
-        <label><input type="checkbox" name="damagedTooth" value="দাঁত ভাঙা"> দাঁত ভাঙা</label>
-        <label><input type="checkbox" name="damagedTooth" value="খাওয়ার সময় চিপা লাগা"> খাওয়ার সময় চিপা লাগা</label>
-        <label><input type="checkbox" name="damagedTooth" value="শক্ত খাবারে চিপা"> শক্ত খাবারে চিপা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১২. চোয়াল ও দাঁতের মূল সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">দাঁতের মূল</h4>
+                        <label><input type="checkbox" name="jawRootProblems" value="দাঁতের গোড়ায় ব্যথা"> দাঁতের গোড়ায় ব্যথা</label>
+                        <label><input type="checkbox" name="jawRootProblems" value="দাঁতের মূলে ফোলা"> দাঁতের মূলে ফোলা</label>
+                        <label><input type="checkbox" name="jawRootProblems" value="দাঁতের মূলে পুঁজ"> দাঁতের মূলে পুঁজ</label>
+                        <label><input type="checkbox" name="jawRootProblems" value="দাঁতের মূলে চাপ দিলে ব্যথা"> দাঁতের মূলে চাপ দিলে ব্যথা</label>
+                        <h4 class="sub-heading">চোয়াল</h4>
+                        <label><input type="checkbox" name="jawRootProblems" value="চোয়ালে ব্যথা"> চোয়ালে ব্যথা</label>
+                        <label><input type="checkbox" name="jawRootProblems" value="মুখ খুলতে কষ্ট"> মুখ খুলতে কষ্ট</label>
+                        <label><input type="checkbox" name="jawRootProblems" value="চোয়াল আটকে যাওয়া"> চোয়াল আটকে যাওয়া</label>
+                    </div>
+                </div>
 
-<!-- ১১. দুর্গন্ধ / নর্দমা গন্ধ -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১১. দুর্গন্ধ / নর্দমা গন্ধ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="mouthOdor" value="মুখে দুর্গন্ধ"> মুখে দুর্গন্ধ</label>
-        <label><input type="checkbox" name="mouthOdor" value="মাড়িতে পুঁজ গন্ধ"> মাড়িতে পুঁজ গন্ধ</label>
-        <label><input type="checkbox" name="mouthOdor" value="দাঁতের চারপাশে বাজে গন্ধ"> দাঁতের চারপাশে বাজে গন্ধ</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৩. দাঁত ঘষা ও কামড়ানো</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">দাঁত ঘষা ও কামড়ানো</h4>
+                        <label><input type="checkbox" name="teethGrinding" value="ঘুমের মধ্যে দাঁত ঘষা"> ঘুমের মধ্যে দাঁত ঘষা</label>
+                        <label><input type="checkbox" name="teethGrinding" value="মানসিক চাপে দাঁত কামড়ানো"> মানসিক চাপে দাঁত কামড়ানো</label>
+                        <label><input type="checkbox" name="teethGrinding" value="দিনে দাঁত কামড়ে ধরে থাকে"> দিনে দাঁত কামড়ে ধরে থাকে</label>
+                    </div>
+                </div>
 
-<!-- ১২. চোয়াল ও দাঁতের মূল সমস্যা -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১২. চোয়াল ও দাঁতের মূল সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="jawRootProblems" value="দাঁতের গোড়ায় ব্যথা"> দাঁতের গোড়ায় ব্যথা</label>
-        <label><input type="checkbox" name="jawRootProblems" value="মূল ফোলা"> মূল ফোলা</label>
-        <label><input type="checkbox" name="jawRootProblems" value="মূল পুঁজ"> মূল পুঁজ</label>
-        <label><input type="checkbox" name="jawRootProblems" value="মূল চাপ দিলে ব্যথা"> মূল চাপ দিলে ব্যথা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৪. দাঁতের চারপাশে প্রদাহ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">প্রদাহ ও ফোলা</h4>
+                        <label><input type="checkbox" name="toothInflammation" value="মাড়ি ও দাঁতের গোড়া লাল হওয়া"> মাড়ি ও দাঁতের গোড়া লাল হওয়া</label>
+                        <label><input type="checkbox" name="toothInflammation" value="দাঁতের চারপাশে প্রদাহ"> দাঁতের চারপাশে প্রদাহ</label>
+                        <label><input type="checkbox" name="toothInflammation" value="দাঁতের চারপাশে ফোলা"> দাঁতের চারপাশে ফোলা</label>
+                        <label><input type="checkbox" name="toothInflammation" value="গাল ফুলে যাওয়া"> গাল ফুলে যাওয়া</label>
+                        <h4 class="sub-heading">ব্যথা</h4>
+                        <label><input type="checkbox" name="toothInflammation" value="দাঁতের চারপাশে ব্যথা"> দাঁতের চারপাশে ব্যথা</label>
+                        <label><input type="checkbox" name="toothInflammation" value="চাপ সহ্য হয় না"> চাপ সহ্য হয় না</label>
+                    </div>
+                </div>
 
-<!-- ১৩. দাঁত কামড়ানো -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১৩. দাঁত কামড়ানো</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="teethGrinding" value="ঘুমের মধ্যে দাঁত ঘষা"> ঘুমের মধ্যে দাঁত ঘষা</label>
-        <label><input type="checkbox" name="teethGrinding" value="নার্ভাস টেনশনে দাঁত কামড়ানো"> নার্ভাস টেনশনে দাঁত কামড়ানো</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৫. দাঁতের স্নায়ুজনিত লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">স্নায়ুর লক্ষণ</h4>
+                        <label><input type="checkbox" name="toothNerveSymptoms" value="স্নায়ুতে টান ধরা"> স্নায়ুতে টান ধরা</label>
+                        <label><input type="checkbox" name="toothNerveSymptoms" value="ঠান্ডায় তীব্র ব্যথা"> ঠান্ডায় তীব্র ব্যথা</label>
+                        <label><input type="checkbox" name="toothNerveSymptoms" value="চোয়ালে স্নায়ুর ঝাঁকুনি"> চোয়ালে স্নায়ুর ঝাঁকুনি</label>
+                        <label><input type="checkbox" name="toothNerveSymptoms" value="ব্যথা হঠাৎ আসে হঠাৎ যায়"> ব্যথা হঠাৎ আসে হঠাৎ যায়</label>
+                        <label><input type="checkbox" name="toothNerveSymptoms" value="মুখে ছোঁয়া লাগলে ব্যথা ঝাঁকি দেয়"> মুখে ছোঁয়া লাগলে ব্যথা ঝাঁকি দেয়</label>
+                    </div>
+                </div>
 
-<!-- ১৪. দাঁতের চারপাশে প্রদাহ -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১৪. দাঁতের চারপাশে প্রদাহ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="toothInflammation" value="মাড়ি ও দাঁতের গোড়া লাল হওয়া"> মাড়ি ও দাঁতের গোড়া লাল হওয়া</label>
-        <label><input type="checkbox" name="toothInflammation" value="প্রদাহ"> প্রদাহ</label>
-        <label><input type="checkbox" name="toothInflammation" value="দাঁতের চারপাশে ব্যথা"> দাঁতের চারপাশে ব্যথা</label>
-        <label><input type="checkbox" name="toothInflammation" value="চাপ সহ্য না করা"> চাপ সহ্য না করা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৬. দাঁত তোলার পর সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">দাঁত তোলার পর</h4>
+                        <label><input type="checkbox" name="postExtraction" value="দাঁত তোলার পর রক্ত পড়ে"> দাঁত তোলার পর রক্ত পড়ে</label>
+                        <label><input type="checkbox" name="postExtraction" value="রক্ত বন্ধ হতে দেরি"> রক্ত বন্ধ হতে দেরি</label>
+                        <label><input type="checkbox" name="postExtraction" value="দাঁত তোলার পর ব্যথা"> দাঁত তোলার পর ব্যথা</label>
+                        <label><input type="checkbox" name="postExtraction" value="ক্ষত শুকাতে দেরি"> ক্ষত শুকাতে দেরি</label>
+                        <label><input type="checkbox" name="postExtraction" value="দাঁত তোলার পর ফোলা"> দাঁত তোলার পর ফোলা</label>
+                        <label><input type="checkbox" name="postExtraction" value="দাঁত তোলার পর পুঁজ হওয়া"> দাঁত তোলার পর পুঁজ হওয়া</label>
+                    </div>
+                </div>
 
-<!-- ১৫. দাঁতের স্নায়ুজনিত লক্ষণ -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১৫. দাঁতের স্নায়ুজনিত লক্ষণ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="toothNerveSymptoms" value="স্নায়ু টান ধরা"> স্নায়ু টান ধরা</label>
-        <label><input type="checkbox" name="toothNerveSymptoms" value="ঠান্ডায় তীব্র ব্যথা"> ঠান্ডায় তীব্র ব্যথা</label>
-        <label><input type="checkbox" name="toothNerveSymptoms" value="চোয়ালে স্নায়ুর ঝাঁকুনি"> চোয়ালে স্নায়ুর ঝাঁকুনি</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৭. অন্যান্য সাধারণ লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">অন্যান্য লক্ষণ</h4>
+                        <label><input type="checkbox" name="otherToothSymptoms" value="দাঁতে চাপ লাগে"> দাঁতে চাপ লাগে</label>
+                        <label><input type="checkbox" name="otherToothSymptoms" value="দাঁত ঢিলা অনুভব হয়"> দাঁত ঢিলা অনুভব হয়</label>
+                        <label><input type="checkbox" name="otherToothSymptoms" value="দাঁত লম্বা মনে হয়"> দাঁত লম্বা মনে হয়</label>
+                        <label><input type="checkbox" name="otherToothSymptoms" value="মুখে লালা বেশি"> মুখে লালা বেশি</label>
+                        <h4 class="sub-heading">ব্যথা ছড়িয়ে যাওয়া</h4>
+                        <label><input type="checkbox" name="otherToothSymptoms" value="ব্যথা কানে ছড়িয়ে যায়"> ব্যথা কানে ছড়িয়ে যায়</label>
+                        <label><input type="checkbox" name="otherToothSymptoms" value="ব্যথা মাথায় ছড়িয়ে যায়"> ব্যথা মাথায় ছড়িয়ে যায়</label>
+                    </div>
+                </div>
 
-<!-- ১৬. দাঁত তুলবার পর সমস্যা -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১৬. দাঁত তুলবার পর সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="postExtraction" value="রক্ত পড়া"> রক্ত পড়া</label>
-        <label><input type="checkbox" name="postExtraction" value="ব্যথা"> ব্যথা</label>
-        <label><input type="checkbox" name="postExtraction" value="শুকাতে দেরি"> শুকাতে দেরি</label>
-        <label><input type="checkbox" name="postExtraction" value="ফোলা"> ফোলা</label>
-        <label><input type="checkbox" name="postExtraction" value="পুঁজ হওয়া"> পুঁজ হওয়া</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৮. কোন দাঁতে সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">কোন দাঁতে</h4>
+                        <label><input type="checkbox" name="tooth_location" value="উপরের দাঁতে সমস্যা"> উপরের দাঁতে সমস্যা</label>
+                        <label><input type="checkbox" name="tooth_location" value="নিচের দাঁতে সমস্যা"> নিচের দাঁতে সমস্যা</label>
+                        <label><input type="checkbox" name="tooth_location" value="ডান পাশের দাঁতে সমস্যা"> ডান পাশের দাঁতে সমস্যা</label>
+                        <label><input type="checkbox" name="tooth_location" value="বাম পাশের দাঁতে সমস্যা"> বাম পাশের দাঁতে সমস্যা</label>
+                        <label><input type="checkbox" name="tooth_location" value="সামনের দাঁতে সমস্যা"> সামনের দাঁতে সমস্যা</label>
+                        <label><input type="checkbox" name="tooth_location" value="পেছনের দাঁতে সমস্যা"> পেছনের দাঁতে সমস্যা</label>
+                        <label><input type="checkbox" name="tooth_location" value="আক্কেল দাঁতে সমস্যা"> আক্কেল দাঁতে সমস্যা</label>
+                    </div>
+                </div>
 
-<!-- ১৭. অন্যান্য সাধারণ লক্ষণ -->
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১৭. অন্যান্য সাধারণ লক্ষণ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="otherToothSymptoms" value="দাঁতে চাপ লাগে"> দাঁতে চাপ লাগে</label>
-        <label><input type="checkbox" name="otherToothSymptoms" value="ঢিলা অনুভব"> ঢিলা অনুভব</label>
-        <label><input type="checkbox" name="otherToothSymptoms" value="ব্যথা ছড়িয়ে কানে যাওয়া"> ব্যথা ছড়িয়ে কানে যাওয়া</label>
-        <label><input type="checkbox" name="otherToothSymptoms" value="ব্যথা ছড়িয়ে মাথায় যাওয়া"> ব্যথা ছড়িয়ে মাথায় যাওয়া</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৯. ব্যথা বাড়ে কমে যাতে</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ব্যথা বাড়ে</h4>
+                        <label><input type="checkbox" name="tooth_modalities" value="ঠান্ডা খাবারে ব্যথা বাড়ে"> ঠান্ডা খাবারে ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="tooth_modalities" value="গরম খাবারে ব্যথা বাড়ে"> গরম খাবারে ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="tooth_modalities" value="মিষ্টি খেলে ব্যথা বাড়ে"> মিষ্টি খেলে ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="tooth_modalities" value="শুয়ে থাকলে ব্যথা বাড়ে"> শুয়ে থাকলে ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="tooth_modalities" value="চাপ দিলে ব্যথা বাড়ে"> চাপ দিলে ব্যথা বাড়ে</label>
+                        <h4 class="sub-heading">ব্যথা কমে</h4>
+                        <label><input type="checkbox" name="tooth_modalities" value="বসে থাকলে ব্যথা কমে"> বসে থাকলে ব্যথা কমে</label>
+                        <label><input type="checkbox" name="tooth_modalities" value="হাঁটলে ব্যথা কমে"> হাঁটলে ব্যথা কমে</label>
+                        <label><input type="checkbox" name="tooth_modalities" value="চাপ দিলে ব্যথা কমে"> চাপ দিলে ব্যথা কমে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২০. খাবারের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">খাওয়ার কষ্ট</h4>
+                        <label><input type="checkbox" name="tooth_food" value="শক্ত খাবার খেতে পারে না"> শক্ত খাবার খেতে পারে না</label>
+                        <label><input type="checkbox" name="tooth_food" value="নরম খাবার খেতে হয়"> নরম খাবার খেতে হয়</label>
+                        <label><input type="checkbox" name="tooth_food" value="এক পাশ দিয়ে চিবাতে হয়"> এক পাশ দিয়ে চিবাতে হয়</label>
+                        <label><input type="checkbox" name="tooth_food" value="চিবালে ব্যথা বাড়ে"> চিবালে ব্যথা বাড়ে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২১. ব্রাশ ও মুখের যত্ন</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ব্রাশ ও অভ্যাস</h4>
+                        <label><input type="checkbox" name="tooth_care" value="ব্রাশ করলে মাড়ি থেকে রক্ত পড়ে"> ব্রাশ করলে মাড়ি থেকে রক্ত পড়ে</label>
+                        <label><input type="checkbox" name="tooth_care" value="দিনে একবার ব্রাশ করে"> দিনে একবার ব্রাশ করে</label>
+                        <label><input type="checkbox" name="tooth_care" value="ব্রাশ করে না"> ব্রাশ করে না</label>
+                        <label><input type="checkbox" name="tooth_care" value="পান সুপারি খায়"> পান সুপারি খায়</label>
+                        <label><input type="checkbox" name="tooth_care" value="তামাক খায়"> তামাক খায়</label>
+                        <label><input type="checkbox" name="tooth_care" value="ধূমপান করে"> ধূমপান করে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২২. ঘুমের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ঘুমের সাথে সম্পর্ক</h4>
+                        <label><input type="checkbox" name="tooth_sleep" value="ব্যথায় ঘুম ভাঙে"> ব্যথায় ঘুম ভাঙে</label>
+                        <label><input type="checkbox" name="tooth_sleep" value="রাতে ব্যথা বেড়ে ঘুম হয় না"> রাতে ব্যথা বেড়ে ঘুম হয় না</label>
+                        <label><input type="checkbox" name="tooth_sleep" value="সকালে উঠে চোয়াল ব্যথা থাকে"> সকালে উঠে চোয়াল ব্যথা থাকে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৩. ওষুধ ও চিকিৎসার ইতিহাস</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ওষুধ ও চিকিৎসা</h4>
+                        <label><input type="checkbox" name="tooth_medicine" value="ব্যথার ওষুধ খেয়েছে"> ব্যথার ওষুধ খেয়েছে</label>
+                        <label><input type="checkbox" name="tooth_medicine" value="অ্যান্টিবায়োটিক খেয়েছে"> অ্যান্টিবায়োটিক খেয়েছে</label>
+                        <label><input type="checkbox" name="tooth_medicine" value="দাঁত ভরাট করা হয়েছে"> দাঁত ভরাট করা হয়েছে</label>
+                        <label><input type="checkbox" name="tooth_medicine" value="রুট ক্যানেল করা হয়েছে"> রুট ক্যানেল করা হয়েছে</label>
+                        <label><input type="checkbox" name="tooth_medicine" value="দাঁত তোলা হয়েছে"> দাঁত তোলা হয়েছে</label>
+                        <label><input type="checkbox" name="tooth_medicine" value="কৃত্রিম দাঁত লাগানো হয়েছে"> কৃত্রিম দাঁত লাগানো হয়েছে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৪. পরীক্ষা করা হয়েছে কিনা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পরীক্ষা</h4>
+                        <label><input type="checkbox" name="tooth_test" value="দাঁতের এক্সরে করা হয়েছে"> দাঁতের এক্সরে করা হয়েছে</label>
+                        <label><input type="checkbox" name="tooth_test" value="দাঁতের ডাক্তার দেখানো হয়েছে"> দাঁতের ডাক্তার দেখানো হয়েছে</label>
+                        <label><input type="checkbox" name="tooth_test" value="কোনো পরীক্ষা করা হয়নি"> কোনো পরীক্ষা করা হয়নি</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৫. পরিবারে ইতিহাস</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পরিবারের ইতিহাস</h4>
+                        <label><input type="checkbox" name="tooth_family" value="পরিবারে দাঁতের ক্ষয় বেশি"> পরিবারে দাঁতের ক্ষয় বেশি</label>
+                        <label><input type="checkbox" name="tooth_family" value="পরিবারে মাড়ির রোগ আছে"> পরিবারে মাড়ির রোগ আছে</label>
+                        <label><input type="checkbox" name="tooth_family" value="পরিবারে অল্প বয়সে দাঁত পড়েছে"> পরিবারে অল্প বয়সে দাঁত পড়েছে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৬. অন্য রোগের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">অন্য রোগ</h4>
+                        <label><input type="checkbox" name="tooth_other" value="ডায়াবেটিস আছে"> ডায়াবেটিস আছে</label>
+                        <label><input type="checkbox" name="tooth_other" value="রক্তস্বল্পতা আছে"> রক্তস্বল্পতা আছে</label>
+                        <label><input type="checkbox" name="tooth_other" value="ক্যালসিয়ামের অভাব আছে"> ক্যালসিয়ামের অভাব আছে</label>
+                        <label><input type="checkbox" name="tooth_other" value="গর্ভাবস্থায় মাড়ি থেকে রক্ত পড়ে"> গর্ভাবস্থায় মাড়ি থেকে রক্ত পড়ে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৭. দৈনন্দিন কাজে প্রভাব</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">দৈনন্দিন প্রভাব</h4>
+                        <label><input type="checkbox" name="tooth_daily" value="খেতে কষ্ট হয়"> খেতে কষ্ট হয়</label>
+                        <label><input type="checkbox" name="tooth_daily" value="কথা বলতে কষ্ট হয়"> কথা বলতে কষ্ট হয়</label>
+                        <label><input type="checkbox" name="tooth_daily" value="কাজে মন বসে না"> কাজে মন বসে না</label>
+                        <label><input type="checkbox" name="tooth_daily" value="হাসতে লজ্জা লাগে"> হাসতে লজ্জা লাগে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৮. মানসিক চাপের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">মানসিক চাপে</h4>
+                        <label><input type="checkbox" name="tooth_stress" value="দুশ্চিন্তায় দাঁত কামড়ায়"> দুশ্চিন্তায় দাঁত কামড়ায়</label>
+                        <label><input type="checkbox" name="tooth_stress" value="রাগে দাঁত কামড়ায়"> রাগে দাঁত কামড়ায়</label>
+                        <label><input type="checkbox" name="tooth_stress" value="ব্যথায় খিটখিটে হয়ে যায়"> ব্যথায় খিটখিটে হয়ে যায়</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৯. সতর্ক লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">জরুরি লক্ষণ</h4>
+                        <label><input type="checkbox" name="tooth_warning" value="মুখ ও গাল অনেক ফুলে গেছে"> মুখ ও গাল অনেক ফুলে গেছে</label>
+                        <label><input type="checkbox" name="tooth_warning" value="জ্বরসহ দাঁত ব্যথা"> জ্বরসহ দাঁত ব্যথা</label>
+                        <label><input type="checkbox" name="tooth_warning" value="মুখ খুলতে পারছে না"> মুখ খুলতে পারছে না</label>
+                        <label><input type="checkbox" name="tooth_warning" value="গিলতে কষ্ট হচ্ছে"> গিলতে কষ্ট হচ্ছে</label>
+                        <label><input type="checkbox" name="tooth_warning" value="রক্ত বন্ধ হচ্ছে না"> রক্ত বন্ধ হচ্ছে না</label>
+                        <label><input type="checkbox" name="tooth_warning" value="পুঁজ বের হচ্ছে"> পুঁজ বের হচ্ছে</label>
+                        <label><input type="checkbox" name="tooth_warning" value="চোখের দিকে ফোলা ছড়িয়েছে"> চোখের দিকে ফোলা ছড়িয়েছে</label>
+                    </div>
+                </div>
+
+                <div id="section-30-container"><p style="padding:12px;color:#718096;">৩০ নম্বর লোড হচ্ছে...</p></div>
+                <script src="assets/js/section-30.js?v=2"></script>
 
                 <div id="additional-sections-container"></div>
 
@@ -700,7 +566,7 @@
                                     });
                                 }
                             })
-                            .catch(error => console.error('⚠️ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
                     });
                 </script>
 
@@ -794,3 +660,4 @@
 
 </body>
 </html>
+
