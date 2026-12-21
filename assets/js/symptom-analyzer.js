@@ -52,6 +52,7 @@ function generateSymptomPrompt() {
 
     const checkboxNames = [
         { name: 'startedWhen', label: 'রোগ শুরুর সময়কাল' },
+        { name: 'additionalPageSymptoms', label: '৩০. অন্য পেজ থেকে অতিরিক্ত লক্ষণ' },
         { name: 'aggravationFactors', label: 'রোগ বৃদ্ধির কারণ ও সময়' },
         { name: 'aggravationdeasis', label: 'রোগ উপশমের কারণ ও সময়' },
         { name: 'diseaseSelection', label: 'রোগীর অন্যান্য রোগ' },
@@ -123,12 +124,12 @@ function displayResult() {
 function getResultText() {
     const resultDiv = document.getElementById('result');
     if (!resultDiv) {
-        alert('⚠️ ফলাফল বক্স পাওয়া যায়নি!');
+        alert('⚠ ফলাফল বক্স পাওয়া যায়নি!');
         return null;
     }
     const text = resultDiv.innerText;
     if (!text || text.trim() === '') {
-        alert('⚠️ প্রথমে "জেনারেট করুন" বাটনে ক্লিক করে প্রম্পট তৈরি করুন।');
+        alert('⚠ প্রথমে "জেনারেট করুন" বাটনে ক্লিক করে প্রম্পট তৈরি করুন।');
         return null;
     }
     return text;
@@ -199,7 +200,7 @@ function openPerplexity() {
 function createButtons() {
     const container = document.getElementById('button-container');
     if (!container) {
-        console.warn('⚠️ button-container পাওয়া যায়নি!');
+        console.warn('⚠ button-container পাওয়া যায়নি!');
         return;
     }
 
@@ -271,4 +272,3 @@ document.addEventListener('DOMContentLoaded', function() {
 
     console.log('✅ Symptom Analyzer লোড হয়েছে! (বাটন ডায়নামিক্যালি তৈরি)');
 });
-
