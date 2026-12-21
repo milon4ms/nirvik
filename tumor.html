@@ -408,42 +408,63 @@
             <!-- ===== ফর্ম ===== -->
             <form id="symptomForm">
 
+               <!-- ১. রোগের বর্ণনা ও কারণ -->
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
                         <span>১. রোগের বর্ণনা ও রোগের কারণ</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <textarea name="diseaseDescription" style="width: 100%; min-height: 100px; padding: 10px; margin-top: 5px; box-sizing: border-box;"></textarea>
+                        <h4 class="sub-heading">রোগের বিবরণ লিখুন</h4>
+                        <textarea name="diseaseDescription" placeholder="রোগের নাম ও শরীরের কোথায় হয়েছে লিখুন।&#10;কেমন অনুভূতি হয়, ব্যথা বা কষ্টটা কেমন লাগে লিখুন।&#10;কী কারণে বা কোন ঘটনার পর থেকে শুরু হয়েছে লিখুন।&#10;আগে কোনো চিকিৎসা বা ওষুধ খেয়ে থাকলে তাও লিখুন।" style="width: 100%; min-height: 100px; padding: 10px; margin-top: 5px; box-sizing: border-box;"></textarea>
                     </div>
                 </div>
 
+                <!-- ২. রোগ শুরুর সময়কাল -->
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>২.রোগ শুরুর সময়কাল</span>
+                        <span>২. রোগ শুরুর সময়কাল</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <label><input name="startedWhen" type="checkbox" value="১-৩ দিন"> ১-৩ দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="৪-২১দিন"> ৪-২১দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="১৫দিন-১মাস"> ১৫দিন-১মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="১মাস-৩মাস"> ১মাস-৩মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="অনেক পুরাতন"> অনেক পুরাতন</label>
-                        <label><input name="startedWhen" type="checkbox" value="হঠাৎ শুরু"> হঠাৎ শুরু</label>
-                        <label><input name="startedWhen" type="checkbox" value="ধীরে শুরু"> ধীরে শুরু</label><br>
-                        <label><input name="startedWhen" type="checkbox" value="গ্রীষ্মে শুরু"> গ্রীষ্মে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বর্ষায় শুরু"> বর্ষায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="শীতে শুরু"> শীতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="শরতে শুরু"> শরতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="হেমন্তে শুরু"> হেমন্তে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সকালে শুরু"> সকালে</label>
-                        <label><input name="startedWhen" type="checkbox" value="দুপুরে শুরু"> দুপুরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বিকেলে শুরু"> বিকেলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সন্ধ্যায় শুরু"> সন্ধ্যায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="মধ্যরাতে শুরু"> মধ্যরাতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ভোরে শুরু"> ভোরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুম থেকে উঠলে শুরু"> ঘুম থেকে উঠলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুমাতে গেলে শুরু"> ঘুমাতে গেলে</label>
+                        <h4 class="sub-heading">কতদিন ধরে আছে</h4>
+                        <label><input type="checkbox" name="startedWhen" value="রোগ ১-৩ দিন ধরে আছে"> ১-৩ দিন</label>
+                        <label><input type="checkbox" name="startedWhen" value="রোগ ৪-৭ দিন ধরে আছে"> ৪-৭ দিন</label>
+                        <label><input type="checkbox" name="startedWhen" value="রোগ ৮-১৪ দিন ধরে আছে"> ৮-১৪ দিন</label>
+                        <label><input type="checkbox" name="startedWhen" value="রোগ ১৫ দিন থেকে ১ মাস ধরে আছে"> ১৫ দিন-১ মাস</label>
+                        <label><input type="checkbox" name="startedWhen" value="রোগ ১-৩ মাস ধরে আছে"> ১-৩ মাস</label>
+                        <label><input type="checkbox" name="startedWhen" value="রোগ ৩-৬ মাস ধরে আছে"> ৩-৬ মাস</label>
+                        <label><input type="checkbox" name="startedWhen" value="রোগ ৬ মাস থেকে ১ বছর ধরে আছে"> ৬ মাস-১ বছর</label>
+                        <label><input type="checkbox" name="startedWhen" value="রোগ ১ বছরের বেশি সময় ধরে আছে"> ১ বছরের বেশি</label>
+                        <label><input type="checkbox" name="startedWhen" value="অনেক পুরাতন রোগ"> অনেক পুরাতন</label>
+
+                        <h4 class="sub-heading">শুরুর ধরন</h4>
+                        <label><input type="checkbox" name="startedWhen" value="রোগ হঠাৎ শুরু হয়েছে"> হঠাৎ শুরু</label>
+                        <label><input type="checkbox" name="startedWhen" value="রোগ ধীরে ধীরে শুরু হয়েছে"> ধীরে ধীরে শুরু</label>
+                        <label><input type="checkbox" name="startedWhen" value="রোগ মাঝে মাঝে সেরে আবার ফিরে আসে"> সেরে আবার ফিরে আসে</label>
+                        <label><input type="checkbox" name="startedWhen" value="রোগ নির্দিষ্ট সময় পরপর ফিরে আসে"> নির্দিষ্ট সময় পরপর ফিরে আসে</label>
+
+                        <h4 class="sub-heading">ঋতু অনুযায়ী শুরু</h4>
+                        <label><input type="checkbox" name="startedWhen" value="গ্রীষ্মে রোগ শুরু হয়েছে"> গ্রীষ্মে</label>
+                        <label><input type="checkbox" name="startedWhen" value="বর্ষায় রোগ শুরু হয়েছে"> বর্ষায়</label>
+                        <label><input type="checkbox" name="startedWhen" value="শরতে রোগ শুরু হয়েছে"> শরতে</label>
+                        <label><input type="checkbox" name="startedWhen" value="হেমন্তে রোগ শুরু হয়েছে"> হেমন্তে</label>
+                        <label><input type="checkbox" name="startedWhen" value="শীতে রোগ শুরু হয়েছে"> শীতে</label>
+                        <label><input type="checkbox" name="startedWhen" value="বসন্তে রোগ শুরু হয়েছে"> বসন্তে</label>
+
+                        <h4 class="sub-heading">দিনের সময় অনুযায়ী শুরু</h4>
+                        <label><input type="checkbox" name="startedWhen" value="ভোরে রোগ শুরু হয়"> ভোরে</label>
+                        <label><input type="checkbox" name="startedWhen" value="সকালে রোগ শুরু হয়"> সকালে</label>
+                        <label><input type="checkbox" name="startedWhen" value="দুপুরে রোগ শুরু হয়"> দুপুরে</label>
+                        <label><input type="checkbox" name="startedWhen" value="বিকেলে রোগ শুরু হয়"> বিকেলে</label>
+                        <label><input type="checkbox" name="startedWhen" value="সন্ধ্যায় রোগ শুরু হয়"> সন্ধ্যায়</label>
+                        <label><input type="checkbox" name="startedWhen" value="রাতে রোগ শুরু হয়"> রাতে</label>
+                        <label><input type="checkbox" name="startedWhen" value="মধ্যরাতে রোগ শুরু হয়"> মধ্যরাতে</label>
+
+                        <h4 class="sub-heading">ঘুমের সাথে সম্পর্ক</h4>
+                        <label><input type="checkbox" name="startedWhen" value="ঘুমাতে গেলে রোগ শুরু হয়"> ঘুমাতে গেলে</label>
+                        <label><input type="checkbox" name="startedWhen" value="ঘুমের মধ্যে রোগ শুরু হয়"> ঘুমের মধ্যে</label>
+                        <label><input type="checkbox" name="startedWhen" value="ঘুম থেকে উঠলে রোগ শুরু হয়"> ঘুম থেকে উঠলে</label>
                     </div>
                 </div>
 
