@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> হাতের সব সমস্যার কেসটেকিং  - নির্ভীক হোমিও</title>
+    <title>হাতের সব সমস্যার কেসটেকিং - নির্ভীক হোমিও</title>
 
     <!-- ============================================================ -->
     <!-- অ্যাক্সেস কন্ট্রোল – শুধুমাত্র পেইড ইউজার প্রবেশ করতে পারবে     -->
@@ -38,357 +38,8 @@
         }
     </script>
 
-    <style>
-        body {
-            font-family: 'SolaimanLipi', system-ui, sans-serif;
-            -webkit-user-select: none;
-            /* Safari */
-            -moz-user-select: none;
-            /* Firefox */
-            -ms-user-select: none;
-            /* IE */
-            user-select: none;
-            /* Standard */
-        }
-
-        /* রেজাল্ট এলাকা কপি প্রটেক্ট */
-        #result {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        /* টেক্সট এরিয়া ও ইনপুট ফিল্ড - ইউজার যেন টাইপ করতে পারে */
-        textarea,
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
-            -webkit-user-select: text;
-            -moz-user-select: text;
-            -ms-user-select: text;
-            user-select: text;
-        }
-
-        /* চেকবক্স ও লেবেল - সিলেক্ট বন্ধ */
-        .checkbox-group label {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        .container-custom {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            padding: 30px;
-        }
-
-        .page-header {
-            text-align: center;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #e2e8f0;
-            margin-bottom: 25px;
-        }
-
-        .page-header h1 {
-            font-size: 28px;
-            color: #2d3748;
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .page-header p {
-            color: #718096;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        /* ===== সেকশন স্টাইল ===== */
-        .section {
-            background: #f7fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            margin-bottom: 16px;
-            overflow: hidden;
-            transition: all 0.2s;
-        }
-
-        .section:hover {
-            border-color: #00b8a9;
-        }
-
-        .section h3 {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-            font-size: 18px;
-            padding: 12px 18px;
-            cursor: pointer;
-            user-select: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.2s;
-        }
-
-        .section h3:hover {
-            background: linear-gradient(135deg, #00897b, #00695c);
-        }
-
-        .section h3 .arrow {
-            font-size: 12px;
-            transition: transform 0.3s;
-            display: inline-block;
-        }
-
-        .section h3 .arrow.open {
-            transform: rotate(180deg);
-        }
-
-        .checkbox-group {
-            padding: 16px 20px;
-            display: none;
-            flex-wrap: wrap;
-            gap: 8px 16px;
-            background: white;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .checkbox-group.open {
-            display: flex;
-        }
-
-        .checkbox-group label {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 14px;
-            color: #2d3748;
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 6px;
-            transition: background 0.15s;
-        }
-
-        .checkbox-group label:hover {
-            background: #edf2f7;
-        }
-
-        .checkbox-group input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: #00b8a9;
-            cursor: pointer;
-        }
-
-        .section-content {
-            display: none;
-        }
-
-        .section-content.open {
-            display: block;
-        }
-
-        textarea,
-        input[type="text"] {
-            width: 100%;
-            padding: 10px 14px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 15px;
-            font-family: inherit;
-            transition: border-color 0.2s;
-            background: white;
-            margin: 0;
-        }
-
-        textarea:focus,
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #00b8a9;
-            box-shadow: 0 0 0 3px rgba(0, 184, 169, 0.1);
-        }
-
-        .section textarea {
-            border: none;
-            border-radius: 0;
-            padding: 16px 20px;
-            background: #f7fafc;
-        }
-
-        .section textarea:focus {
-            background: white;
-            box-shadow: inset 0 0 0 2px #00b8a9;
-        }
-
-        /* ===== বাটন স্টাইল (JS তৈরি করবে) ===== */
-        .button-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 20px 0 10px;
-            padding: 16px 0;
-            border-top: 2px solid #e2e8f0;
-        }
-
-        .btn {
-            padding: 8px 14px;
-            font-size: 13px;
-            font-weight: 600;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            font-family: inherit;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-        }
-
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-        }
-
-        .btn-copy {
-            background: #718096;
-            color: white;
-        }
-
-        .btn-gemini {
-            background: #4285f4;
-            color: white;
-        }
-
-        .btn-chatgpt {
-            background: #10a37f;
-            color: white;
-        }
-
-        .btn-grok {
-            background: #000000;
-            color: white;
-        }
-
-        .btn-deepseek {
-            background: #4a6cf7;
-            color: white;
-        }
-
-        .btn-perplexity {
-            background: #1f2937;
-            color: white;
-        }
-
-        .btn-pink {
-            background: linear-gradient(135deg, #d53f8c, #b83280);
-            color: white;
-        }
-
-        .btn-sm {
-            padding: 6px 12px;
-            font-size: 12px;
-            border-radius: 6px;
-        }
-
-        #result {
-            background: #f7fafc;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 20px 24px;
-            min-height: 120px;
-            margin-top: 20px;
-            font-size: 15px;
-            line-height: 1.8;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            transition: all 0.3s;
-        }
-
-        #result:empty::before {
-            content: '📋 এখানে রোগ বিশ্লেষণ/প্রম্পট দেখাবে...';
-            color: #a0aec0;
-            font-style: italic;
-        }
-
-        #result h5 {
-            color: #00b8a9;
-            font-size: 16px;
-            margin-bottom: 12px;
-        }
-
-        #result p {
-            margin-bottom: 6px;
-            padding: 4px 0;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-
-        #result p strong {
-            color: #2d3748;
-            min-width: 140px;
-            display: inline-block;
-        }
-
-        .footer-note {
-            text-align: center;
-            padding-top: 20px;
-            margin-top: 20px;
-            border-top: 2px solid #e2e8f0;
-            font-size: 13px;
-            color: #a0aec0;
-        }
-
-        @media (max-width: 700px) {
-            .container-custom {
-                padding: 16px;
-            }
-
-            .page-header h1 {
-                font-size: 22px;
-            }
-
-            .section h3 {
-                font-size: 16px;
-                padding: 10px 14px;
-            }
-
-            .checkbox-group {
-                padding: 12px 14px;
-                gap: 4px 10px;
-            }
-
-            .checkbox-group label {
-                font-size: 13px;
-            }
-
-            .btn {
-                padding: 6px 10px;
-                font-size: 11px;
-            }
-
-            .button-group {
-                gap: 6px;
-            }
-
-            #result p strong {
-                min-width: 100px;
-                display: inline;
-            }
-        }
-    </style>
+    <!-- কমন স্টাইল -->
+    <link rel="stylesheet" href="assets/snippets/common-style.css">
 </head>
 <body class="bg-gradient-to-br from-teal-50 to-cyan-50 min-h-screen flex flex-col">
 
@@ -401,300 +52,388 @@
 
             <!-- পেজ হেডার -->
             <div class="page-header">
-                <h1>  হাতের সব সমস্যার কেসটেকিং </h1>
+                <h1>🌿 হাতের সব সমস্যার কেসটেকিং</h1>
                 <p>রোগীর সম্পূর্ণ লক্ষণ সংগ্রহ ও AI-সহায়তা বিশ্লেষণ</p>
             </div>
 
             <!-- ===== ফর্ম ===== -->
             <form id="symptomForm">
 
+                <div id="section-1-to-2-container"></div>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        fetch('assets/snippets/section-1-to-2.html')
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error('স্নিপেট ফাইলটি খুঁজে পাওয়া যায়নি (404)');
+                                }
+                                return response.text();
+                            })
+                            .then(htmlData => {
+                                const container = document.getElementById('section-1-to-2-container');
+                                if (container) {
+                                    container.innerHTML = htmlData;
+                                    console.log('✅ Section 1 to 2 সফলভাবে লোড হয়েছে!');
+
+                                    container.querySelectorAll('.checkbox-group').forEach(group => {
+                                        group.style.display = 'none';
+                                        group.classList.remove('open');
+                                    });
+                                }
+                            })
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                    });
+                </script>
+
+
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>১. রোগের বর্ণনা ও রোগের কারণ</span>
+                        <span>৩. হাতের চামড়া ও ত্বকের সমস্যা</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <textarea name="diseaseDescription" style="width: 100%; min-height: 100px; padding: 10px; margin-top: 5px; box-sizing: border-box;"></textarea>
+                        <h4 class="sub-heading">ত্বকের অবস্থা</h4>
+                        <label><input type="checkbox" name="hand_skin" value="শুষ্ক ত্বক"> শুষ্ক ত্বক</label>
+                        <label><input type="checkbox" name="hand_skin" value="ফাটা চামড়া"> ফাটা চামড়া</label>
+                        <label><input type="checkbox" name="hand_skin" value="চামড়া ওঠা"> চামড়া ওঠা</label>
+                        <label><input type="checkbox" name="hand_skin" value="খসখসে ত্বক"> খসখসে ত্বক</label>
+                        <h4 class="sub-heading">র্যাশ ও চুলকানি</h4>
+                        <label><input type="checkbox" name="hand_skin" value="র্যাশ"> র্যাশ</label>
+                        <label><input type="checkbox" name="hand_skin" value="লালচে ভাব"> লালচে ভাব</label>
+                        <label><input type="checkbox" name="hand_skin" value="চুলকানি"> চুলকানি</label>
+                        <label><input type="checkbox" name="hand_skin" value="ফুসকুড়ি"> ফুসকুড়ি</label>
+                        <label><input type="checkbox" name="hand_skin" value="ফোস্কা"> ফোস্কা</label>
+                        <h4 class="sub-heading">ঘা ও সংক্রমণ</h4>
+                        <label><input type="checkbox" name="hand_skin" value="খোসপাঁচড়া"> খোসপাঁচড়া</label>
+                        <label><input type="checkbox" name="hand_skin" value="পানিপড়া ঘা"> পানিপড়া ঘা</label>
+                        <label><input type="checkbox" name="hand_skin" value="পুঁজযুক্ত ঘা"> পুঁজযুক্ত ঘা</label>
+                        <label><input type="checkbox" name="hand_skin" value="একজিমা"> একজিমা</label>
+                        <label><input type="checkbox" name="hand_skin" value="আঁচিল"> আঁচিল</label>
                     </div>
                 </div>
 
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>২.রোগ শুরুর সময়কাল</span>
+                        <span>৪. হাতের ব্যথা ও অস্বস্তি</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <label><input name="startedWhen" type="checkbox" value="১-৩ দিন"> ১-৩ দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="৪-২১দিন"> ৪-২১দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="১৫দিন-১মাস"> ১৫দিন-১মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="১মাস-৩মাস"> ১মাস-৩মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="অনেক পুরাতন"> অনেক পুরাতন</label>
-                        <label><input name="startedWhen" type="checkbox" value="হঠাৎ শুরু"> হঠাৎ শুরু</label>
-                        <label><input name="startedWhen" type="checkbox" value="ধীরে শুরু"> ধীরে শুরু</label><br>
-                        <label><input name="startedWhen" type="checkbox" value="গ্রীষ্মে শুরু"> গ্রীষ্মে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বর্ষায় শুরু"> বর্ষায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="শীতে শুরু"> শীতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="শরতে শুরু"> শরতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="হেমন্তে শুরু"> হেমন্তে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সকালে শুরু"> সকালে</label>
-                        <label><input name="startedWhen" type="checkbox" value="দুপুরে শুরু"> দুপুরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বিকেলে শুরু"> বিকেলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সন্ধ্যায় শুরু"> সন্ধ্যায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="মধ্যরাতে শুরু"> মধ্যরাতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ভোরে শুরু"> ভোরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুম থেকে উঠলে শুরু"> ঘুম থেকে উঠলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুমাতে গেলে শুরু"> ঘুমাতে গেলে</label>
+                        <h4 class="sub-heading">ব্যথার ধরন</h4>
+                        <label><input type="checkbox" name="hand_pain" value="হাত ব্যথা"> হাত ব্যথা</label>
+                        <label><input type="checkbox" name="hand_pain" value="তীব্র ব্যথা"> তীব্র ব্যথা</label>
+                        <label><input type="checkbox" name="hand_pain" value="জ্বালাপোড়া ব্যথা"> জ্বালাপোড়া ব্যথা</label>
+                        <label><input type="checkbox" name="hand_pain" value="ছুরিকাঘাতের মতো ব্যথা"> ছুরিকাঘাতের মতো ব্যথা</label>
+                        <label><input type="checkbox" name="hand_pain" value="টান ধরা ব্যথা"> টান ধরা ব্যথা</label>
+                        <label><input type="checkbox" name="hand_pain" value="ঝাঁকুনি ব্যথা"> ঝাঁকুনি ব্যথা</label>
+                        <label><input type="checkbox" name="hand_pain" value="ভোঁতা ব্যথা"> ভোঁতা ব্যথা</label>
+                        <label><input type="checkbox" name="hand_pain" value="কামড়ানো ব্যথা"> কামড়ানো ব্যথা</label>
+                        <h4 class="sub-heading">ব্যথা কখন বাড়ে</h4>
+                        <label><input type="checkbox" name="hand_pain" value="চাপ দিলে ব্যথা"> চাপ দিলে ব্যথা</label>
+                        <label><input type="checkbox" name="hand_pain" value="বিশ্রামে ব্যথা"> বিশ্রামে ব্যথা</label>
+                        <label><input type="checkbox" name="hand_pain" value="কাজে বাড়ে ব্যথা"> কাজে বাড়ে ব্যথা</label>
+                        <label><input type="checkbox" name="hand_pain" value="রাতে ব্যথা বাড়ে"> রাতে ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="hand_pain" value="ঠান্ডায় ব্যথা বাড়ে"> ঠান্ডায় ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="hand_pain" value="গরমে ব্যথা বাড়ে"> গরমে ব্যথা বাড়ে</label>
                     </div>
                 </div>
 
-               <div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৩. হাতের চামড়া ও ত্বকের সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" value="শুষ্ক ত্বক"> শুষ্ক ত্বক</label>
-        <label><input type="checkbox" value="ফাটা চামড়া"> ফাটা চামড়া</label>
-        <label><input type="checkbox" value="র্যা শ"> র্যা শ</label>
-        <label><input type="checkbox" value="লালচে ভাব"> লালচে ভাব</label>
-        <label><input type="checkbox" value="চুলকানি"> চুলকানি</label>
-        <label><input type="checkbox" value="ফুসকুড়ি"> ফুসকুড়ি</label>
-        <label><input type="checkbox" value="খোসপাঁচড়া"> খোসপাঁচড়া</label>
-        <label><input type="checkbox" value="পানিপড়া ঘা"> পানিপড়া ঘা</label>
-        <label><input type="checkbox" value="ফোস্কা"> ফোস্কা</label>
-        <label><input type="checkbox" value="চামড়া উঠা"> চামড়া উঠা</label>
-        <label><input type="checkbox" value="পুঁজযুক্ত ঘা"> পুঁজযুক্ত ঘা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৫. নার্ভ বা স্নায়ুর সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">অনুভূতি</h4>
+                        <label><input type="checkbox" name="hand_nerve" value="ঝিনঝিনি"> ঝিনঝিনি</label>
+                        <label><input type="checkbox" name="hand_nerve" value="অবশ ভাব"> অবশ ভাব</label>
+                        <label><input type="checkbox" name="hand_nerve" value="সুঁই ফোটার অনুভূতি"> সুঁই ফোটার অনুভূতি</label>
+                        <label><input type="checkbox" name="hand_nerve" value="স্নায়ু ব্যথা"> স্নায়ু ব্যথা</label>
+                        <label><input type="checkbox" name="hand_nerve" value="রাতে হাত অবশ হয়ে ঘুম ভাঙে"> রাতে হাত অবশ হয়ে ঘুম ভাঙে</label>
+                        <h4 class="sub-heading">শক্তি ও কাঁপুনি</h4>
+                        <label><input type="checkbox" name="hand_nerve" value="দুর্বলতা"> দুর্বলতা</label>
+                        <label><input type="checkbox" name="hand_nerve" value="শক্তি কমে যাওয়া"> শক্তি কমে যাওয়া</label>
+                        <label><input type="checkbox" name="hand_nerve" value="কাঁপুনি"> কাঁপুনি</label>
+                        <label><input type="checkbox" name="hand_nerve" value="জিনিস ধরলে হাত থেকে পড়ে যায়"> জিনিস ধরলে হাত থেকে পড়ে যায়</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৪. হাতের ব্যথা ও অস্বস্তি</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" value="হাত ব্যথা"> hand_pain</label>
-        <label><input type="checkbox" value="তীব্র ব্যথা"> তীব্র ব্যথা</label>
-        <label><input type="checkbox" value="জ্বালাপোড়া ব্যথা"> জ্বালাপোড়া ব্যথা</label>
-        <label><input type="checkbox" value="ছুরিকাঘাতের মতো ব্যথা"> ছুরিকাঘাতের মতো ব্যথা</label>
-        <label><input type="checkbox" value="টান ধরা ব্যথা"> টান ধরা ব্যথা</label>
-        <label><input type="checkbox" value="ঝাঁকুনি ব্যথা"> ঝাঁকুনি ব্যথা</label>
-        <label><input type="checkbox" value="চাপ দিলে ব্যথা"> চাপ দিলে ব্যথা</label>
-        <label><input type="checkbox" value="বিশ্রামে ব্যথা"> বিশ্রামে ব্যথা</label>
-        <label><input type="checkbox" value="কাজে বাড়ে ব্যথা"> কাজে বাড়ে ব্যথা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৬. হাতের পেশী ও টেন্ডন সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পেশীর অবস্থা</h4>
+                        <label><input type="checkbox" name="hand_muscle" value="পেশী টান"> পেশী টান</label>
+                        <label><input type="checkbox" name="hand_muscle" value="পেশী শক্ত"> পেশী শক্ত</label>
+                        <label><input type="checkbox" name="hand_muscle" value="পেশী দুর্বল"> পেশী দুর্বল</label>
+                        <label><input type="checkbox" name="hand_muscle" value="পেশীতে খিঁচুনি"> পেশীতে খিঁচুনি</label>
+                        <h4 class="sub-heading">টেন্ডন ও টান</h4>
+                        <label><input type="checkbox" name="hand_muscle" value="কাঁধ থেকে হাতে টান"> কাঁধ থেকে হাতে টান</label>
+                        <label><input type="checkbox" name="hand_muscle" value="টেন্ডনে ব্যথা"> টেন্ডনে ব্যথা</label>
+                        <label><input type="checkbox" name="hand_muscle" value="টান ধরার প্রবণতা"> টান ধরার প্রবণতা</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৫. নার্ভ/স্নায়ুর সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" value="ঝিনঝিনি"> ঝিনঝিনি</label>
-        <label><input type="checkbox" value="অবশ ভাব"> অবশ ভাব</label>
-        <label><input type="checkbox" value="সুঁই ফোটার অনুভূতি"> সুঁই ফোটার অনুভূতি</label>
-        <label><input type="checkbox" value="দুর্বলতা"> দুর্বলতা</label>
-        <label><input type="checkbox" value="শক্তি কমে যাওয়া"> শক্তি কমে যাওয়া</label>
-        <label><input type="checkbox" value="স্নায়ু ব্যথা"> স্নায়ু ব্যথা</label>
-        <label><input type="checkbox" value="কাঁপুনি"> কাঁপুনি</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৭. আঘাত ও বাহ্যিক ক্ষতি</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">আঘাতের ধরন</h4>
+                        <label><input type="checkbox" name="hand_injury" value="আঘাত"> আঘাত</label>
+                        <label><input type="checkbox" name="hand_injury" value="মোচড়"> মোচড়</label>
+                        <label><input type="checkbox" name="hand_injury" value="মচকানো"> মচকানো</label>
+                        <label><input type="checkbox" name="hand_injury" value="কাটা ঘা"> কাটা ঘা</label>
+                        <label><input type="checkbox" name="hand_injury" value="পোড়া ঘা"> পোড়া ঘা</label>
+                        <label><input type="checkbox" name="hand_injury" value="হাড় ভাঙার ইতিহাস"> হাড় ভাঙার ইতিহাস</label>
+                        <h4 class="sub-heading">আঘাতের পরের লক্ষণ</h4>
+                        <label><input type="checkbox" name="hand_injury" value="আঘাতের ফোলা"> আঘাতের ফোলা</label>
+                        <label><input type="checkbox" name="hand_injury" value="নীল দাগ"> নীল দাগ</label>
+                        <label><input type="checkbox" name="hand_injury" value="আঘাতের পর ব্যথা রয়ে গেছে"> আঘাতের পর ব্যথা রয়ে গেছে</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৬. হাতের পেশী ও টেন্ডন সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" value="পেশী টান"> পেশী টান</label>
-        <label><input type="checkbox" value="পেশী শক্ত"> পেশী শক্ত</label>
-        <label><input type="checkbox" value="পেশী দুর্বল"> পেশী দুর্বল</label>
-        <label><input type="checkbox" value="কাঁধ থেকে হাতে টান"> কাঁধ থেকে হাতে টান</label>
-        <label><input type="checkbox" value="টেন্ডনে ব্যথা"> টেন্ডনে ব্যথা</label>
-        <label><input type="checkbox" value="টান ধরার প্রবণতা"> টান ধরার প্রবণতা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৮. জোড় ও হাড়ের সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">কব্জি</h4>
+                        <label><input type="checkbox" name="hand_joint" value="কব্জি ব্যথা"> কব্জি ব্যথা</label>
+                        <label><input type="checkbox" name="hand_joint" value="কব্জি ফোলা"> কব্জি ফোলা</label>
+                        <label><input type="checkbox" name="hand_joint" value="কব্জি দুর্বলতা"> কব্জি দুর্বলতা</label>
+                        <label><input type="checkbox" name="hand_joint" value="কব্জি শক্ত"> কব্জি শক্ত</label>
+                        <label><input type="checkbox" name="hand_joint" value="কব্জি মচকানো"> কব্জি মচকানো</label>
+                        <label><input type="checkbox" name="hand_joint" value="কব্জিতে জ্বালা"> কব্জিতে জ্বালা</label>
+                        <h4 class="sub-heading">জোড় ও গিঁট</h4>
+                        <label><input type="checkbox" name="hand_joint" value="আঙুল ব্যথা"> আঙুল ব্যথা</label>
+                        <label><input type="checkbox" name="hand_joint" value="জোড় ফুলে যাওয়া"> জোড় ফুলে যাওয়া</label>
+                        <label><input type="checkbox" name="hand_joint" value="জোড় শক্ত"> জোড় শক্ত</label>
+                        <label><input type="checkbox" name="hand_joint" value="জোড় গরম"> জোড় গরম</label>
+                        <label><input type="checkbox" name="hand_joint" value="জোড় ঠান্ডা"> জোড় ঠান্ডা</label>
+                        <label><input type="checkbox" name="hand_joint" value="আর্থ্রাইটিস লক্ষণ"> আর্থ্রাইটিস লক্ষণ</label>
+                        <label><input type="checkbox" name="hand_joint" value="গিঁট ব্যথা"> গিঁট ব্যথা</label>
+                        <label><input type="checkbox" name="hand_joint" value="সকালে জোড় শক্ত থাকে"> সকালে জোড় শক্ত থাকে</label>
+                        <h4 class="sub-heading">সাথে অন্য লক্ষণ</h4>
+                        <label><input type="checkbox" name="hand_joint" value="অবশ ভাব"> অবশ ভাব</label>
+                        <label><input type="checkbox" name="hand_joint" value="ঝিনঝিনি"> ঝিনঝিনি</label>
+                        <label><input type="checkbox" name="hand_joint" value="স্নায়ু চাপ"> স্নায়ু চাপ</label>
+                        <label><input type="checkbox" name="hand_joint" value="টান ধরা"> টান ধরা</label>
+                        <label><input type="checkbox" name="hand_joint" value="টেন্ডন ব্যথা"> টেন্ডন ব্যথা</label>
+                        <label><input type="checkbox" name="hand_joint" value="আঘাত"> আঘাত</label>
+                        <label><input type="checkbox" name="hand_joint" value="নীল দাগ"> নীল দাগ</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৭. আঘাত ও বাহ্যিক ক্ষতি</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" value="আঘাত"> আঘাত</label>
-        <label><input type="checkbox" value="মোচড়"> মোচড়</label>
-        <label><input type="checkbox" value="মচকানো"> মচকানো</label>
-        <label><input type="checkbox" value="আঘাতের ফোলা"> আঘাতের ফোলা</label>
-        <label><input type="checkbox" value="নীল দাগ"> নীল দাগ</label>
-        <label><input type="checkbox" value="কাটা ঘা"> কাটা ঘা</label>
-        <label><input type="checkbox" value="পোড়া ঘা"> পোড়া ঘা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৯. ফোলা ও পানি জমা সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">কোথায় ফোলা</h4>
+                        <label><input type="checkbox" name="hand_swelling" value="হাত ফোলা"> হাত ফোলা</label>
+                        <label><input type="checkbox" name="hand_swelling" value="আঙুল ফোলা"> আঙুল ফোলা</label>
+                        <label><input type="checkbox" name="hand_swelling" value="কব্জি ফোলা"> কব্জি ফোলা</label>
+                        <h4 class="sub-heading">ফোলার ধরন</h4>
+                        <label><input type="checkbox" name="hand_swelling" value="নরম ফোলা"> নরম ফোলা</label>
+                        <label><input type="checkbox" name="hand_swelling" value="শক্ত ফোলা"> শক্ত ফোলা</label>
+                        <label><input type="checkbox" name="hand_swelling" value="ফোলা জায়গায় চাপ দিলে দেবে যায়"> ফোলা জায়গায় চাপ দিলে দেবে যায়</label>
+                        <label><input type="checkbox" name="hand_swelling" value="সকালে ফোলা বেশি থাকে"> সকালে ফোলা বেশি থাকে</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৮. জোড় ও হাড়ের সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" value="কব্জি ব্যথা"> কব্জি ব্যথা</label>
-        <label><input type="checkbox" value="আঙুল ব্যথা"> আঙুল ব্যথা</label>
-        <label><input type="checkbox" value="জোড় ফুলে যাওয়া"> জোড় ফুলে যাওয়া</label>
-        <label><input type="checkbox" value="জোড় শক্ত"> জোড় শক্ত</label>
-        <label><input type="checkbox" value="জোড় গরম"> জোড় গরম</label>
-        <label><input type="checkbox" value="জোড় ঠান্ডা"> জোড় ঠান্ডা</label>
-        <label><input type="checkbox" value="আর্থ্রাইটিস লক্ষণ"> আর্থ্রাইটিস লক্ষণ</label>
-        <label><input type="checkbox" value="গিঁট ব্যথা"> গিঁট ব্যথা</label>
-        <label><input type="checkbox" value="কব্জি ফোলা"> কব্জি ফোলা</label>
-        <label><input type="checkbox" value="কব্জি দুর্বলতা"> কব্জি দুর্বলতা</label>
-        <label><input type="checkbox" value="কব্জি শক্ত"> কব্জি শক্ত</label>
-        <label><input type="checkbox" value="কব্জি মচকানো"> কব্জি মচকানো</label>
-        <label><input type="checkbox" value="কব্জিতে জ্বালা"> কব্জিতে জ্বালা</label>
-        <label><input type="checkbox" value="অবশ ভাব"> অবশ ভাব</label>
-        <label><input type="checkbox" value="ঝিনঝিনি"> ঝিনঝিনি</label>
-        <label><input type="checkbox" value="স্নায়ু চাপ"> স্নায়ু চাপ</label>
-        <label><input type="checkbox" value="টান ধরা"> টান ধরা</label>
-        <label><input type="checkbox" value="টেন্ডন ব্যথা"> টেন্ডন ব্যথা</label>
-        <label><input type="checkbox" value="আঘাত"> আঘাত</label>
-        <label><input type="checkbox" value="নীল দাগ"> নীল দাগ</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১০. রক্তনালী ও রক্ত চলাচল সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ঠান্ডা ও রঙ বদল</h4>
+                        <label><input type="checkbox" name="hand_circulation" value="হাত ঠান্ডা"> হাত ঠান্ডা</label>
+                        <label><input type="checkbox" name="hand_circulation" value="আঙুল ঠান্ডা"> আঙুল ঠান্ডা</label>
+                        <label><input type="checkbox" name="hand_circulation" value="নীল হয়ে যাওয়া"> নীল হয়ে যাওয়া</label>
+                        <label><input type="checkbox" name="hand_circulation" value="আঙুল সাদা হয়ে যাওয়া"> আঙুল সাদা হয়ে যাওয়া</label>
+                        <label><input type="checkbox" name="hand_circulation" value="আঙুল লাল হয়ে যাওয়া"> আঙুল লাল হয়ে যাওয়া</label>
+                        <h4 class="sub-heading">রক্ত চলাচল</h4>
+                        <label><input type="checkbox" name="hand_circulation" value="রক্ত চলাচল কম"> রক্ত চলাচল কম</label>
+                        <label><input type="checkbox" name="hand_circulation" value="রক্ত জমাট ভাব"> রক্ত জমাট ভাব</label>
+                        <label><input type="checkbox" name="hand_circulation" value="শিরা ফুলে ওঠা"> শিরা ফুলে ওঠা</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৯. ফোলা ও পানি জমা সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" value="হাত ফোলা"> হাত ফোলা</label>
-        <label><input type="checkbox" value="আঙুল ফোলা"> আঙুল ফোলা</label>
-        <label><input type="checkbox" value="কব্জি ফোলা"> কব্জি ফোলা</label>
-        <label><input type="checkbox" value="নরম ফোলা"> নরম ফোলা</label>
-        <label><input type="checkbox" value="শক্ত ফোলা"> শক্ত ফোলা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১১. হাতের নড়াচড়া সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">হাত ও আঙুল নাড়ানো</h4>
+                        <label><input type="checkbox" name="hand_movement" value="হাত তুলতে কষ্ট"> হাত তুলতে কষ্ট</label>
+                        <label><input type="checkbox" name="hand_movement" value="আঙুল বাঁকা হওয়া"> আঙুল বাঁকা হওয়া</label>
+                        <label><input type="checkbox" name="hand_movement" value="আঙুল আটকে যাওয়া"> আঙুল আটকে যাওয়া</label>
+                        <label><input type="checkbox" name="hand_movement" value="শক্ত হয়ে যাওয়া"> শক্ত হয়ে যাওয়া</label>
+                        <label><input type="checkbox" name="hand_movement" value="নড়াচড়া কমে যাওয়া"> নড়াচড়া কমে যাওয়া</label>
+                        <label><input type="checkbox" name="hand_movement" value="মুঠো করতে কষ্ট"> মুঠো করতে কষ্ট</label>
+                        <label><input type="checkbox" name="hand_movement" value="জিনিস ধরতে কষ্ট"> জিনিস ধরতে কষ্ট</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১০. রক্তনালী/রক্ত চলাচল সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" value="হাত ঠান্ডা"> হাত ঠান্ডা</label>
-        <label><input type="checkbox" value="আঙুল ঠান্ডা"> আঙুল ঠান্ডা</label>
-        <label><input type="checkbox" value="রক্ত চলাচল কম"> রক্ত চলাচল কম</label>
-        <label><input type="checkbox" value="নীল হয়ে যাওয়া"> নীল হয়ে যাওয়া</label>
-        <label><input type="checkbox" value="রক্ত জমাট ভাব"> রক্ত জমাট ভাব</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১২. হাতের তালু ও কব্জি সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">তালু</h4>
+                        <label><input type="checkbox" name="hand_palm" value="তালু ঘাম"> তালু ঘাম</label>
+                        <label><input type="checkbox" name="hand_palm" value="তালু জ্বালা"> তালু জ্বালা</label>
+                        <label><input type="checkbox" name="hand_palm" value="তালু ব্যথা"> তালু ব্যথা</label>
+                        <label><input type="checkbox" name="hand_palm" value="তালু গরম"> তালু গরম</label>
+                        <label><input type="checkbox" name="hand_palm" value="তালু ফাটা"> তালু ফাটা</label>
+                        <h4 class="sub-heading">কব্জি</h4>
+                        <label><input type="checkbox" name="hand_palm" value="কব্জি দুর্বল"> কব্জি দুর্বল</label>
+                        <label><input type="checkbox" name="hand_palm" value="কব্জি শক্ত"> কব্জি শক্ত</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১১. হাতের নড়াচড়া সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" value="হাত তুলতে কষ্ট"> হাত তুলতে কষ্ট</label>
-        <label><input type="checkbox" value="আঙুল বাঁকা হওয়া"> আঙুল বাঁকা হওয়া</label>
-        <label><input type="checkbox" value="আঙুল আটকে যাওয়া"> আঙুল আটকে যাওয়া</label>
-        <label><input type="checkbox" value="শক্ত হয়ে যাওয়া"> শক্ত হয়ে যাওয়া</label>
-        <label><input type="checkbox" value="নড়াচড়া কমে যাওয়া"> নড়াচড়া কমে যাওয়া</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৩. নখ ও নখের চারপাশের সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">নখের অবস্থা</h4>
+                        <label><input type="checkbox" name="hand_nail" value="নখ ভঙ্গুর"> নখ ভঙ্গুর</label>
+                        <label><input type="checkbox" name="hand_nail" value="নখ ভেঙে যাওয়া"> নখ ভেঙে যাওয়া</label>
+                        <label><input type="checkbox" name="hand_nail" value="নখে দাগ"> নখে দাগ</label>
+                        <label><input type="checkbox" name="hand_nail" value="নখ মোটা হওয়া"> নখ মোটা হওয়া</label>
+                        <label><input type="checkbox" name="hand_nail" value="নখ ঢুকে যাওয়া"> নখ ঢুকে যাওয়া</label>
+                        <label><input type="checkbox" name="hand_nail" value="নখ কালো হওয়া"> নখ কালো হওয়া</label>
+                        <label><input type="checkbox" name="hand_nail" value="নখ হলুদ হওয়া"> নখ হলুদ হওয়া</label>
+                        <label><input type="checkbox" name="hand_nail" value="নখে সাদা দাগ"> নখে সাদা দাগ</label>
+                        <h4 class="sub-heading">নখের চারপাশ</h4>
+                        <label><input type="checkbox" name="hand_nail" value="নখের চারপাশ লাল"> নখের চারপাশ লাল</label>
+                        <label><input type="checkbox" name="hand_nail" value="পুঁজ হওয়া"> পুঁজ হওয়া</label>
+                        <label><input type="checkbox" name="hand_nail" value="নখ ব্যথা"> নখ ব্যথা</label>
+                        <label><input type="checkbox" name="hand_nail" value="নখ ফাঙ্গাস"> নখ ফাঙ্গাস</label>
+                        <label><input type="checkbox" name="hand_nail" value="নখের পাশে পুঁজ"> নখের পাশে পুঁজ</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১২. হাতের তালু ও কব্জি সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" value="তালু ঘাম"> তালু ঘাম</label>
-        <label><input type="checkbox" value="তালু জ্বালা"> তালু জ্বালা</label>
-        <label><input type="checkbox" value="তালু ব্যথা"> তালু ব্যথা</label>
-        <label><input type="checkbox" value="কব্জি দুর্বল"> কব্জি দুর্বল</label>
-        <label><input type="checkbox" value="কব্জি শক্ত"> কব্জি শক্ত</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৪. আঙুলের সমস্যাগুলির লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">আঙুলের সাধারণ লক্ষণ</h4>
+                        <label><input type="checkbox" name="finger" value="আঙুল ব্যথা"> আঙুল ব্যথা</label>
+                        <label><input type="checkbox" name="finger" value="আঙুল ফোলা"> আঙুল ফোলা</label>
+                        <label><input type="checkbox" name="finger" value="আঙুল বাঁকাতে কষ্ট"> আঙুল বাঁকাতে কষ্ট</label>
+                        <label><input type="checkbox" name="finger" value="আঙুল ঝিনঝিনি"> আঙুল ঝিনঝিনি</label>
+                        <label><input type="checkbox" name="finger" value="অবশ ভাব"> অবশ ভাব</label>
+                        <label><input type="checkbox" name="finger" value="আঙুল ঠান্ডা"> আঙুল ঠান্ডা</label>
+                        <label><input type="checkbox" name="finger" value="আঙুল গরম"> আঙুল গরম</label>
+                        <label><input type="checkbox" name="finger" value="চামড়ায় র্যাশ"> চামড়ায় র্যাশ</label>
+                        <label><input type="checkbox" name="finger" value="ফাটল"> ফাটল</label>
+                        <label><input type="checkbox" name="finger" value="পুঁজ"> পুঁজ</label>
+                        <label><input type="checkbox" name="finger" value="চুলকানি"> চুলকানি</label>
+                        <label><input type="checkbox" name="finger" value="আঙুল আঘাত"> আঙুল আঘাত</label>
+                        <label><input type="checkbox" name="finger" value="কাটা"> কাটা</label>
+                        <label><input type="checkbox" name="finger" value="পোড়া"> পোড়া</label>
+                        <label><input type="checkbox" name="finger" value="আঙুল শক্ত হয়ে যাওয়া"> আঙুল শক্ত হয়ে যাওয়া</label>
+                        <label><input type="checkbox" name="finger" value="আঙুলের ডগায় ব্যথা"> আঙুলের ডগায় ব্যথা</label>
+                        <h4 class="sub-heading">আঙুলের ফাঁকে সমস্যা</h4>
+                        <label><input type="checkbox" name="finger_gap" value="ফাঙ্গাল সংক্রমণ"> ফাঙ্গাল সংক্রমণ</label>
+                        <label><input type="checkbox" name="finger_gap" value="লালচে ভাব"> লালচে ভাব</label>
+                        <label><input type="checkbox" name="finger_gap" value="ফাটল"> ফাটল</label>
+                        <label><input type="checkbox" name="finger_gap" value="ঘাম জমা"> ঘাম জমা</label>
+                        <label><input type="checkbox" name="finger_gap" value="চামড়া খসখসে"> চামড়া খসখসে</label>
+                        <label><input type="checkbox" name="finger_gap" value="জ্বালা"> জ্বালা</label>
+                        <label><input type="checkbox" name="finger_gap" value="আঙুলের ফাঁকে চুলকানি"> আঙুলের ফাঁকে চুলকানি</label>
+                        <h4 class="sub-heading">আঙুলের গিরা</h4>
+                        <label><input type="checkbox" name="finger_joint" value="গিরা ব্যথা"> গিরা ব্যথা</label>
+                        <label><input type="checkbox" name="finger_joint" value="গিরা ফোলা"> গিরা ফোলা</label>
+                        <label><input type="checkbox" name="finger_joint" value="গিরা শক্ত"> গিরা শক্ত</label>
+                        <label><input type="checkbox" name="finger_joint" value="নড়াতে কষ্ট"> নড়াতে কষ্ট</label>
+                        <label><input type="checkbox" name="finger_joint" value="গেঁটে ব্যথা"> গেঁটে ব্যথা</label>
+                        <label><input type="checkbox" name="finger_joint" value="জ্বালা"> জ্বালা</label>
+                        <label><input type="checkbox" name="finger_joint" value="অবশ ভাব"> অবশ ভাব</label>
+                        <label><input type="checkbox" name="finger_joint" value="নীল দাগ"> নীল দাগ</label>
+                        <label><input type="checkbox" name="finger_joint" value="গিরা বাঁকা হওয়ার প্রবণতা"> গিরা বাঁকা হওয়ার প্রবণতা</label>
+                        <label><input type="checkbox" name="finger_joint" value="গিরায় শব্দ হয়"> গিরায় শব্দ হয়</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১৩. নখ ও নখের চারপাশের সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" value="নখ ভঙ্গুর"> নখ ভঙ্গুর</label>
-        <label><input type="checkbox" value="নখ ভেঙে যাওয়া"> নখ ভেঙে যাওয়া</label>
-        <label><input type="checkbox" value="নখে দাগ"> নখে দাগ</label>
-        <label><input type="checkbox" value="নখ মোটা হওয়া"> নখ মোটা হওয়া</label>
-        <label><input type="checkbox" value="নখ ঢুকে যাওয়া"> নখ ঢুকে যাওয়া</label>
-        <label><input type="checkbox" value="নখ কালো হওয়া"> নখ কালো হওয়া</label>
-        <label><input type="checkbox" value="নখের চারপাশ লাল"> নখের চারপাশ লাল</label>
-        <label><input type="checkbox" value="পুঁজ হওয়া"> পুঁজ হওয়া</label>
-        <label><input type="checkbox" value="নখ ব্যথা"> নখ ব্যথা</label>
-        <label><input type="checkbox" value="নখ ফাঙ্গাস"> নখ ফাঙ্গাস</label>
-        <label><input type="checkbox" value="নখের পাশে পুঁজ"> নখের পাশে পুঁজ</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৫. হাতের বিশেষ লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">বিশেষ অনুভূতি</h4>
+                        <label><input type="checkbox" name="hand_special" value="ঝাপসা শক্তি"> ঝাপসা শক্তি</label>
+                        <label><input type="checkbox" name="hand_special" value="হাত ভারী"> হাত ভারী</label>
+                        <label><input type="checkbox" name="hand_special" value="শক্ত জ্বালা"> শক্ত জ্বালা</label>
+                        <h4 class="sub-heading">তাপ ও কাঁপুনি</h4>
+                        <label><input type="checkbox" name="hand_special" value="হাত গরম"> হাত গরম</label>
+                        <label><input type="checkbox" name="hand_special" value="হাত ঠান্ডা"> হাত ঠান্ডা</label>
+                        <label><input type="checkbox" name="hand_special" value="হাত কাঁপা"> হাত কাঁপা</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১৪.আঙুল এর সমস্যাগুলির লক্ষণ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <p>আঙুল</p>
-        <label><input type="checkbox" name="finger" value="আঙুল ব্যথা"> আঙুল ব্যথা</label>
-        <label><input type="checkbox" name="finger" value="আঙুল ফোলা"> আঙুল ফোলা</label>
-        <label><input type="checkbox" name="finger" value="আঙুল বাঁকাতে কষ্ট"> আঙুল বাঁকাতে কষ্ট</label>
-        <label><input type="checkbox" name="finger" value="আঙুল ঝিনঝিনি"> আঙুল ঝিনঝিনি</label>
-        <label><input type="checkbox" name="finger" value="অবশ ভাব"> অবশ ভাব</label>
-        <label><input type="checkbox" name="finger" value="আঙুল ঠান্ডা"> আঙুল ঠান্ডা</label>
-        <label><input type="checkbox" name="finger" value="আঙুল গরম"> আঙুল গরম</label>
-        <label><input type="checkbox" name="finger" value="চামড়া র্যাাশ"> চামড়া র্যাাশ</label>
-        <label><input type="checkbox" name="finger" value="ফাটল"> ফাটল</label>
-        <label><input type="checkbox" name="finger" value="পুঁজ"> পুঁজ</label>
-        <label><input type="checkbox" name="finger" value="চুলকানি"> চুলকানি</label>
-        <label><input type="checkbox" name="finger" value="আঙুল আঘাত"> আঙুল আঘাত</label>
-        <label><input type="checkbox" name="finger" value="কাটা"> কাটা</label>
-        <label><input type="checkbox" name="finger" value="পোড়া"> পোড়া</label>
-        <label><input type="checkbox" name="finger" value="আঙুল শক্ত হয়ে যাওয়া"> আঙুল শক্ত হয়ে যাওয়া</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৬. কোন হাতে সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পাশ অনুযায়ী</h4>
+                        <label><input type="checkbox" name="hand_side" value="ডান হাতে সমস্যা"> ডান হাতে সমস্যা</label>
+                        <label><input type="checkbox" name="hand_side" value="বাম হাতে সমস্যা"> বাম হাতে সমস্যা</label>
+                        <label><input type="checkbox" name="hand_side" value="দুই হাতেই সমস্যা"> দুই হাতেই সমস্যা</label>
+                    </div>
+                </div>
 
-        <p>আঙুলের ফাকে সমস্যা</p>
-        <label><input type="checkbox" name="finger_gap" value="ফাংগাল সংক্রমণ"> ফাংগাল সংক্রমণ</label>
-        <label><input type="checkbox" name="finger_gap" value="লালচে ভাব"> লালচে ভাব</label>
-        <label><input type="checkbox" name="finger_gap" value="ফাটল"> ফাটল</label>
-        <label><input type="checkbox" name="finger_gap" value="ঘাম জমা"> ঘাম জমা</label>
-        <label><input type="checkbox" name="finger_gap" value="চামড়া খসখসে"> চামড়া খসখসে</label>
-        <label><input type="checkbox" name="finger_gap" value="জ্বালা"> জ্বালা</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৭. সতর্ক লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">জরুরি লক্ষণ</h4>
+                        <label><input type="checkbox" name="hand_warning" value="হাত হঠাৎ অবশ হয়ে যাওয়া"> হাত হঠাৎ অবশ হয়ে যাওয়া</label>
+                        <label><input type="checkbox" name="hand_warning" value="হাতে শক্তি একেবারে না থাকা"> হাতে শক্তি একেবারে না থাকা</label>
+                        <label><input type="checkbox" name="hand_warning" value="আঙুল নীল বা কালো হয়ে যাওয়া"> আঙুল নীল বা কালো হয়ে যাওয়া</label>
+                        <label><input type="checkbox" name="hand_warning" value="পুঁজসহ জ্বর"> পুঁজসহ জ্বর</label>
+                        <label><input type="checkbox" name="hand_warning" value="কাটা ঘা থেকে রক্ত বন্ধ না হওয়া"> কাটা ঘা থেকে রক্ত বন্ধ না হওয়া</label>
+                        <label><input type="checkbox" name="hand_warning" value="হাড় বাঁকা দেখা যাওয়া"> হাড় বাঁকা দেখা যাওয়া</label>
+                    </div>
+                </div>
 
-        <p>আঙুলের গিরা</p>
-        <label><input type="checkbox" name="finger_joint" value="গিরা ব্যথা"> গিরা ব্যথা</label>
-        <label><input type="checkbox" name="finger_joint" value="গিরা ফোলা"> গিরা ফোলা</label>
-        <label><input type="checkbox" name="finger_joint" value="গিরা শক্ত"> গিরা শক্ত</label>
-        <label><input type="checkbox" name="finger_joint" value="নড়াতে কষ্ট"> নড়াতে কষ্ট</label>
-        <label><input type="checkbox" name="finger_joint" value="গেঁটে ব্যথা"> গেঁটে ব্যথা</label>
-        <label><input type="checkbox" name="finger_joint" value="জ্বালা"> জ্বালা</label>
-        <label><input type="checkbox" name="finger_joint" value="অবশ ভাব"> অবশ ভাব</label>
-        <label><input type="checkbox" name="finger_joint" value="নীল দাগ"> নীল দাগ</label>
-        <label><input type="checkbox" name="finger_joint" value="গিরা বাঁকা হওয়ার প্রবণতা"> গিরা বাঁকা হওয়ার প্রবণতা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৮. সমস্যা যাতে কমে</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">যাতে আরাম পান</h4>
+                        <label><input type="checkbox" name="hand_decrease" value="গরম সেঁক দিলে"> গরম সেঁক দিলে</label>
+                        <label><input type="checkbox" name="hand_decrease" value="ঠান্ডা সেঁক দিলে"> ঠান্ডা সেঁক দিলে</label>
+                        <label><input type="checkbox" name="hand_decrease" value="বিশ্রাম নিলে"> বিশ্রাম নিলে</label>
+                        <label><input type="checkbox" name="hand_decrease" value="হাত নাড়ালে"> হাত নাড়ালে</label>
+                        <label><input type="checkbox" name="hand_decrease" value="হাত উঁচু করে রাখলে"> হাত উঁচু করে রাখলে</label>
+                        <label><input type="checkbox" name="hand_decrease" value="মালিশ করলে"> মালিশ করলে</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১৫. হাতের বিশেষ লক্ষণ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" value="ঝাপসা শক্তি"> ঝাপসা শক্তি</label>
-        <label><input type="checkbox" value="হাত ভারী"> হাত ভারী</label>
-        <label><input type="checkbox" value="হাত গরম"> হাত গরম</label>
-        <label><input type="checkbox" value="হাত ঠান্ডা"> হাত ঠান্ডা</label>
-        <label><input type="checkbox" value="হাত কাঁপা"> হাত কাঁপা</label>
-        <label><input type="checkbox" value="শক্ত জ্বালা"> শক্ত জ্বালা</label>
-    </div>
-</div>
+                <div id="section-30-container"><p style="padding:12px;color:#718096;">৩০ নম্বর লোড হচ্ছে...</p></div>
+                <script src="assets/js/section-30.js?v=2"></script>
 
                 <div id="additional-sections-container"></div>
 
@@ -721,7 +460,7 @@
                                     });
                                 }
                             })
-                            .catch(error => console.error('⚠️ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
                     });
                 </script>
 
@@ -815,3 +554,4 @@
 
 </body>
 </html>
+
