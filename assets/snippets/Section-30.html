@@ -1,0 +1,66 @@
+<!-- assets/snippets/section-30.html -->
+
+<!-- ৩০. অন্য পেজ থেকে অতিরিক্ত লক্ষণ যোগ করুন -->
+<div class="section" id="section-30">
+    <h3 onclick="toggleSection(this)">
+        <span>৩০. অন্য পেজ থেকে অতিরিক্ত লক্ষণ যোগ করুন</span>
+        <span class="arrow">▼</span>
+    </h3>
+    <div class="checkbox-group section-30-group">
+        <h4 class="sub-heading">পেজ বেছে নিন</h4>
+        <input type="text" id="section30PageSearch" placeholder="পেজের নাম খুঁজুন...">
+
+        <div class="section-30-page-list" id="section30PageList">
+            <button type="button" class="section-30-page-btn" data-file="abscess.html" data-title="ফোড়া">ফোড়া</button>
+            <button type="button" class="section-30-page-btn" data-file="anus.html" data-title="পায়ুপথ">পায়ুপথ</button>
+            <button type="button" class="section-30-page-btn" data-file="back.html" data-title="পিঠ">পিঠ</button>
+            <button type="button" class="section-30-page-btn" data-file="bloodbonemuscle.html" data-title="রক্ত, হাড় ও পেশি">রক্ত, হাড় ও পেশি</button>
+            <button type="button" class="section-30-page-btn" data-file="chest.html" data-title="বুক">বুক</button>
+            <button type="button" class="section-30-page-btn" data-file="ear.html" data-title="কান">কান</button>
+            <button type="button" class="section-30-page-btn" data-file="eyes.html" data-title="চোখ">চোখ</button>
+            <button type="button" class="section-30-page-btn" data-file="female.html" data-title="নারী">নারী</button>
+            <button type="button" class="section-30-page-btn" data-file="hands.html" data-title="হাত">হাত</button>
+            <button type="button" class="section-30-page-btn" data-file="head.html" data-title="মাথা">মাথা</button>
+            <button type="button" class="section-30-page-btn" data-file="jor.html" data-title="জ্বর সর্দি কাশি">জ্বর সর্দি কাশি</button>
+            <button type="button" class="section-30-page-btn" data-file="leg.html" data-title="পা">পা</button>
+            <button type="button" class="section-30-page-btn" data-file="male.html" data-title="পুরুষ">পুরুষ</button>
+            <button type="button" class="section-30-page-btn" data-file="mental.html" data-title="মানসিক">মানসিক</button>
+            <button type="button" class="section-30-page-btn" data-file="mouthful.html" data-title="মুখগহ্বর">মুখগহ্বর</button>
+            <button type="button" class="section-30-page-btn" data-file="nose.html" data-title="নাক">নাক</button>
+            <button type="button" class="section-30-page-btn" data-file="pain.html" data-title="ব্যথা">ব্যথা</button>
+            <button type="button" class="section-30-page-btn" data-file="piles.html" data-title="অর্শ (পাইলস)">অর্শ (পাইলস)</button>
+            <button type="button" class="section-30-page-btn" data-file="pressure.html" data-title="রক্তচাপ">রক্তচাপ</button>
+            <button type="button" class="section-30-page-btn" data-file="skin.html" data-title="ত্বক">ত্বক</button>
+            <button type="button" class="section-30-page-btn" data-file="stomach.html" data-title="পেট">পেট</button>
+            <button type="button" class="section-30-page-btn" data-file="stool.html" data-title="মল (পায়খানা)">মল (পায়খানা)</button>
+            <button type="button" class="section-30-page-btn" data-file="teeth.html" data-title="দাঁত">দাঁত</button>
+            <button type="button" class="section-30-page-btn" data-file="tumor.html" data-title="টিউমার">টিউমার</button>
+            <button type="button" class="section-30-page-btn" data-file="urethral.html" data-title="মূত্রনালী">মূত্রনালী</button>
+        </div>
+
+        <h4 class="sub-heading">নির্বাচিত লক্ষণ</h4>
+        <div id="section30SelectedList" class="section-30-selected-list">
+            <p class="section-30-empty">এখনো কোনো অতিরিক্ত লক্ষণ যোগ করা হয়নি।</p>
+        </div>
+        <button type="button" id="section30ClearAll" class="btn btn-copy btn-sm" style="display: none;">সব বাদ দিন</button>
+    </div>
+</div>
+
+<!-- ৩০ নম্বরের পপআপ -->
+<div id="section30Modal" class="section-30-modal" aria-hidden="true">
+    <div class="section-30-modal-box">
+        <div class="section-30-modal-header">
+            <h4 id="section30ModalTitle">অতিরিক্ত লক্ষণ</h4>
+            <button type="button" id="section30ModalClose" class="section-30-modal-close" aria-label="বন্ধ করুন">×</button>
+        </div>
+        <div class="section-30-modal-search-wrap">
+            <input type="text" id="section30OptionSearch" placeholder="অপশন খুঁজুন...">
+        </div>
+        <div id="section30ModalBody" class="section-30-modal-body"></div>
+        <div class="section-30-modal-footer">
+            <span id="section30ModalCount"></span>
+            <button type="button" id="section30ModalCancel" class="btn btn-copy">বাতিল</button>
+            <button type="button" id="section30ModalAdd" class="btn btn-primary">যোগ করুন</button>
+        </div>
+    </div>
+</div>
