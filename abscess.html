@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> মাথার সকল সমস্যার কেসটেকিং- নির্ভীক হোমিও</title>
+    <title>ফোড়া সমস্যার কেসটেকিং - নির্ভীক হোমিও</title>
 
     <!-- ============================================================ -->
     <!-- অ্যাক্সেস কন্ট্রোল – শুধুমাত্র পেইড ইউজার প্রবেশ করতে পারবে     -->
@@ -38,357 +38,8 @@
         }
     </script>
 
-    <style>
-        body {
-            font-family: 'SolaimanLipi', system-ui, sans-serif;
-            -webkit-user-select: none;
-            /* Safari */
-            -moz-user-select: none;
-            /* Firefox */
-            -ms-user-select: none;
-            /* IE */
-            user-select: none;
-            /* Standard */
-        }
-
-        /* রেজাল্ট এলাকা কপি প্রটেক্ট */
-        #result {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        /* টেক্সট এরিয়া ও ইনপুট ফিল্ড - ইউজার যেন টাইপ করতে পারে */
-        textarea,
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
-            -webkit-user-select: text;
-            -moz-user-select: text;
-            -ms-user-select: text;
-            user-select: text;
-        }
-
-        /* চেকবক্স ও লেবেল - সিলেক্ট বন্ধ */
-        .checkbox-group label {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        .container-custom {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            padding: 30px;
-        }
-
-        .page-header {
-            text-align: center;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #e2e8f0;
-            margin-bottom: 25px;
-        }
-
-        .page-header h1 {
-            font-size: 28px;
-            color: #2d3748;
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .page-header p {
-            color: #718096;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        /* ===== সেকশন স্টাইল ===== */
-        .section {
-            background: #f7fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            margin-bottom: 16px;
-            overflow: hidden;
-            transition: all 0.2s;
-        }
-
-        .section:hover {
-            border-color: #00b8a9;
-        }
-
-        .section h3 {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-            font-size: 18px;
-            padding: 12px 18px;
-            cursor: pointer;
-            user-select: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.2s;
-        }
-
-        .section h3:hover {
-            background: linear-gradient(135deg, #00897b, #00695c);
-        }
-
-        .section h3 .arrow {
-            font-size: 12px;
-            transition: transform 0.3s;
-            display: inline-block;
-        }
-
-        .section h3 .arrow.open {
-            transform: rotate(180deg);
-        }
-
-        .checkbox-group {
-            padding: 16px 20px;
-            display: none;
-            flex-wrap: wrap;
-            gap: 8px 16px;
-            background: white;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .checkbox-group.open {
-            display: flex;
-        }
-
-        .checkbox-group label {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 14px;
-            color: #2d3748;
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 6px;
-            transition: background 0.15s;
-        }
-
-        .checkbox-group label:hover {
-            background: #edf2f7;
-        }
-
-        .checkbox-group input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: #00b8a9;
-            cursor: pointer;
-        }
-
-        .section-content {
-            display: none;
-        }
-
-        .section-content.open {
-            display: block;
-        }
-
-        textarea,
-        input[type="text"] {
-            width: 100%;
-            padding: 10px 14px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 15px;
-            font-family: inherit;
-            transition: border-color 0.2s;
-            background: white;
-            margin: 0;
-        }
-
-        textarea:focus,
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #00b8a9;
-            box-shadow: 0 0 0 3px rgba(0, 184, 169, 0.1);
-        }
-
-        .section textarea {
-            border: none;
-            border-radius: 0;
-            padding: 16px 20px;
-            background: #f7fafc;
-        }
-
-        .section textarea:focus {
-            background: white;
-            box-shadow: inset 0 0 0 2px #00b8a9;
-        }
-
-        /* ===== বাটন স্টাইল (JS তৈরি করবে) ===== */
-        .button-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 20px 0 10px;
-            padding: 16px 0;
-            border-top: 2px solid #e2e8f0;
-        }
-
-        .btn {
-            padding: 8px 14px;
-            font-size: 13px;
-            font-weight: 600;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            font-family: inherit;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-        }
-
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-        }
-
-        .btn-copy {
-            background: #718096;
-            color: white;
-        }
-
-        .btn-gemini {
-            background: #4285f4;
-            color: white;
-        }
-
-        .btn-chatgpt {
-            background: #10a37f;
-            color: white;
-        }
-
-        .btn-grok {
-            background: #000000;
-            color: white;
-        }
-
-        .btn-deepseek {
-            background: #4a6cf7;
-            color: white;
-        }
-
-        .btn-perplexity {
-            background: #1f2937;
-            color: white;
-        }
-
-        .btn-pink {
-            background: linear-gradient(135deg, #d53f8c, #b83280);
-            color: white;
-        }
-
-        .btn-sm {
-            padding: 6px 12px;
-            font-size: 12px;
-            border-radius: 6px;
-        }
-
-        #result {
-            background: #f7fafc;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 20px 24px;
-            min-height: 120px;
-            margin-top: 20px;
-            font-size: 15px;
-            line-height: 1.8;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            transition: all 0.3s;
-        }
-
-        #result:empty::before {
-            content: '📋 এখানে রোগ বিশ্লেষণ/প্রম্পট দেখাবে...';
-            color: #a0aec0;
-            font-style: italic;
-        }
-
-        #result h5 {
-            color: #00b8a9;
-            font-size: 16px;
-            margin-bottom: 12px;
-        }
-
-        #result p {
-            margin-bottom: 6px;
-            padding: 4px 0;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-
-        #result p strong {
-            color: #2d3748;
-            min-width: 140px;
-            display: inline-block;
-        }
-
-        .footer-note {
-            text-align: center;
-            padding-top: 20px;
-            margin-top: 20px;
-            border-top: 2px solid #e2e8f0;
-            font-size: 13px;
-            color: #a0aec0;
-        }
-
-        @media (max-width: 700px) {
-            .container-custom {
-                padding: 16px;
-            }
-
-            .page-header h1 {
-                font-size: 22px;
-            }
-
-            .section h3 {
-                font-size: 16px;
-                padding: 10px 14px;
-            }
-
-            .checkbox-group {
-                padding: 12px 14px;
-                gap: 4px 10px;
-            }
-
-            .checkbox-group label {
-                font-size: 13px;
-            }
-
-            .btn {
-                padding: 6px 10px;
-                font-size: 11px;
-            }
-
-            .button-group {
-                gap: 6px;
-            }
-
-            #result p strong {
-                min-width: 100px;
-                display: inline;
-            }
-        }
-    </style>
+    <!-- কমন স্টাইল -->
+    <link rel="stylesheet" href="assets/snippets/common-style.css">
 </head>
 <body class="bg-gradient-to-br from-teal-50 to-cyan-50 min-h-screen flex flex-col">
 
@@ -401,214 +52,382 @@
 
             <!-- পেজ হেডার -->
             <div class="page-header">
-                <h1>🌿 ফোড়া সমস্যার কেসটেকিং</h1>
+                <h1>🌿 ফোড়া সমস্যার কেসটেকিং</h1>
                 <p>রোগীর সম্পূর্ণ লক্ষণ সংগ্রহ ও AI-সহায়তা বিশ্লেষণ</p>
             </div>
 
             <!-- ===== ফর্ম ===== -->
             <form id="symptomForm">
 
+                <div id="section-1-to-2-container"></div>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        fetch('assets/snippets/section-1-to-2.html')
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error('স্নিপেট ফাইলটি খুঁজে পাওয়া যায়নি (404)');
+                                }
+                                return response.text();
+                            })
+                            .then(htmlData => {
+                                const container = document.getElementById('section-1-to-2-container');
+                                if (container) {
+                                    container.innerHTML = htmlData;
+                                    console.log('✅ Section 1 to 2 সফলভাবে লোড হয়েছে!');
+
+                                    container.querySelectorAll('.checkbox-group').forEach(group => {
+                                        group.style.display = 'none';
+                                        group.classList.remove('open');
+                                    });
+                                }
+                            })
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                    });
+                </script>
+
+
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>১. রোগের বর্ণনা ও রোগের কারণ</span>
+                        <span>৩. ফোড়ার সংখ্যা ও পুনরাবৃত্তি</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <textarea name="diseaseDescription" style="width: 100%; min-height: 100px; padding: 10px; margin-top: 5px; box-sizing: border-box;"></textarea>
+                        <h4 class="sub-heading">সংখ্যা</h4>
+                        <label><input type="checkbox" name="boil_count" value="একক ফোড়া"> একক ফোড়া</label>
+                        <label><input type="checkbox" name="boil_count" value="দুইটি ফোড়া"> দুইটি ফোড়া</label>
+                        <label><input type="checkbox" name="boil_count" value="একাধিক ফোড়া"> একাধিক ফোড়া</label>
+                        <label><input type="checkbox" name="boil_count" value="অনেকগুলো ফোড়া একসাথে"> অনেকগুলো ফোড়া একসাথে</label>
+                        <label><input type="checkbox" name="boil_count" value="ছোট ছোট অনেক ফোড়া"> ছোট ছোট অনেক ফোড়া</label>
+                        <h4 class="sub-heading">পুনরাবৃত্তি</h4>
+                        <label><input type="checkbox" name="boil_count" value="একটির পর একটি ফোড়া"> একটির পর একটি ফোড়া</label>
+                        <label><input type="checkbox" name="boil_count" value="বারবার হওয়া"> বারবার হওয়া</label>
+                        <label><input type="checkbox" name="boil_count" value="একই জায়গায় পুনরাবৃত্তি"> একই জায়গায় পুনরাবৃত্তি</label>
+                        <label><input type="checkbox" name="boil_count" value="বিভিন্ন জায়গায় ছড়ানো"> বিভিন্ন জায়গায় ছড়ানো</label>
+                        <label><input type="checkbox" name="boil_count" value="একটা সারার আগেই নতুন ফোড়া ওঠে"> একটা সারার আগেই নতুন ফোড়া ওঠে</label>
+                        <label><input type="checkbox" name="boil_count" value="পুরোনো ফোড়ার পাশে নতুন ফোড়া ওঠে"> পুরোনো ফোড়ার পাশে নতুন ফোড়া ওঠে</label>
+                        <h4 class="sub-heading">ঋতু অনুযায়ী পুনরাবৃত্তি</h4>
+                        <label><input type="checkbox" name="boil_count" value="গরমকালে বারবার হয়"> গরমকালে বারবার হয়</label>
+                        <label><input type="checkbox" name="boil_count" value="বর্ষায় বারবার হয়"> বর্ষায় বারবার হয়</label>
+                        <label><input type="checkbox" name="boil_count" value="শীতে বারবার হয়"> শীতে বারবার হয়</label>
+                        <label><input type="checkbox" name="boil_count" value="সারা বছরই হয়"> সারা বছরই হয়</label>
                     </div>
                 </div>
 
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>২.রোগ শুরুর সময়কাল</span>
+                        <span>৪. ফোড়ার প্রকৃতি ও গভীরতা</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <label><input name="startedWhen" type="checkbox" value="১-৩ দিন"> ১-৩ দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="৪-২১দিন"> ৪-২১দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="১৫দিন-১মাস"> ১৫দিন-১মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="১মাস-৩মাস"> ১মাস-৩মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="অনেক পুরাতন"> অনেক পুরাতন</label>
-                        <label><input name="startedWhen" type="checkbox" value="হঠাৎ শুরু"> হঠাৎ শুরু</label>
-                        <label><input name="startedWhen" type="checkbox" value="ধীরে শুরু"> ধীরে শুরু</label><br>
-                        <label><input name="startedWhen" type="checkbox" value="গ্রীষ্মে শুরু"> গ্রীষ্মে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বর্ষায় শুরু"> বর্ষায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="শীতে শুরু"> শীতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="শরতে শুরু"> শরতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="হেমন্তে শুরু"> হেমন্তে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সকালে শুরু"> সকালে</label>
-                        <label><input name="startedWhen" type="checkbox" value="দুপুরে শুরু"> দুপুরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বিকেলে শুরু"> বিকেলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সন্ধ্যায় শুরু"> সন্ধ্যায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="মধ্যরাতে শুরু"> মধ্যরাতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ভোরে শুরু"> ভোরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুম থেকে উঠলে শুরু"> ঘুম থেকে উঠলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুমাতে গেলে শুরু"> ঘুমাতে গেলে</label>
+                        <h4 class="sub-heading">গভীরতা</h4>
+                        <label><input type="checkbox" name="boil_nature" value="উপরিভাগীয় ফোড়া"> উপরিভাগীয় ফোড়া</label>
+                        <label><input type="checkbox" name="boil_nature" value="গভীর ফোড়া"> গভীর ফোড়া</label>
+                        <label><input type="checkbox" name="boil_nature" value="মাংসের গভীরে ফোড়া"> মাংসের গভীরে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_nature" value="ত্বকের নিচে গোটার মতো"> ত্বকের নিচে গোটার মতো</label>
+                        <h4 class="sub-heading">আকার</h4>
+                        <label><input type="checkbox" name="boil_nature" value="ছোট ফোড়া"> ছোট ফোড়া</label>
+                        <label><input type="checkbox" name="boil_nature" value="বড় ফোড়া"> বড় ফোড়া</label>
+                        <label><input type="checkbox" name="boil_nature" value="ক্রমাগত বড় ফোড়া"> ক্রমাগত বড় ফোড়া</label>
+                        <label><input type="checkbox" name="boil_nature" value="ছোট ছোট বিষ ফোড়া"> ছোট ছোট বিষ ফোড়া</label>
+                        <label><input type="checkbox" name="boil_nature" value="মটর দানার মতো"> মটর দানার মতো</label>
+                        <label><input type="checkbox" name="boil_nature" value="বড় গোটার মতো"> বড় গোটার মতো</label>
+                        <h4 class="sub-heading">শক্তভাব ও মুখ ওঠা</h4>
+                        <label><input type="checkbox" name="boil_nature" value="শক্ত ফোড়া"> শক্ত ফোড়া</label>
+                        <label><input type="checkbox" name="boil_nature" value="নরম ফোড়া"> নরম ফোড়া</label>
+                        <label><input type="checkbox" name="boil_nature" value="মাঝখান নরম"> মাঝখান নরম</label>
+                        <label><input type="checkbox" name="boil_nature" value="চারপাশ শক্ত"> চারপাশ শক্ত</label>
+                        <label><input type="checkbox" name="boil_nature" value="টিপলে নরম লাগে"> টিপলে নরম লাগে</label>
+                        <label><input type="checkbox" name="boil_nature" value="মুখ ওঠে"> মুখ ওঠে</label>
+                        <label><input type="checkbox" name="boil_nature" value="সাদা মুখ হয়"> সাদা মুখ হয়</label>
+                        <label><input type="checkbox" name="boil_nature" value="কালো মুখ হয়"> কালো মুখ হয়</label>
+                        <label><input type="checkbox" name="boil_nature" value="মুখ হয় না"> মুখ হয় না</label>
+                        <label><input type="checkbox" name="boil_nature" value="শক্ত গোটা থেকে যায়"> শক্ত গোটা থেকে যায়</label>
                     </div>
                 </div>
 
-               <div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৩. ফোড়ার সংখ্যা ও পুনরাবৃত্তি</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="boil_count" value="একক ফোড়া"> একক ফোড়া</label>
-        <label><input type="checkbox" name="boil_count" value="একাধিক ফোড়া"> একাধিক ফোড়া</label>
-        <label><input type="checkbox" name="boil_count" value="একটির পর একটি ফোড়া"> একটির পর একটি ফোড়া</label>
-        <label><input type="checkbox" name="boil_count" value="বারবার হওয়া"> বারবার হওয়া</label>
-        <label><input type="checkbox" name="boil_count" value="একই জায়গায় পুনরাবৃত্তি"> একই জায়গায় পুনরাবৃত্তি</label>
-        <label><input type="checkbox" name="boil_count" value="বিভিন্ন জায়গায় ছড়ানো"> বিভিন্ন জায়গায় ছড়ানো</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৫. ফোড়ার রং ও বাহ্যিক অবস্থা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">রং</h4>
+                        <label><input type="checkbox" name="boil_color" value="লালভাব"> লালভাব</label>
+                        <label><input type="checkbox" name="boil_color" value="গাঢ় লাল"> গাঢ় লাল</label>
+                        <label><input type="checkbox" name="boil_color" value="গোলাপি"> গোলাপি</label>
+                        <label><input type="checkbox" name="boil_color" value="বেগুনি রং"> বেগুনি রং</label>
+                        <label><input type="checkbox" name="boil_color" value="নীলচে রং"> নীলচে রং</label>
+                        <label><input type="checkbox" name="boil_color" value="কালচে রং"> কালচে রং</label>
+                        <label><input type="checkbox" name="boil_color" value="ফ্যাকাশে রং"> ফ্যাকাশে রং</label>
+                        <h4 class="sub-heading">ফোলা ও তাপ</h4>
+                        <label><input type="checkbox" name="boil_color" value="ফোলা"> ফোলা</label>
+                        <label><input type="checkbox" name="boil_color" value="বেশি ফোলা"> বেশি ফোলা</label>
+                        <label><input type="checkbox" name="boil_color" value="চারপাশ ফোলা"> চারপাশ ফোলা</label>
+                        <label><input type="checkbox" name="boil_color" value="উষ্ণতা"> উষ্ণতা</label>
+                        <label><input type="checkbox" name="boil_color" value="বেশি গরম"> বেশি গরম</label>
+                        <label><input type="checkbox" name="boil_color" value="চকচকে ত্বক"> চকচকে ত্বক</label>
+                        <label><input type="checkbox" name="boil_color" value="টানটান ত্বক"> টানটান ত্বক</label>
+                        <h4 class="sub-heading">চারপাশের অবস্থা</h4>
+                        <label><input type="checkbox" name="boil_color" value="লালভাব ছড়িয়ে যায়"> লালভাব ছড়িয়ে যায়</label>
+                        <label><input type="checkbox" name="boil_color" value="লাল রেখা ওঠে"> লাল রেখা ওঠে</label>
+                        <label><input type="checkbox" name="boil_color" value="কাছের গ্রন্থি ফোলে"> কাছের গ্রন্থি ফোলে</label>
+                        <label><input type="checkbox" name="boil_color" value="চারপাশে চুলকানি"> চারপাশে চুলকানি</label>
+                        <label><input type="checkbox" name="boil_color" value="খোসা ওঠে"> খোসা ওঠে</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৪. ফোড়ার প্রকৃতি ও গভীরতা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="boil_nature" value="উপরিভাগীয় ফোড়া"> উপরিভাগীয় ফোড়া</label>
-        <label><input type="checkbox" name="boil_nature" value="গভীর ফোড়া"> গভীর ফোড়া</label>
-        <label><input type="checkbox" name="boil_nature" value="মাংসের গভীরে ফোড়া"> মাংসের গভীরে ফোড়া</label>
-        <label><input type="checkbox" name="boil_nature" value="শক্ত ফোড়া"> শক্ত ফোড়া</label>
-        <label><input type="checkbox" name="boil_nature" value="মাঝখান নরম"> মাঝখান নরম</label>
-        <label><input type="checkbox" name="boil_nature" value="চারপাশ শক্ত"> চারপাশ শক্ত</label>
-        <label><input type="checkbox" name="boil_nature" value="ছোট ছোট বিষ ফোড়া"> ছোট ছোট বিষ ফোড়া</label>
-        <label><input type="checkbox" name="boil_nature" value="ক্রমাগত বড় ফোড়া"> ক্রমাগত বড় ফোড়া</label>
-        <label><input type="checkbox" name="boil_nature" value="বড় ফোড়া"> বড় ফোড়া</label>
-        <label><input type="checkbox" name="boil_nature" value="ছোট ফোড়া"> ছোট ফোড়া</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৬. ব্যথার ধরন</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ব্যথার ধরন</h4>
+                        <label><input type="checkbox" name="pain_type" value="তীব্র ব্যথা"> তীব্র ব্যথা</label>
+                        <label><input type="checkbox" name="pain_type" value="হালকা ব্যথা"> হালকা ব্যথা</label>
+                        <label><input type="checkbox" name="pain_type" value="ধুকপুক ব্যথা"> ধুকপুক ব্যথা</label>
+                        <label><input type="checkbox" name="pain_type" value="ছুরি বিদ্ধ ব্যথা"> ছুরি বিদ্ধ ব্যথা</label>
+                        <label><input type="checkbox" name="pain_type" value="কাঁটার মতো ব্যথা"> কাঁটার মতো ব্যথা</label>
+                        <label><input type="checkbox" name="pain_type" value="টান ধরার ব্যথা"> টান ধরার ব্যথা</label>
+                        <label><input type="checkbox" name="pain_type" value="জ্বালাময় ব্যথা"> জ্বালাময় ব্যথা</label>
+                        <label><input type="checkbox" name="pain_type" value="খোঁচানো ব্যথা"> খোঁচানো ব্যথা</label>
+                        <label><input type="checkbox" name="pain_type" value="চাপ ধরা ব্যথা"> চাপ ধরা ব্যথা</label>
+                        <label><input type="checkbox" name="pain_type" value="ফাটার মতো ব্যথা"> ফাটার মতো ব্যথা</label>
+                        <label><input type="checkbox" name="pain_type" value="বেদনাহীন"> বেদনাহীন</label>
+                        <h4 class="sub-heading">অন্য অনুভূতি</h4>
+                        <label><input type="checkbox" name="pain_type" value="টনটন করে"> টনটন করে</label>
+                        <label><input type="checkbox" name="pain_type" value="সুঁই ফোটার মতো লাগে"> সুঁই ফোটার মতো লাগে</label>
+                        <label><input type="checkbox" name="pain_type" value="পুড়ে যাওয়ার মতো জ্বালা"> পুড়ে যাওয়ার মতো জ্বালা</label>
+                        <label><input type="checkbox" name="pain_type" value="ভারী লাগে"> ভারী লাগে</label>
+                        <label><input type="checkbox" name="pain_type" value="চুলকায়"> চুলকায়</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৫. ফোড়ার রং ও বাহ্যিক অবস্থা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="boil_color" value="লালভাব"> লালভাব</label>
-        <label><input type="checkbox" name="boil_color" value="গাঢ় লাল"> গাঢ় লাল</label>
-        <label><input type="checkbox" name="boil_color" value="গোলাপি"> गोलाপি</label>
-        <label><input type="checkbox" name="boil_color" value="নীলচে রং"> নীলচে রং</label>
-        <label><input type="checkbox" name="boil_color" value="চকচকে ত্বক"> চকচকে ত্বক</label>
-        <label><input type="checkbox" name="boil_color" value="ফোলা"> ফোলা</label>
-        <label><input type="checkbox" name="boil_color" value="উষ্ণতা"> উষ্ণতা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৭. স্পর্শ ও নড়াচড়া সংবেদন</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">স্পর্শ ও চাপ</h4>
+                        <label><input type="checkbox" name="sensation" value="স্পর্শে অসহ্য"> স্পর্শে অসহ্য</label>
+                        <label><input type="checkbox" name="sensation" value="হালকা স্পর্শে ব্যথা"> হালকা স্পর্শে ব্যথা</label>
+                        <label><input type="checkbox" name="sensation" value="চাপ দিলে ব্যথা"> চাপ দিলে ব্যথা</label>
+                        <label><input type="checkbox" name="sensation" value="জোরে চাপ দিলে আরাম"> জোরে চাপ দিলে আরাম</label>
+                        <label><input type="checkbox" name="sensation" value="কাপড় লাগলে ব্যথা"> কাপড় লাগলে ব্যথা</label>
+                        <h4 class="sub-heading">নড়াচড়া ও অবস্থান</h4>
+                        <label><input type="checkbox" name="sensation" value="নড়াচড়ায় ব্যথা"> নড়াচড়ায় ব্যথা</label>
+                        <label><input type="checkbox" name="sensation" value="বসলে ব্যথা"> বসলে ব্যথা</label>
+                        <label><input type="checkbox" name="sensation" value="হাঁটলে ব্যথা"> হাঁটলে ব্যথা</label>
+                        <label><input type="checkbox" name="sensation" value="শুলে ব্যথা"> শুলে ব্যথা</label>
+                        <label><input type="checkbox" name="sensation" value="আক্রান্ত পাশে শুলে ব্যথা"> আক্রান্ত পাশে শুলে ব্যথা</label>
+                        <label><input type="checkbox" name="sensation" value="হাত পা নাড়ালে ব্যথা"> হাত পা নাড়ালে ব্যথা</label>
+                        <label><input type="checkbox" name="sensation" value="স্থির থাকলে কমে"> স্থির থাকলে কমে</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৬. ব্যথার ধরন</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="pain_type" value="তীব্র ব্যথা"> তীব্র ব্যথা</label>
-        <label><input type="checkbox" name="pain_type" value="ধুকপুক ব্যথা"> ধুকপুক ব্যথা</label>
-        <label><input type="checkbox" name="pain_type" value="ছুরি বিদ্ধ ব্যথা"> ছুরি বিদ্ধ ব্যথা</label>
-        <label><input type="checkbox" name="pain_type" value="কাঁটার মতো ব্যথা"> কাঁটার মতো ব্যথা</label>
-        <label><input type="checkbox" name="pain_type" value="টান ধরার ব্যথা"> টান ধরার ব্যথা</label>
-        <label><input type="checkbox" name="pain_type" value="জ্বালাময় ব্যথা"> জ্বালাময় ব্যথা</label>
-        <label><input type="checkbox" name="pain_type" value="বেদনাহীন"> বেদনাহীন</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৮. পুঁজের প্রকৃতি ও পরিপক্বতা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পরিপক্বতা</h4>
+                        <label><input type="checkbox" name="pus_type" value="পুঁজ জমা"> পুঁজ জমা</label>
+                        <label><input type="checkbox" name="pus_type" value="পুঁজ হতে দেরি"> পুঁজ হতে দেরি</label>
+                        <label><input type="checkbox" name="pus_type" value="আধা পাকা ফোড়া"> আধা পাকা ফোড়া</label>
+                        <label><input type="checkbox" name="pus_type" value="পুরোপুরি পাকা ফোড়া"> পুরোপুরি পাকা ফোড়া</label>
+                        <label><input type="checkbox" name="pus_type" value="পাকে না"> পাকে না</label>
+                        <label><input type="checkbox" name="pus_type" value="শক্ত হয়ে থাকে"> শক্ত হয়ে থাকে</label>
+                        <label><input type="checkbox" name="pus_type" value="নিজে নিজে ফাটে"> নিজে নিজে ফাটে</label>
+                        <label><input type="checkbox" name="pus_type" value="ফাটতে চায় না"> ফাটতে চায় না</label>
+                        <h4 class="sub-heading">পুঁজের ধরন</h4>
+                        <label><input type="checkbox" name="pus_type" value="ঘন পুঁজ"> ঘন পুঁজ</label>
+                        <label><input type="checkbox" name="pus_type" value="পানির মতো পাতলা"> পানির মতো পাতলা</label>
+                        <label><input type="checkbox" name="pus_type" value="আঠালো পুঁজ"> আঠালো পুঁজ</label>
+                        <label><input type="checkbox" name="pus_type" value="হলদেটে পুঁজ"> হলদেটে পুঁজ</label>
+                        <label><input type="checkbox" name="pus_type" value="সবুজাভ পুঁজ"> সবুজাভ পুঁজ</label>
+                        <label><input type="checkbox" name="pus_type" value="সাদা পুঁজ"> সাদা পুঁজ</label>
+                        <label><input type="checkbox" name="pus_type" value="রক্তমিশ্রিত পুঁজ"> রক্তমিশ্রিত পুঁজ</label>
+                        <label><input type="checkbox" name="pus_type" value="দুর্গন্ধযুক্ত পুঁজ"> দুর্গন্ধযুক্ত পুঁজ</label>
+                        <label><input type="checkbox" name="pus_type" value="গন্ধহীন পুঁজ"> গন্ধহীন পুঁজ</label>
+                        <label><input type="checkbox" name="pus_type" value="দানাদার পুঁজ"> দানাদার পুঁজ</label>
+                        <label><input type="checkbox" name="pus_type" value="পুঁজের পরিমাণ বেশি"> পুঁজের পরিমাণ বেশি</label>
+                        <label><input type="checkbox" name="pus_type" value="পুঁজের পরিমাণ কম"> পুঁজের পরিমাণ কম</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৭. স্পর্শ ও নড়াচড়া সংবেদন</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="sensation" value="স্পর্শে অসহ্য"> স্পর্শে অসহ্য</label>
-        <label><input type="checkbox" name="sensation" value="চাপ দিলে ব্যথা"> চাপ দিলে ব্যথা</label>
-        <label><input type="checkbox" name="sensation" value="কাপড় লাগলে ব্যথা"> কাপড় লাগলে ব্যথা</label>
-        <label><input type="checkbox" name="sensation" value="নড়াচড়ায় ব্যথা"> নড়াচড়ায় ব্যথা</label>
-        <label><input type="checkbox" name="sensation" value="বসলে ব্যথা"> বসলে ব্যথা</label>
-        <label><input type="checkbox" name="sensation" value="হাঁটলে ব্যথা"> হাঁটলে ব্যথা</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৯. ফেটে যাওয়ার পর ও ক্ষত সারা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ফাটার পরের অবস্থা</h4>
+                        <label><input type="checkbox" name="healing" value="পুঁজ বের হওয়া"> পুঁজ বের হওয়া</label>
+                        <label><input type="checkbox" name="healing" value="ব্যথা কমে"> ব্যথা কমে</label>
+                        <label><input type="checkbox" name="healing" value="ফাটার পরও ব্যথা থাকে"> ফাটার পরও ব্যথা থাকে</label>
+                        <label><input type="checkbox" name="healing" value="ফোলা কমে"> ফোলা কমে</label>
+                        <label><input type="checkbox" name="healing" value="নিঃসরণ চলতে থাকা"> নিঃসরণ চলতে থাকা</label>
+                        <label><input type="checkbox" name="healing" value="রক্ত বের হয়"> রক্ত বের হয়</label>
+                        <label><input type="checkbox" name="healing" value="আবার মুখ বন্ধ হয়ে যায়"> আবার মুখ বন্ধ হয়ে যায়</label>
+                        <label><input type="checkbox" name="healing" value="আবার ফোলে"> আবার ফোলে</label>
+                        <h4 class="sub-heading">ক্ষত সারা</h4>
+                        <label><input type="checkbox" name="healing" value="দ্রুত সারে"> দ্রুত সারে</label>
+                        <label><input type="checkbox" name="healing" value="ধীরে সারা"> ধীরে সারা</label>
+                        <label><input type="checkbox" name="healing" value="ক্ষত শুকাতে দেরি"> ক্ষত শুকাতে দেরি</label>
+                        <label><input type="checkbox" name="healing" value="দাগ থেকে যাওয়া"> দাগ থেকে যাওয়া</label>
+                        <label><input type="checkbox" name="healing" value="কালো দাগ থাকে"> কালো দাগ থাকে</label>
+                        <label><input type="checkbox" name="healing" value="সাদা দাগ থাকে"> সাদা দাগ থাকে</label>
+                        <label><input type="checkbox" name="healing" value="গর্ত হয়ে থাকে"> গর্ত হয়ে থাকে</label>
+                        <label><input type="checkbox" name="healing" value="ক্ষত সারার পর শক্ত গোটা থাকে"> ক্ষত সারার পর শক্ত গোটা থাকে</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৮. পুঁজের প্রকৃতি ও পরিপক্বতা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="pus_type" value="পুঁজ জমা"> পুঁজ জমা</label>
-        <label><input type="checkbox" name="pus_type" value="পুঁজ হতে দেরি"> পুঁজ হতে দেরি</label>
-        <label><input type="checkbox" name="pus_type" value="আধা পাকা ফোড়া"> আধা পাকা ফোড়া</label>
-        <label><input type="checkbox" name="pus_type" value="ঘন পুঁজ"> ঘন পুঁজ</label>
-        <label><input type="checkbox" name="pus_type" value="পানির মতো পাতলা"> পানির মতো পাতলা</label>
-        <label><input type="checkbox" name="pus_type" value="আঠালো পুঁজ"> আঠালো পুঁজ</label>
-        <label><input type="checkbox" name="pus_type" value="হলদেটে পুঁজ"> হলদেটে পুঁজ</label>
-        <label><input type="checkbox" name="pus_type" value="দুর্গন্ধযুক্ত পুঁজ"> দুর্গন্ধযুক্ত পুঁজ</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১০. সময় ও পরিবেশগত প্রভাব</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">দিনের সময় অনুযায়ী</h4>
+                        <label><input type="checkbox" name="time_effect" value="ভোরে বাড়ে"> ভোরে বাড়ে</label>
+                        <label><input type="checkbox" name="time_effect" value="সকালে বাড়ে"> সকালে বাড়ে</label>
+                        <label><input type="checkbox" name="time_effect" value="দুপুরে বাড়ে"> দুপুরে বাড়ে</label>
+                        <label><input type="checkbox" name="time_effect" value="বিকেলে বাড়ে"> বিকেলে বাড়ে</label>
+                        <label><input type="checkbox" name="time_effect" value="সন্ধ্যায় বাড়ে"> সন্ধ্যায় বাড়ে</label>
+                        <label><input type="checkbox" name="time_effect" value="রাতে বাড়ে"> রাতে বাড়ে</label>
+                        <label><input type="checkbox" name="time_effect" value="মধ্যরাতে বাড়ে"> মধ্যরাতে বাড়ে</label>
+                        <h4 class="sub-heading">আবহাওয়া অনুযায়ী</h4>
+                        <label><input type="checkbox" name="time_effect" value="গরমে বাড়ে"> গরমে বাড়ে</label>
+                        <label><input type="checkbox" name="time_effect" value="ঠান্ডায় বাড়ে"> ঠান্ডায় বাড়ে</label>
+                        <label><input type="checkbox" name="time_effect" value="ঠান্ডায় কমে"> ঠান্ডায় কমে</label>
+                        <label><input type="checkbox" name="time_effect" value="বর্ষায় বাড়ে"> বর্ষায় বাড়ে</label>
+                        <label><input type="checkbox" name="time_effect" value="ভেজা আবহাওয়ায় বাড়ে"> ভেজা আবহাওয়ায় বাড়ে</label>
+                        <label><input type="checkbox" name="time_effect" value="ঘামে বাড়ে"> ঘামে বাড়ে</label>
+                        <h4 class="sub-heading">সেঁক ও চাপে</h4>
+                        <label><input type="checkbox" name="time_effect" value="গরম সেঁকে কমে"> গরম সেঁকে কমে</label>
+                        <label><input type="checkbox" name="time_effect" value="গরম সেঁকে বাড়ে"> গরম সেঁকে বাড়ে</label>
+                        <label><input type="checkbox" name="time_effect" value="ঠান্ডা সেঁকে কমে"> ঠান্ডা সেঁকে কমে</label>
+                        <label><input type="checkbox" name="time_effect" value="ঠান্ডা সেঁকে বাড়ে"> ঠান্ডা সেঁকে বাড়ে</label>
+                        <label><input type="checkbox" name="time_effect" value="চাপে কমে"> চাপে কমে</label>
+                        <label><input type="checkbox" name="time_effect" value="চাপ সহ্য হয় না"> চাপ সহ্য হয় না</label>
+                        <h4 class="sub-heading">বিশ্রাম ও নড়াচড়ায়</h4>
+                        <label><input type="checkbox" name="time_effect" value="বিশ্রামে কমে"> বিশ্রামে কমে</label>
+                        <label><input type="checkbox" name="time_effect" value="নড়াচড়ায় বাড়ে"> নড়াচড়ায় বাড়ে</label>
+                        <label><input type="checkbox" name="time_effect" value="স্থির থাকলে বাড়ে"> স্থির থাকলে বাড়ে</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>৯. ফেটে যাওয়ার পর ও ক্ষত সারা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="healing" value="পুঁজ বের হওয়া"> পুঁজ বের হওয়া</label>
-        <label><input type="checkbox" name="healing" value="ব্যথা কমে"> ব্যথা কমে</label>
-        <label><input type="checkbox" name="healing" value="নিঃসরণ চলতে থাকা"> নিঃসরণ চলতে থাকা</label>
-        <label><input type="checkbox" name="healing" value="ক্ষত শুকাতে দেরি"> ক্ষত শুকাতে দেরি</label>
-        <label><input type="checkbox" name="healing" value="ধীরে সারা"> ধীরে সারা</label>
-        <label><input type="checkbox" name="healing" value="দাগ থেকে যাওয়া"> দাগ থেকে যাওয়া</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১১. সাধারণ শারীরিক অবস্থা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">জ্বর ও তাপ</h4>
+                        <label><input type="checkbox" name="general_state" value="জ্বর"> জ্বর</label>
+                        <label><input type="checkbox" name="general_state" value="হালকা জ্বর"> হালকা জ্বর</label>
+                        <label><input type="checkbox" name="general_state" value="বেশি জ্বর"> বেশি জ্বর</label>
+                        <label><input type="checkbox" name="general_state" value="কাঁপুনি দিয়ে জ্বর"> কাঁপুনি দিয়ে জ্বর</label>
+                        <label><input type="checkbox" name="general_state" value="ঘাম দিয়ে জ্বর ছাড়ে"> ঘাম দিয়ে জ্বর ছাড়ে</label>
+                        <h4 class="sub-heading">শক্তি ও অবস্থা</h4>
+                        <label><input type="checkbox" name="general_state" value="দুর্বলতা"> দুর্বলতা</label>
+                        <label><input type="checkbox" name="general_state" value="ক্লান্তি"> ক্লান্তি</label>
+                        <label><input type="checkbox" name="general_state" value="অবসাদ"> অবসাদ</label>
+                        <label><input type="checkbox" name="general_state" value="অস্থিরতা"> অস্থিরতা</label>
+                        <label><input type="checkbox" name="general_state" value="অলসতা"> অলসতা</label>
+                        <label><input type="checkbox" name="general_state" value="শরীর ভারী অনুভূতি"> শরীর ভারী অনুভূতি</label>
+                        <label><input type="checkbox" name="general_state" value="ব্যথায় ঘুম হয় না"> ব্যথায় ঘুম হয় না</label>
+                        <h4 class="sub-heading">খাওয়া ও পিপাসা</h4>
+                        <label><input type="checkbox" name="general_state" value="ক্ষুধামান্দ্য"> ক্ষুধামান্দ্য</label>
+                        <label><input type="checkbox" name="general_state" value="পিপাসা বেশি"> পিপাসা বেশি</label>
+                        <label><input type="checkbox" name="general_state" value="পিপাসা কম"> পিপাসা কম</label>
+                        <label><input type="checkbox" name="general_state" value="মুখ শুকনো থাকে"> মুখ শুকনো থাকে</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১০. সময় ও পরিবেশগত প্রভাব</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="time_effect" value="গরমে বাড়ে"> গরমে বাড়ে</label>
-        <label><input type="checkbox" name="time_effect" value="ঠান্ডায় কমে"> ঠান্ডাায় কমে</label>
-        <label><input type="checkbox" name="time_effect" value="ঘামে বাড়ে"> ঘামে বাড়ে</label>
-        <label><input type="checkbox" name="time_effect" value="রাতে বাড়ে"> রাতে বাড়ে</label>
-        <label><input type="checkbox" name="time_effect" value="সন্ধ্যায় বাড়ে"> সন্ধ্যায় বাড়ে</label>
-        <label><input type="checkbox" name="time_effect" value="বিশ্রামে কমে"> বিশ্রামে কমে</label>
-        <label><input type="checkbox" name="time_effect" value="চাপ সহ্য হয় না"> চাপ সহ্য হয় না</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১২. ত্বকের প্রকৃতি ও প্রবণতা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ত্বকের ধরন</h4>
+                        <label><input type="checkbox" name="skin_type" value="সংক্রমণপ্রবণ ত্বক"> সংক্রমণপ্রবণ ত্বক</label>
+                        <label><input type="checkbox" name="skin_type" value="অপরিষ্কার ত্বক"> অপরিষ্কার ত্বক</label>
+                        <label><input type="checkbox" name="skin_type" value="সংবেদনশীল ত্বক"> সংবেদনশীল ত্বক</label>
+                        <label><input type="checkbox" name="skin_type" value="মোটা ত্বক"> মোটা ত্বক</label>
+                        <label><input type="checkbox" name="skin_type" value="শুষ্ক ত্বক"> শুষ্ক ত্বক</label>
+                        <label><input type="checkbox" name="skin_type" value="তেলতেলে ত্বক"> তেলতেলে ত্বক</label>
+                        <label><input type="checkbox" name="skin_type" value="দাগপ্রবণ ত্বক"> দাগপ্রবণ ত্বক</label>
+                        <h4 class="sub-heading">অন্য ত্বক সমস্যা</h4>
+                        <label><input type="checkbox" name="skin_type" value="ব্রণ হয়"> ব্রণ হয়</label>
+                        <label><input type="checkbox" name="skin_type" value="চুলকানি থাকে"> চুলকানি থাকে</label>
+                        <label><input type="checkbox" name="skin_type" value="একজিমা আছে"> একজিমা আছে</label>
+                        <label><input type="checkbox" name="skin_type" value="খোসপাঁচড়া হয়েছে"> খোসপাঁচড়া হয়েছে</label>
+                        <label><input type="checkbox" name="skin_type" value="ত্বক ফাটে"> ত্বক ফাটে</label>
+                        <label><input type="checkbox" name="skin_type" value="ঘাম বেশি হয়"> ঘাম বেশি হয়</label>
+                        <label><input type="checkbox" name="skin_type" value="ছোট কাটা ছেঁড়া পাকতে থাকে"> ছোট কাটা ছেঁড়া পাকতে থাকে</label>
+                        <label><input type="checkbox" name="skin_type" value="পোকা কামড়ালে ফোলে"> পোকা কামড়ালে ফোলে</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১১. সাধারণ শারীরিক অবস্থা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="general_state" value="জ্বর"> জ্বর</label>
-        <label><input type="checkbox" name="general_state" value="হালকা জ্বর"> হালকা জ্বর</label>
-        <label><input type="checkbox" name="general_state" value="দুর্বলতা"> দুর্বলতা</label>
-        <label><input type="checkbox" name="general_state" value="ক্লান্তি"> ক্লান্তি</label>
-        <label><input type="checkbox" name="general_state" value="অবসাদ"> অবসাদ</label>
-        <label><input type="checkbox" name="general_state" value="অস্থিরতা"> অস্থিরতা</label>
-        <label><input type="checkbox" name="general_state" value="অলসতা"> অলসতা</label>
-        <label><input type="checkbox" name="general_state" value="শরীর ভারী অনুভূতি"> শরীর ভারী অনুভূতি</label>
-        <label><input type="checkbox" name="general_state" value="ক্ষুধামান্দ্য"> ক্ষুধামান্দ্য</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৩. ফোড়ার অবস্থান</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">মাথা ও মুখ</h4>
+                        <label><input type="checkbox" name="boil_location" value="মাথার ত্বকে ফোড়া"> মাথার ত্বকে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="মুখে ফোড়া"> মুখে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="নাকে ফোড়া"> নাকে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="কানে ফোড়া"> কানে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="ঘাড়ে ফোড়া"> ঘাড়ে ফোড়া</label>
+                        <h4 class="sub-heading">শরীরের উপরের অংশ</h4>
+                        <label><input type="checkbox" name="boil_location" value="বগলে ফোড়া"> বগলে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="পিঠে ফোড়া"> পিঠে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="বুকে ফোড়া"> বুকে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="স্তনে ফোড়া"> স্তনে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="পেটে ফোড়া"> পেটে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="হাতে ফোড়া"> হাতে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="আঙুলে ফোড়া"> আঙুলে ফোড়া</label>
+                        <h4 class="sub-heading">শরীরের নিচের অংশ</h4>
+                        <label><input type="checkbox" name="boil_location" value="কুঁচকিতে ফোড়া"> কুঁচকিতে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="নিতম্বে ফোড়া"> নিতম্বে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="পায়ুপথের পাশে ফোড়া"> পায়ুপথের পাশে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="উরুতে ফোড়া"> উরুতে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_location" value="পায়ে ফোড়া"> পায়ে ফোড়া</label>
+                    </div>
+                </div>
 
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১২. ত্বকের প্রকৃতি ও প্রবণতা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="skin_type" value="সংক্রমণপ্রবণ ত্বক"> সংক্রমণপ্রবণ ত্বক</label>
-        <label><input type="checkbox" name="skin_type" value="অপরিষ্কার ত্বক"> অপরিষ্কার ত্বক</label>
-        <label><input type="checkbox" name="skin_type" value="সংবেদনশীল ত্বক"> সংবেদনশীল ত্বক</label>
-        <label><input type="checkbox" name="skin_type" value="মোটা ত্বক"> মোটা ত্বক</label>
-        <label><input type="checkbox" name="skin_type" value="শুষ্ক ত্বক"> শুষ্ক ত্বক</label>
-        <label><input type="checkbox" name="skin_type" value="তেলতেলে ত্বক"> তেলতেলে ত্বক</label>
-        <label><input type="checkbox" name="skin_type" value="দাগপ্রবণ ত্বক"> দাগপ্রবণ ত্বক</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৪. সম্ভাব্য কারণ ও পূর্বঘটনা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">আঘাত ও ঘষা</h4>
+                        <label><input type="checkbox" name="boil_cause" value="আঘাতের পর ফোড়া"> আঘাতের পর ফোড়া</label>
+                        <label><input type="checkbox" name="boil_cause" value="কাঁটা বা সুঁই ফোটার পর"> কাঁটা বা সুঁই ফোটার পর</label>
+                        <label><input type="checkbox" name="boil_cause" value="পোকা কামড়ের পর"> পোকা কামড়ের পর</label>
+                        <label><input type="checkbox" name="boil_cause" value="দাড়ি কামানোর পর"> দাড়ি কামানোর পর</label>
+                        <label><input type="checkbox" name="boil_cause" value="ঘষা লাগার জায়গায়"> ঘষা লাগার জায়গায়</label>
+                        <label><input type="checkbox" name="boil_cause" value="টাইট কাপড়ের ঘষায়"> টাইট কাপড়ের ঘষায়</label>
+                        <h4 class="sub-heading">আগের অবস্থা থেকে</h4>
+                        <label><input type="checkbox" name="boil_cause" value="ব্রণ থেকে ফোড়া"> ব্রণ থেকে ফোড়া</label>
+                        <label><input type="checkbox" name="boil_cause" value="চুলকানি চুলকানোর পর"> চুলকানি চুলকানোর পর</label>
+                        <label><input type="checkbox" name="boil_cause" value="একজিমা চাপা পড়ার পর"> একজিমা চাপা পড়ার পর</label>
+                        <label><input type="checkbox" name="boil_cause" value="জ্বরের পর ফোড়া"> জ্বরের পর ফোড়া</label>
+                        <label><input type="checkbox" name="boil_cause" value="ডায়াবেটিস আছে"> ডায়াবেটিস আছে</label>
+                        <label><input type="checkbox" name="boil_cause" value="কারণ জানা নেই"> কারণ জানা নেই</label>
+                    </div>
+                </div>
+
+                <div id="section-30-container"><p style="padding:12px;color:#718096;">৩০ নম্বর লোড হচ্ছে...</p></div>
+                <script src="assets/js/section-30.js?v=2"></script>
 
                 <div id="additional-sections-container"></div>
 
@@ -635,7 +454,7 @@
                                     });
                                 }
                             })
-                            .catch(error => console.error('⚠️ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
                     });
                 </script>
 
@@ -729,3 +548,4 @@
 
 </body>
 </html>
+
