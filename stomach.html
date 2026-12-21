@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> পাকস্থলীর সব সমস্যার কেসটেকিং  - নির্ভীক হোমিও</title>
+    <title>পাকস্থলীর সব সমস্যার কেসটেকিং - নির্ভীক হোমিও</title>
 
     <!-- ============================================================ -->
     <!-- অ্যাক্সেস কন্ট্রোল – শুধুমাত্র পেইড ইউজার প্রবেশ করতে পারবে     -->
@@ -38,357 +38,8 @@
         }
     </script>
 
-    <style>
-        body {
-            font-family: 'SolaimanLipi', system-ui, sans-serif;
-            -webkit-user-select: none;
-            /* Safari */
-            -moz-user-select: none;
-            /* Firefox */
-            -ms-user-select: none;
-            /* IE */
-            user-select: none;
-            /* Standard */
-        }
-
-        /* রেজাল্ট এলাকা কপি প্রটেক্ট */
-        #result {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        /* টেক্সট এরিয়া ও ইনপুট ফিল্ড - ইউজার যেন টাইপ করতে পারে */
-        textarea,
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
-            -webkit-user-select: text;
-            -moz-user-select: text;
-            -ms-user-select: text;
-            user-select: text;
-        }
-
-        /* চেকবক্স ও লেবেল - সিলেক্ট বন্ধ */
-        .checkbox-group label {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        .container-custom {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            padding: 30px;
-        }
-
-        .page-header {
-            text-align: center;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #e2e8f0;
-            margin-bottom: 25px;
-        }
-
-        .page-header h1 {
-            font-size: 28px;
-            color: #2d3748;
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .page-header p {
-            color: #718096;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        /* ===== সেকশন স্টাইল ===== */
-        .section {
-            background: #f7fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            margin-bottom: 16px;
-            overflow: hidden;
-            transition: all 0.2s;
-        }
-
-        .section:hover {
-            border-color: #00b8a9;
-        }
-
-        .section h3 {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-            font-size: 18px;
-            padding: 12px 18px;
-            cursor: pointer;
-            user-select: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.2s;
-        }
-
-        .section h3:hover {
-            background: linear-gradient(135deg, #00897b, #00695c);
-        }
-
-        .section h3 .arrow {
-            font-size: 12px;
-            transition: transform 0.3s;
-            display: inline-block;
-        }
-
-        .section h3 .arrow.open {
-            transform: rotate(180deg);
-        }
-
-        .checkbox-group {
-            padding: 16px 20px;
-            display: none;
-            flex-wrap: wrap;
-            gap: 8px 16px;
-            background: white;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .checkbox-group.open {
-            display: flex;
-        }
-
-        .checkbox-group label {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 14px;
-            color: #2d3748;
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 6px;
-            transition: background 0.15s;
-        }
-
-        .checkbox-group label:hover {
-            background: #edf2f7;
-        }
-
-        .checkbox-group input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: #00b8a9;
-            cursor: pointer;
-        }
-
-        .section-content {
-            display: none;
-        }
-
-        .section-content.open {
-            display: block;
-        }
-
-        textarea,
-        input[type="text"] {
-            width: 100%;
-            padding: 10px 14px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 15px;
-            font-family: inherit;
-            transition: border-color 0.2s;
-            background: white;
-            margin: 0;
-        }
-
-        textarea:focus,
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #00b8a9;
-            box-shadow: 0 0 0 3px rgba(0, 184, 169, 0.1);
-        }
-
-        .section textarea {
-            border: none;
-            border-radius: 0;
-            padding: 16px 20px;
-            background: #f7fafc;
-        }
-
-        .section textarea:focus {
-            background: white;
-            box-shadow: inset 0 0 0 2px #00b8a9;
-        }
-
-        /* ===== বাটন স্টাইল (JS তৈরি করবে) ===== */
-        .button-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 20px 0 10px;
-            padding: 16px 0;
-            border-top: 2px solid #e2e8f0;
-        }
-
-        .btn {
-            padding: 8px 14px;
-            font-size: 13px;
-            font-weight: 600;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            font-family: inherit;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-        }
-
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-        }
-
-        .btn-copy {
-            background: #718096;
-            color: white;
-        }
-
-        .btn-gemini {
-            background: #4285f4;
-            color: white;
-        }
-
-        .btn-chatgpt {
-            background: #10a37f;
-            color: white;
-        }
-
-        .btn-grok {
-            background: #000000;
-            color: white;
-        }
-
-        .btn-deepseek {
-            background: #4a6cf7;
-            color: white;
-        }
-
-        .btn-perplexity {
-            background: #1f2937;
-            color: white;
-        }
-
-        .btn-pink {
-            background: linear-gradient(135deg, #d53f8c, #b83280);
-            color: white;
-        }
-
-        .btn-sm {
-            padding: 6px 12px;
-            font-size: 12px;
-            border-radius: 6px;
-        }
-
-        #result {
-            background: #f7fafc;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 20px 24px;
-            min-height: 120px;
-            margin-top: 20px;
-            font-size: 15px;
-            line-height: 1.8;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            transition: all 0.3s;
-        }
-
-        #result:empty::before {
-            content: '📋 এখানে রোগ বিশ্লেষণ/প্রম্পট দেখাবে...';
-            color: #a0aec0;
-            font-style: italic;
-        }
-
-        #result h5 {
-            color: #00b8a9;
-            font-size: 16px;
-            margin-bottom: 12px;
-        }
-
-        #result p {
-            margin-bottom: 6px;
-            padding: 4px 0;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-
-        #result p strong {
-            color: #2d3748;
-            min-width: 140px;
-            display: inline-block;
-        }
-
-        .footer-note {
-            text-align: center;
-            padding-top: 20px;
-            margin-top: 20px;
-            border-top: 2px solid #e2e8f0;
-            font-size: 13px;
-            color: #a0aec0;
-        }
-
-        @media (max-width: 700px) {
-            .container-custom {
-                padding: 16px;
-            }
-
-            .page-header h1 {
-                font-size: 22px;
-            }
-
-            .section h3 {
-                font-size: 16px;
-                padding: 10px 14px;
-            }
-
-            .checkbox-group {
-                padding: 12px 14px;
-                gap: 4px 10px;
-            }
-
-            .checkbox-group label {
-                font-size: 13px;
-            }
-
-            .btn {
-                padding: 6px 10px;
-                font-size: 11px;
-            }
-
-            .button-group {
-                gap: 6px;
-            }
-
-            #result p strong {
-                min-width: 100px;
-                display: inline;
-            }
-        }
-    </style>
+    <!-- কমন স্টাইল -->
+    <link rel="stylesheet" href="assets/snippets/common-style.css">
 </head>
 <body class="bg-gradient-to-br from-teal-50 to-cyan-50 min-h-screen flex flex-col">
 
@@ -401,256 +52,492 @@
 
             <!-- পেজ হেডার -->
             <div class="page-header">
-                <h1> পাকস্থলীর সব সমস্যার কেসটেকিং </h1>
+                <h1>🌿 পাকস্থলীর সব সমস্যার কেসটেকিং</h1>
                 <p>রোগীর সম্পূর্ণ লক্ষণ সংগ্রহ ও AI-সহায়তা বিশ্লেষণ</p>
             </div>
 
             <!-- ===== ফর্ম ===== -->
             <form id="symptomForm">
 
+                <div id="section-1-to-2-container"></div>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        fetch('assets/snippets/section-1-to-2.html')
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error('স্নিপেট ফাইলটি খুঁজে পাওয়া যায়নি (404)');
+                                }
+                                return response.text();
+                            })
+                            .then(htmlData => {
+                                const container = document.getElementById('section-1-to-2-container');
+                                if (container) {
+                                    container.innerHTML = htmlData;
+                                    console.log('✅ Section 1 to 2 সফলভাবে লোড হয়েছে!');
+
+                                    container.querySelectorAll('.checkbox-group').forEach(group => {
+                                        group.style.display = 'none';
+                                        group.classList.remove('open');
+                                    });
+                                }
+                            })
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                    });
+                </script>
+
+
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>১. রোগের বর্ণনা ও রোগের কারণ</span>
+                        <span>৩. রোগ বা শারীরিক সমস্যাসমূহ</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <textarea name="diseaseDescription" style="width: 100%; min-height: 100px; padding: 10px; margin-top: 5px; box-sizing: border-box;"></textarea>
+                        <h4 class="sub-heading">গ্যাস্ট্রিক ও হজমের সমস্যা</h4>
+                        <label><input type="checkbox" name="problem" value="গ্যাস্ট্রিক"> গ্যাস্ট্রিক</label>
+                        <label><input type="checkbox" name="problem" value="গ্যাস"> গ্যাস</label>
+                        <label><input type="checkbox" name="problem" value="বদহজম"> বদহজম</label>
+                        <label><input type="checkbox" name="problem" value="গ্যাস্ট্রাইটিস"> গ্যাস্ট্রাইটিস</label>
+                        <label><input type="checkbox" name="problem" value="হার্টবার্ন"> হার্টবার্ন</label>
+                        <label><input type="checkbox" name="problem" value="অ্যাসিড রিফ্লাক্স"> অ্যাসিড রিফ্লাক্স</label>
+                        <label><input type="checkbox" name="problem" value="বমিভাব"> বমিভাব</label>
+                        <label><input type="checkbox" name="problem" value="বমি"> বমি</label>
+                        <label><input type="checkbox" name="problem" value="ফাঁপা ভাব"> ফাঁপা ভাব</label>
+                        <label><input type="checkbox" name="problem" value="খাবার হজম না হওয়া"> খাবার হজম না হওয়া</label>
+                        <label><input type="checkbox" name="problem" value="পাকস্থলীর ব্যথা"> পাকস্থলীর ব্যথা</label>
+                        <label><input type="checkbox" name="problem" value="অজীর্ণ"> অজীর্ণ</label>
+                        <label><input type="checkbox" name="problem" value="পেট ক্র্যাম্প"> পেট ক্র্যাম্প</label>
+                        <label><input type="checkbox" name="problem" value="বুকজ্বালা"> বুকজ্বালা</label>
+                        <label><input type="checkbox" name="problem" value="অ্যাসিড বেশি নিঃসরণ"> অ্যাসিড বেশি নিঃসরণ</label>
+                        <label><input type="checkbox" name="problem" value="অ্যাসিড কম থাকা"> অ্যাসিড কম থাকা</label>
+                        <label><input type="checkbox" name="problem" value="হজমের এনজাইম ঘাটতি"> হজমের এনজাইম ঘাটতি</label>
+                        <label><input type="checkbox" name="problem" value="স্টমাক স্পাজম"> স্টমাক স্পাজম</label>
+                        <label><input type="checkbox" name="problem" value="ফাংশনাল ডিসপেপসিয়া"> ফাংশনাল ডিসপেপসিয়া</label>
+                        <label><input type="checkbox" name="problem" value="খাদ্যে অ্যালার্জি সম্পর্কিত সমস্যা"> খাদ্যে অ্যালার্জি সম্পর্কিত সমস্যা</label>
+                        <h4 class="sub-heading">আলসার ও সংক্রমণ</h4>
+                        <label><input type="checkbox" name="problem" value="আলসার বা পেপটিক আলসার"> আলসার বা পেপটিক আলসার</label>
+                        <label><input type="checkbox" name="problem" value="গ্যাস্ট্রিক আলসার"> গ্যাস্ট্রিক আলসার</label>
+                        <label><input type="checkbox" name="problem" value="ডুওডেনাল আলসার"> ডুওডেনাল আলসার</label>
+                        <label><input type="checkbox" name="problem" value="এইচ পাইলোরি ইনফেকশন"> এইচ পাইলোরি ইনফেকশন</label>
+                        <label><input type="checkbox" name="problem" value="ফুড পয়জনিং"> ফুড পয়জনিং</label>
+                        <label><input type="checkbox" name="problem" value="গ্যাস্ট্রিক ইনফ্লেমেশন"> গ্যাস্ট্রিক ইনফ্লেমেশন</label>
+                        <label><input type="checkbox" name="problem" value="স্টমাক ভাইরাস বা গ্যাস্ট্রোএন্টেরাইটিস"> স্টমাক ভাইরাস বা গ্যাস্ট্রোএন্টেরাইটিস</label>
+                        <h4 class="sub-heading">অন্যান্য সমস্যা</h4>
+                        <label><input type="checkbox" name="problem" value="গ্যাস্ট্রোপেরেসিস"> গ্যাস্ট্রোপেরেসিস</label>
+                        <label><input type="checkbox" name="problem" value="ইরিটেবল বাওয়েল সিনড্রোম"> ইরিটেবল বাওয়েল সিনড্রোম</label>
+                        <label><input type="checkbox" name="problem" value="গ্যাস্ট্রিক ক্যান্সার"> গ্যাস্ট্রিক ক্যান্সার</label>
                     </div>
                 </div>
 
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>২.রোগ শুরুর সময়কাল</span>
+                        <span>৪. ব্যথা ও অস্বস্তি সম্পর্কিত সাধারণ লক্ষণ</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <label><input name="startedWhen" type="checkbox" value="১-৩ দিন"> ১-৩ দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="৪-২১দিন"> ৪-২১দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="১৫দিন-১মাস"> ১৫দিন-১মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="১মাস-৩মাস"> ১মাস-৩মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="অনেক পুরাতন"> অনেক পুরাতন</label>
-                        <label><input name="startedWhen" type="checkbox" value="হঠাৎ শুরু"> হঠাৎ শুরু</label>
-                        <label><input name="startedWhen" type="checkbox" value="ধীরে শুরু"> ধীরে শুরু</label><br>
-                        <label><input name="startedWhen" type="checkbox" value="গ্রীষ্মে শুরু"> গ্রীষ্মে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বর্ষায় শুরু"> বর্ষায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="শীতে শুরু"> শীতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="শরতে শুরু"> শরতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="হেমন্তে শুরু"> হেমন্তে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সকালে শুরু"> সকালে</label>
-                        <label><input name="startedWhen" type="checkbox" value="দুপুরে শুরু"> দুপুরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বিকেলে শুরু"> বিকেলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সন্ধ্যায় শুরু"> সন্ধ্যায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="মধ্যরাতে শুরু"> মধ্যরাতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ভোরে শুরু"> ভোরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুম থেকে উঠলে শুরু"> ঘুম থেকে উঠলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুমাতে গেলে শুরু"> ঘুমাতে গেলে</label>
+                        <h4 class="sub-heading">ব্যথার ধরন</h4>
+                        <label><input type="checkbox" name="stomach_pain" value="পাকস্থলীর ব্যথা"> পাকস্থলীর ব্যথা</label>
+                        <label><input type="checkbox" name="stomach_pain" value="জ্বালাপোড়া"> জ্বালাপোড়া</label>
+                        <label><input type="checkbox" name="stomach_pain" value="উপরের পেটে ব্যথা"> উপরের পেটে ব্যথা</label>
+                        <label><input type="checkbox" name="stomach_pain" value="টান ধরা ব্যথা"> টান ধরা ব্যথা</label>
+                        <label><input type="checkbox" name="stomach_pain" value="গভীর ব্যথা"> গভীর ব্যথা</label>
+                        <h4 class="sub-heading">কখন ব্যথা</h4>
+                        <label><input type="checkbox" name="stomach_pain" value="খালি পেটে ব্যথা"> খালি পেটে ব্যথা</label>
+                        <label><input type="checkbox" name="stomach_pain" value="খাওয়ার পর ব্যথা বাড়ে"> খাওয়ার পর ব্যথা বাড়ে</label>
+                        <h4 class="sub-heading">অনুভূতি</h4>
+                        <label><input type="checkbox" name="stomach_pain" value="চাপ অনুভূতি"> চাপ অনুভূতি</label>
+                        <label><input type="checkbox" name="stomach_pain" value="ভারী অনুভূতি"> ভারী অনুভূতি</label>
+                        <label><input type="checkbox" name="stomach_pain" value="চেপে ধরার অনুভূতি"> চেপে ধরার অনুভূতি</label>
                     </div>
                 </div>
 
-               <div class="section">
-  <h3 onclick="toggleSection(this)">
-    <span>৩. রোগ বা শারীরিক সমস্যা সমুহঃ</span>
-    <span class="arrow">▼</span>
-  </h3>
-  <div class="checkbox-group">
-    <label><input type="checkbox" name="problem" value="গ্যাস্ট্রিক (Acidity)"> গ্যাস্ট্রিক (Acidity)</label>
-    <label><input type="checkbox" name="problem" value="গ্যাস"> gas</label>
-    <label><input type="checkbox" name="problem" value="বদহজম (Dyspepsia)"> বদহজম (Dyspepsia)</label>
-    <label><input type="checkbox" name="problem" value="গ্যাস্ট্রাইটিস (Gastritis)"> গ্যাস্ট্রাইটিস (Gastritis)</label>
-    <label><input type="checkbox" name="problem" value="আলসার/পেপটিক আলসার"> আলসার/পেপটিক আলসার</label>
-    <label><input type="checkbox" name="problem" value="এইচ. পাইলোরি ইনফেকশন"> এইচ. পাইলোরি ইনফেকশন</label>
-    <label><input type="checkbox" name="problem" value="হার্টবার্ন"> হার্টবার্ন</label>
-    <label><input type="checkbox" name="problem" value="অ্যাসিড রিফ্লাক্স (GERD)"> ACID রিফ্লাক্স (GERD)</label>
-    <label><input type="checkbox" name="problem" value="বমি ভাব (Nausea)"> বমি ভাব (Nausea)</label>
-    <label><input type="checkbox" name="problem" value="বমি (Vomiting)"> বমি (Vomiting)</label>
-    <label><input type="checkbox" name="problem" value="فাঁপা ভাব/ব্লোটিং"> ফাঁপা ভাব/ব্লোটিং</label>
-    <label><input type="checkbox" name="problem" value="খাবার হজম না হওয়া"> খাবার হজম না হওয়া</label>
-    <label><input type="checkbox" name="problem" value="পাকস্থলীর ব্যথা"> পাকস্থলীর ব্যথা</label>
-    <label><input type="checkbox" name="problem" value="অজীর্ণ"> অজীর্ণ</label>
-    <label><input type="checkbox" name="problem" value="ফুড পয়জনিং"> ফুড পয়জনিং</label>
-    <label><input type="checkbox" name="problem" value="গ্যাস্ট্রিক আলসার"> গ্যাস্ট্রিক আলসার</label>
-    <label><input type="checkbox" name="problem" value="ডুওডেনাল আলসার"> ডুওডেনাল আলসার</label>
-    <label><input type="checkbox" name="problem" value="গ্যাস্ট্রোপেরেসিস"> গ্যাস্ট্রোপেরেসিস</label>
-    <label><input type="checkbox" name="problem" value="পেট ক্র্যাম্প"> পেট ক্র্যাম্প</label>
-    <label><input type="checkbox" name="problem" value="গ্যাস্ট্রিক ইনফ্লেমেশন"> গ্যাস্ট্রিক ইনফ্লেমেশন</label>
-    <label><input type="checkbox" name="problem" value="ইরিটেবল বাওয়েল সিনড্রোম (IBS)"> ইরিটেবল বাওয়েল সিনড্রোম (IBS)</label>
-    <label><input type="checkbox" name="problem" value="গ্যাসট্রিক ক্যান্সার"> গ্যাসট্রিক ক্যান্সার</label>
-    <label><input type="checkbox" name="problem" value="এসিড হাইপারসিক্রেশন"> এসিড হাইপারসিক্রেশন</label>
-    <label><input type="checkbox" name="problem" value="লো এসিডিটি"> লো এসিডিটি</label>
-    <label><input type="checkbox" name="problem" value="বুকজ্বালা"> বুকজ্বালা</label>
-    <label><input type="checkbox" name="problem" value="হজমের এনজাইম ঘাটতি"> হজমের এনজাইম ঘাটতি</label>
-    <label><input type="checkbox" name="problem" value="স্টমাক স্পাজম"> স্টমাক স্পাজম</label>
-    <label><input type="checkbox" name="problem" value="ফাংশনাল ডিসপেপসিয়া"> ফাংশনাল ডিসপেপসিয়া</label>
-    <label><input type="checkbox" name="problem" value="স্টমাক ভাইরাস/গ্যাস্ট্রোএন্টেরাইটিস"> স্টমাক ভাইরাস/গ্যাস্ট্রোএন্টেরাইটিস</label>
-    <label><input type="checkbox" name="problem" value="খাদ্যে অ্যালার্জি সম্পর্কিত সমস্যা"> খাদ্যে অ্যালার্জি সম্পর্কিত সমস্যা</label>
-  </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৫. হজম ও গ্যাস্ট্রিক সম্পর্কিত সাধারণ লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">গ্যাস ও ঢেঁকুর</h4>
+                        <label><input type="checkbox" name="stomach_digest" value="পেট ফোলা"> পেট ফোলা</label>
+                        <label><input type="checkbox" name="stomach_digest" value="গ্যাস জমা"> গ্যাস জমা</label>
+                        <label><input type="checkbox" name="stomach_digest" value="ঢেঁকুর"> ঢেঁকুর</label>
+                        <label><input type="checkbox" name="stomach_digest" value="টক ঢেঁকুর"> টক ঢেঁকুর</label>
+                        <h4 class="sub-heading">হজম</h4>
+                        <label><input type="checkbox" name="stomach_digest" value="খাবার হজমে কষ্ট"> খাবার হজমে কষ্ট</label>
+                        <label><input type="checkbox" name="stomach_digest" value="অল্প খেয়েই পেট ভরে যাওয়া"> অল্প খেয়েই পেট ভরে যাওয়া</label>
+                        <label><input type="checkbox" name="stomach_digest" value="খাওয়ার পর অস্বস্তি"> খাওয়ার পর অস্বস্তি</label>
+                        <label><input type="checkbox" name="stomach_digest" value="অজীর্ণ অনুভূতি"> অজীর্ণ অনুভূতি</label>
+                        <label><input type="checkbox" name="stomach_digest" value="পেট ভারী অনুভূতি"> পেট ভারী অনুভূতি</label>
+                        <h4 class="sub-heading">বুকজ্বালা ও স্বাদ</h4>
+                        <label><input type="checkbox" name="stomach_digest" value="পেট গরম লাগা"> পেট গরম লাগা</label>
+                        <label><input type="checkbox" name="stomach_digest" value="পাকস্থলীতে জ্বালা"> পাকস্থলীতে জ্বালা</label>
+                        <label><input type="checkbox" name="stomach_digest" value="বুকজ্বালা"> বুকজ্বালা</label>
+                        <label><input type="checkbox" name="stomach_digest" value="খাবার উঠে আসা"> খাবার উঠে আসা</label>
+                        <label><input type="checkbox" name="stomach_digest" value="মুখে টক স্বাদ"> মুখে টক স্বাদ</label>
+                        <label><input type="checkbox" name="stomach_digest" value="তিতা স্বাদ"> তিতা স্বাদ</label>
+                        <h4 class="sub-heading">ক্ষুধা</h4>
+                        <label><input type="checkbox" name="stomach_digest" value="ক্ষুধামন্দ্য"> ক্ষুধামন্দ্য</label>
+                        <label><input type="checkbox" name="stomach_digest" value="ক্ষুধা থাকলেও খেতে না পারা"> ক্ষুধা থাকলেও খেতে না পারা</label>
+                    </div>
+                </div>
 
-<div class="section">
-  <h3 onclick="toggleSection(this)">
-    <span>৪. ব্যথা/অস্বস্তি সম্পর্কিত কমন লক্ষণ</span>
-    <span class="arrow">▼</span>
-  </h3>
-  <div class="checkbox-group">
-    <label><input type="checkbox" value="পাকস্থলীর ব্যথা"> পাকস্থলীর ব্যথা</label>
-    <label><input type="checkbox" value="জ্বালাপোড়া"> জ্বালাপোড়া</label>
-    <label><input type="checkbox" value="উপরের পেটে ব্যথা"> উপরের পেটে ব্যথা</label>
-    <label><input type="checkbox" value="টান ধরা ব্যথা"> টান ধরা ব্যথা</label>
-    <label><input type="checkbox" value="খালি পেটে ব্যথা"> খালি পেটে ব্যথা</label>
-    <label><input type="checkbox" value="খাওয়ার পর ব্যথা বাড়া"> খাওয়ার পর ব্যথা বাড়া</label>
-    <label><input type="checkbox" value="চাপ অনুভূতি"> চাপ অনুভূতি</label>
-    <label><input type="checkbox" value="ভারী অনুভূতি"> ভারী অনুভূতি</label>
-    <label><input type="checkbox" value="গভীর ব্যথা"> গভীর ব্যথা</label>
-    <label><input type="checkbox" value="চেপে ধরার অনুভূতি"> চেপে ধরার অনুভূতি</label>
-  </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৬. বমিভাব ও বমি সম্পর্কিত সাধারণ লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">বমিভাব</h4>
+                        <label><input type="checkbox" name="stomach_vomit" value="বমিভাব"> বমিভাব</label>
+                        <label><input type="checkbox" name="stomach_vomit" value="খাবারের গন্ধে বমিভাব"> খাবারের গন্ধে বমিভাব</label>
+                        <label><input type="checkbox" name="stomach_vomit" value="খাওয়ার পর বমিভাব বাড়ে"> খাওয়ার পর বমিভাব বাড়ে</label>
+                        <h4 class="sub-heading">বমি</h4>
+                        <label><input type="checkbox" name="stomach_vomit" value="বমি"> বমি</label>
+                        <label><input type="checkbox" name="stomach_vomit" value="বমি হলে স্বস্তি"> বমি হলে স্বস্তি</label>
+                        <label><input type="checkbox" name="stomach_vomit" value="বমির সাথে পেট মোচড়ানো"> বমির সাথে পেট মোচড়ানো</label>
+                        <label><input type="checkbox" name="stomach_vomit" value="পানি খেলেও বমি"> পানি খেলেও বমি</label>
+                    </div>
+                </div>
 
-<div class="section">
-  <h3 onclick="toggleSection(this)">
-    <span>৫. হজম ও গ্যাস্ট্রিক সম্পর্কিত কমন লক্ষণ</span>
-    <span class="arrow">▼</span>
-  </h3>
-  <div class="checkbox-group">
-    <label><input type="checkbox" value="পেট ফোলা"> পেট ফোলা</label>
-    <label><input type="checkbox" value="গ্যাস জমা"> গ্যাস জমা</label>
-    <label><input type="checkbox" value="ঢেঁকুর"> ঢেঁকুর</label>
-    <label><input type="checkbox" value="টক ঢেঁকুর"> টক ঢেঁকুর</label>
-    <label><input type="checkbox" value="খাবার হজমে কষ্ট"> খাবার হজমে কষ্ট</label>
-    <label><input type="checkbox" value="অল্প খেয়েই পেট ভরে যাওয়া"> অল্প খেয়েই পেট ভরে যাওয়া</label>
-    <label><input type="checkbox" value="খাওয়ার পর অস্বস্তি"> খাওয়ার পর অস্বস্তি</label>
-    <label><input type="checkbox" value="অজীর্ণ অনুভূতি"> অজীর্ণ অনুভূতি</label>
-    <label><input type="checkbox" value="পেট গরম লাগা"> পেট গরম লাগা</label>
-    <label><input type="checkbox" value="পাকস্থলীতে জ্বালা"> পাকস্থলীতে জ্বালা</label>
-    <label><input type="checkbox" value="বুকজ্বালা"> বুকজ্বালা</label>
-    <label><input type="checkbox" value="খাবার উঠে আসা"> খাবার উঠে আসা</label>
-    <label><input type="checkbox" value="মুখে টক স্বাদ"> মুখে টক স্বাদ</label>
-    <label><input type="checkbox" value="ক্ষুধামান্দ্য"> ক্ষুধামান্দ্য</label>
-    <label><input type="checkbox" value="ক্ষুধা থাকলেও খেতে না পারা"> ক্ষুধা থাকলেও খেতে না পারা</label>
-    <label><input type="checkbox" value="তেতো স্বাদ"> তেতো স্বাদ</label>
-    <label><input type="checkbox" value="পেট ভারী অনুভূতি"> পেট ভারী অনুভূতি</label>
-  </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৭. অন্ত্র ও মলাশয় সম্পর্কিত সাধারণ লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পায়খানা</h4>
+                        <label><input type="checkbox" name="stomach_bowel" value="ঢিলা পায়খানা"> ঢিলা পায়খানা</label>
+                        <label><input type="checkbox" name="stomach_bowel" value="কাঁপুনিসহ ডায়রিয়া"> কাঁপুনিসহ ডায়রিয়া</label>
+                        <label><input type="checkbox" name="stomach_bowel" value="পেট মোচড়ানো"> পেট মোচড়ানো</label>
+                        <label><input type="checkbox" name="stomach_bowel" value="মলত্যাগের পর স্বস্তি"> মলত্যাগের পর স্বস্তি</label>
+                        <label><input type="checkbox" name="stomach_bowel" value="পায়খানা আটকে থাকা অনুভূতি"> পায়খানা আটকে থাকা অনুভূতি</label>
+                        <label><input type="checkbox" name="stomach_bowel" value="বারবার টয়লেটে যাওয়ার চাপ"> বারবার টয়লেটে যাওয়ার চাপ</label>
+                        <h4 class="sub-heading">গ্যাস ও শব্দ</h4>
+                        <label><input type="checkbox" name="stomach_bowel" value="গ্যাস বের হলে স্বস্তি"> গ্যাস বের হলে স্বস্তি</label>
+                        <label><input type="checkbox" name="stomach_bowel" value="পেটে গড়গড় শব্দ"> পেটে গড়গড় শব্দ</label>
+                    </div>
+                </div>
 
-<div class="section">
-  <h3 onclick="toggleSection(this)">
-    <span>৬. বমিভাব/বমি সম্পর্কিত কমন লক্ষণ</span>
-    <span class="arrow">▼</span>
-  </h3>
-  <div class="checkbox-group">
-    <label><input type="checkbox" value="বমিভাব"> বমিভাব</label>
-    <label><input type="checkbox" value="বমি"> বমি</label>
-    <label><input type="checkbox" value="খাবারের গন্ধে বমিভাব"> খাবারের গন্ধে বমিভাব</label>
-    <label><input type="checkbox" value="খাওয়ার পর বমিভাব বৃদ্ধি"> খাওয়ার পর বমিভাব বৃদ্ধি</label>
-    <label><input type="checkbox" value="বমি হলে স্বস্তি"> বমি হলে স্বস্তি</label>
-    <label><input type="checkbox" value="বমির সাথে পেট মোচড়ানো"> বমির সাথে পেট মোচড়ানো</label>
-    <label><input type="checkbox" value="পানি খেলেও বমি"> পানি খেলেও বমি</label>
-  </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৮. ছোঁয়াচে ও সংক্রমণজনিত সাধারণ লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">শরীরের লক্ষণ</h4>
+                        <label><input type="checkbox" name="stomach_infection" value="জ্বর"> জ্বর</label>
+                        <label><input type="checkbox" name="stomach_infection" value="দুর্বলতা"> দুর্বলতা</label>
+                        <label><input type="checkbox" name="stomach_infection" value="শরীর ব্যথা"> শরীর ব্যথা</label>
+                        <label><input type="checkbox" name="stomach_infection" value="ঠান্ডা লাগা"> ঠান্ডা লাগা</label>
+                        <label><input type="checkbox" name="stomach_infection" value="ঘাম হওয়া"> ঘাম হওয়া</label>
+                        <label><input type="checkbox" name="stomach_infection" value="মাথা ঘোরা"> মাথা ঘোরা</label>
+                    </div>
+                </div>
 
-<div class="section">
-  <h3 onclick="toggleSection(this)">
-    <span>৭. অন্ত্র ও মলাশয় সম্পর্কিত কমন লক্ষণ</span>
-    <span class="arrow">▼</span>
-  </h3>
-  <div class="checkbox-group">
-    <label><input type="checkbox" value="ঢিলা পায়খানা"> ঢিলা পায়খানা</label>
-    <label><input type="checkbox" value="কাঁপুনি সহ ডায়েরিয়া"> কাঁপুনি সহ ডায়েরিয়া</label>
-    <label><input type="checkbox" value="পেট মোচড়ানো"> পেট মোচড়ানো</label>
-    <label><input type="checkbox" value="মলত্যাগের পর স্বস্তি"> মলত্যাগের পর স্বস্তি</label>
-    <label><input type="checkbox" value="গ্যাস বের হলে স্বস্তি"> গ্যাস বের হলে স্বস্তি</label>
-    <label><input type="checkbox" value="পায়খানা আটকে থাকা অনুভূতি"> পায়খানা আটকে থাকা অনুভূতি</label>
-    <label><input type="checkbox" value="বারবার টয়লেটে যাওয়ার চাপ"> বারবার টয়লেটে যাওয়ার চাপ</label>
-    <label><input type="checkbox" value="পেটে গড়গড় শব্দ"> পেটে গড়গড় শব্দ</label>
-  </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৯. পাকস্থলীর বিশেষ লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পাকস্থলীর লক্ষণ</h4>
+                        <label><input type="checkbox" name="stomach_special" value="পাকস্থলীর খিঁচুনি"> পাকস্থলীর খিঁচুনি</label>
+                        <label><input type="checkbox" name="stomach_special" value="হঠাৎ তীব্র ব্যথা"> হঠাৎ তীব্র ব্যথা</label>
+                        <label><input type="checkbox" name="stomach_special" value="রক্তবমি"> রক্তবমি</label>
+                        <label><input type="checkbox" name="stomach_special" value="কালচে বা কফির মতো বমি"> কালচে বা কফির মতো বমি</label>
+                        <label><input type="checkbox" name="stomach_special" value="টক তরল উঠে আসা"> টক তরল উঠে আসা</label>
+                        <label><input type="checkbox" name="stomach_special" value="পিণ্ডের মতো অনুভূতি"> পিণ্ডের মতো অনুভূতি</label>
+                    </div>
+                </div>
 
-<div class="section">
-  <h3 onclick="toggleSection(this)">
-    <span>৮. ছোঁয়াচে/সংক্রমণজনিত কমন লক্ষণ</span>
-    <span class="arrow">▼</span>
-  </h3>
-  <div class="checkbox-group">
-    <label><input type="checkbox" value="জ্বর"> জ্বর</label>
-    <label><input type="checkbox" value="দুর্বলতা"> দুর্বলতা</label>
-    <label><input type="checkbox" value="শরীর ব্যথা"> শরীর ব্যথা</label>
-    <label><input type="checkbox" value="ঠান্ডা লাগা"> ঠান্ডা লাগা</label>
-    <label><input type="checkbox" value="ঘাম হওয়া"> ঘাম হওয়া</label>
-    <label><input type="checkbox" value="মাথা ঘোরা"> মাথা ঘোরা</label>
-  </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১০. ডুওডেনাম ও অন্ত্রের বিশেষ লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ডুওডেনামের লক্ষণ</h4>
+                        <label><input type="checkbox" name="stomach_duodenum" value="রাতে ব্যথা বাড়ে"> রাতে ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="stomach_duodenum" value="খালি পেটে ব্যথা বেশি"> খালি পেটে ব্যথা বেশি</label>
+                        <label><input type="checkbox" name="stomach_duodenum" value="পিঠে ব্যথা ছড়ানো"> পিঠে ব্যথা ছড়ানো</label>
+                        <label><input type="checkbox" name="stomach_duodenum" value="খাবার পেটে দীর্ঘক্ষণ থাকা"> খাবার পেটে দীর্ঘক্ষণ থাকা</label>
+                        <label><input type="checkbox" name="stomach_duodenum" value="খাবার দেরিতে হজম হওয়া"> খাবার দেরিতে হজম হওয়া</label>
+                    </div>
+                </div>
 
-<div class="section">
-  <h3 onclick="toggleSection(this)">
-    <span>৯. পাকস্থলীর বিশেষ লক্ষণ</span>
-    <span class="arrow">▼</span>
-  </h3>
-  <div class="checkbox-group">
-    <label><input type="checkbox" value="পাকস্থলীর খিঁচুনি"> পাকস্থলীর খিঁচুনি</label>
-    <label><input type="checkbox" value="হঠাৎ তীব্র ব্যথা"> হঠাৎ তীব্র ব্যথা</label>
-    <label><input type="checkbox" value="রক্তবমি"> রক্তবমি</label>
-    <label><input type="checkbox" value="কালচে/কফির মতো বমি"> কালচে/কফির মতো বমি</label>
-    <label><input type="checkbox" value="টক তরল উঠে আসা"> টক তরল উঠে আসা</label>
-    <label><input type="checkbox" value="পিণ্ডের মতো অনুভূতি"> পিণ্ডের মতো অনুভূতি</label>
-  </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১১. যকৃত ও পিত্তথলি সম্পর্কিত বিশেষ লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">যকৃত ও পিত্তথলির লক্ষণ</h4>
+                        <label><input type="checkbox" name="stomach_liver" value="ডান পাশে উপরের পেটে ব্যথা"> ডান পাশে উপরের পেটে ব্যথা</label>
+                        <label><input type="checkbox" name="stomach_liver" value="তিতা ঢেঁকুর"> তিতা ঢেঁকুর</label>
+                        <label><input type="checkbox" name="stomach_liver" value="চর্বিযুক্ত খাবার খেলে অস্বস্তি"> চর্বিযুক্ত খাবার খেলে অস্বস্তি</label>
+                        <label><input type="checkbox" name="stomach_liver" value="মলের রঙ পরিবর্তন"> মলের রঙ পরিবর্তন</label>
+                        <label><input type="checkbox" name="stomach_liver" value="চোখ ও পা ফোলা"> চোখ ও পা ফোলা</label>
+                    </div>
+                </div>
 
-<div class="section">
-  <h3 onclick="toggleSection(this)">
-    <span>১০. ডুওডেনাম/অন্ত্রের বিশেষ লক্ষণ</span>
-    <span class="arrow">▼</span>
-  </h3>
-  <div class="checkbox-group">
-    <label><input type="checkbox" value="রাতে ব্যথা বাড়া"> রাতে ব্যথা বাড়া</label>
-    <label><input type="checkbox" value="খালি পেটে ব্যথা বেশি"> খালি পেটে ব্যথা বেশি</label>
-    <label><input type="checkbox" value="পিঠে ব্যথা ছড়ানো"> পিঠে ব্যথা ছড়ানো</label>
-    <label><input type="checkbox" value="খাবার পেটে দীর্ঘক্ষণ থাকা"> খাবার পেটে দীর্ঘক্ষণ থাকা</label>
-    <label><input type="checkbox" value="খাবার দেরিতে হজম হওয়া"> খাবার দেরিতে হজম হওয়া</label>
-  </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১২. স্নায়বিক ও রিফ্লাক্স সম্পর্কিত বিশেষ লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">রিফ্লাক্সের লক্ষণ</h4>
+                        <label><input type="checkbox" name="stomach_reflux" value="গলায় আটকে থাকা অনুভূতি"> গলায় আটকে থাকা অনুভূতি</label>
+                        <label><input type="checkbox" name="stomach_reflux" value="বুকের মাঝ বরাবর জ্বালা"> বুকের মাঝ বরাবর জ্বালা</label>
+                        <label><input type="checkbox" name="stomach_reflux" value="ঘুমের মধ্যে খাবার উঠে আসা"> ঘুমের মধ্যে খাবার উঠে আসা</label>
+                        <label><input type="checkbox" name="stomach_reflux" value="শোয়ামাত্র রিফ্লাক্স বাড়ে"> শোয়ামাত্র রিফ্লাক্স বাড়ে</label>
+                    </div>
+                </div>
 
-<div class="section">
-  <h3 onclick="toggleSection(this)">
-    <span>১১. যকৃত/গলব্লাডার সম্পর্কিত বিশেষ লক্ষণ</span>
-    <span class="arrow">▼</span>
-  </h3>
-  <div class="checkbox-group">
-    <label><input type="checkbox" value="ডান পাশে উপরের পেটে ব্যথা"> ডান পাশে উপরের পেটে ব্যথা</label>
-    <label><input type="checkbox" value="তেঁতো ঢেঁকুর"> তেঁতো ঢেঁকুর</label>
-    <label><input type="checkbox" value="চর্বিযুক্ত খাবার খেলে অস্বস্তি"> চর্বিযুক্ত খাবার খেলে অস্বস্তি</label>
-    <label><input type="checkbox" value="মলের রং পরিবর্তন"> মলের রং পরিবর্তন</label>
-    <label><input type="checkbox" value="চোখ-পা ফোলা"> চোখ-পা ফোলা</label>
-  </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৩. গুরুতর ও সতর্ক লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">সতর্ক লক্ষণ</h4>
+                        <label><input type="checkbox" name="stomach_serious" value="অনিচ্ছাকৃত ওজন কমা"> অনিচ্ছাকৃত ওজন কমা</label>
+                        <label><input type="checkbox" name="stomach_serious" value="ক্ষুধা কমে যাওয়া"> ক্ষুধা কমে যাওয়া</label>
+                        <label><input type="checkbox" name="stomach_serious" value="পায়খানায় রক্ত"> পায়খানায় রক্ত</label>
+                        <label><input type="checkbox" name="stomach_serious" value="পেট শক্ত হয়ে যাওয়া"> পেট শক্ত হয়ে যাওয়া</label>
+                        <label><input type="checkbox" name="stomach_serious" value="সব সময় ভরাট অনুভূতি"> সব সময় ভরাট অনুভূতি</label>
+                        <label><input type="checkbox" name="stomach_serious" value="সামান্য খেয়েও পেট ভার"> সামান্য খেয়েও পেট ভার</label>
+                        <label><input type="checkbox" name="stomach_serious" value="দীর্ঘস্থায়ী দুর্বলতা"> দীর্ঘস্থায়ী দুর্বলতা</label>
+                        <label><input type="checkbox" name="stomach_serious" value="কালো মল"> কালো মল</label>
+                    </div>
+                </div>
 
-<div class="section">
-  <h3 onclick="toggleSection(this)">
-    <span>১২. স্নায়বিক/রিফ্লাক্স-সম্পর্কিত বিশেষ লক্ষণ</span>
-    <span class="arrow">▼</span>
-  </h3>
-  <div class="checkbox-group">
-    <label><input type="checkbox" value="গলায় আটকে থাকা অনুভূতি"> গলায় আটকে থাকা অনুভূতি</label>
-    <label><input type="checkbox" value="বুকের মাঝ বরাবর জ্বালা"> বুকের মাঝ বরাবর জ্বালা</label>
-    <label><input type="checkbox" value="ঘুমের মধ্যে খাবার উঠে আসা"> ঘুমের মধ্যে খাবার উঠে আসা</label>
-    <label><input type="checkbox" value="শোয়া মাত্র রিফ্লাক্স বৃদ্ধি"> শোয়া মাত্র রিফ্লাক্স বৃদ্ধি</label>
-  </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৪. ব্যথা বাড়ে কমে যাতে</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">বাড়ে কমে</h4>
+                        <label><input type="checkbox" name="stomach_modalities" value="খেলে ব্যথা কমে"> খেলে ব্যথা কমে</label>
+                        <label><input type="checkbox" name="stomach_modalities" value="খেলে ব্যথা বাড়ে"> খেলে ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="stomach_modalities" value="গরম খাবারে আরাম লাগে"> গরম খাবারে আরাম লাগে</label>
+                        <label><input type="checkbox" name="stomach_modalities" value="ঠান্ডা খাবারে ব্যথা বাড়ে"> ঠান্ডা খাবারে ব্যথা বাড়ে</label>
+                        <label><input type="checkbox" name="stomach_modalities" value="চাপ দিলে আরাম লাগে"> চাপ দিলে আরাম লাগে</label>
+                        <label><input type="checkbox" name="stomach_modalities" value="সামনে ঝুঁকলে আরাম লাগে"> সামনে ঝুঁকলে আরাম লাগে</label>
+                    </div>
+                </div>
 
-<div class="section">
-  <h3 onclick="toggleSection(this)">
-    <span>১৩. অতি-গুরুতর/আনকমন কিন্তু গুরুত্বপূর্ণ লক্ষণ</span>
-    <span class="arrow">▼</span>
-  </h3>
-  <div class="checkbox-group">
-    <label><input type="checkbox" value="অনিচ্ছাকৃত ওজন কমা"> অনিচ্ছাকৃত ওজন কমা</label>
-    <label><input type="checkbox" value="ক্ষুধা কমে যাওয়া"> ক্ষুধা কমে যাওয়া</label>
-    <label><input type="checkbox" value="রক্তপায়খানা"> রক্তপায়খানা</label>
-    <label><input type="checkbox" value="পেট শক্ত হয়ে যাওয়া"> পেট শক্ত হয়ে যাওয়া</label>
-    <label><input type="checkbox" value="সবসময় ভরাট অনুভূতি"> সবসময় ভরাট অনুভূতি</label>
-    <label><input type="checkbox" value="সামান্য খেয়েও পেট ভার"> সামান্য খেয়েও পেট ভার</label>
-    <label><input type="checkbox" value="দীর্ঘস্থায়ী দুর্বলতা"> দীর্ঘস্থায়ী দুর্বলতা</label>
-    <label><input type="checkbox" value="কালো মল"> কালো মল</label>
-  </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৫. খাবারের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">খাবারে বাড়ে</h4>
+                        <label><input type="checkbox" name="stomach_food_relation" value="ঝাল খাবারে সমস্যা বাড়ে"> ঝাল খাবারে সমস্যা বাড়ে</label>
+                        <label><input type="checkbox" name="stomach_food_relation" value="তেলেভাজা খাবারে সমস্যা বাড়ে"> তেলেভাজা খাবারে সমস্যা বাড়ে</label>
+                        <label><input type="checkbox" name="stomach_food_relation" value="দুধ খেলে সমস্যা বাড়ে"> দুধ খেলে সমস্যা বাড়ে</label>
+                        <label><input type="checkbox" name="stomach_food_relation" value="চা খেলে সমস্যা বাড়ে"> চা খেলে সমস্যা বাড়ে</label>
+                        <label><input type="checkbox" name="stomach_food_relation" value="খালি পেটে চা খেলে সমস্যা বাড়ে"> খালি পেটে চা খেলে সমস্যা বাড়ে</label>
+                        <label><input type="checkbox" name="stomach_food_relation" value="অনিয়মিত খাবারে সমস্যা বাড়ে"> অনিয়মিত খাবারে সমস্যা বাড়ে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৬. ক্ষুধা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ক্ষুধা কেমন</h4>
+                        <label><input type="checkbox" name="stomach_appetite" value="ক্ষুধা বেশি"> ক্ষুধা বেশি</label>
+                        <label><input type="checkbox" name="stomach_appetite" value="ক্ষুধা কম"> ক্ষুধা কম</label>
+                        <label><input type="checkbox" name="stomach_appetite" value="অল্প খেলেই পেট ভরে যায়"> অল্প খেলেই পেট ভরে যায়</label>
+                        <label><input type="checkbox" name="stomach_appetite" value="খেতে ইচ্ছা করে না"> খেতে ইচ্ছা করে না</label>
+                        <label><input type="checkbox" name="stomach_appetite" value="রাতে ক্ষুধা লাগে"> রাতে ক্ষুধা লাগে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৭. তৃষ্ণা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">তৃষ্ণা কেমন</h4>
+                        <label><input type="checkbox" name="stomach_thirst" value="পিপাসা বেশি"> পিপাসা বেশি</label>
+                        <label><input type="checkbox" name="stomach_thirst" value="পিপাসা কম"> পিপাসা কম</label>
+                        <label><input type="checkbox" name="stomach_thirst" value="ঠান্ডা পানি পছন্দ"> ঠান্ডা পানি পছন্দ</label>
+                        <label><input type="checkbox" name="stomach_thirst" value="গরম পানি পছন্দ"> গরম পানি পছন্দ</label>
+                        <label><input type="checkbox" name="stomach_thirst" value="অল্প অল্প করে পানি পান করে"> অল্প অল্প করে পানি পান করে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৮. ঢেঁকুর ও গ্যাস</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ঢেঁকুর ও গ্যাস</h4>
+                        <label><input type="checkbox" name="stomach_gas" value="ঢেঁকুর উঠলে আরাম লাগে"> ঢেঁকুর উঠলে আরাম লাগে</label>
+                        <label><input type="checkbox" name="stomach_gas" value="ঢেঁকুরে গন্ধ হয়"> ঢেঁকুরে গন্ধ হয়</label>
+                        <label><input type="checkbox" name="stomach_gas" value="গ্যাস বের হলে আরাম লাগে"> গ্যাস বের হলে আরাম লাগে</label>
+                        <label><input type="checkbox" name="stomach_gas" value="পেটে গ্যাস জমে থাকে"> পেটে গ্যাস জমে থাকে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৯. বমির ধরন</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">বমি কেমন</h4>
+                        <label><input type="checkbox" name="stomach_vomit_type" value="টক বমি"> টক বমি</label>
+                        <label><input type="checkbox" name="stomach_vomit_type" value="তিতা বমি"> তিতা বমি</label>
+                        <label><input type="checkbox" name="stomach_vomit_type" value="খাবার বমি"> খাবার বমি</label>
+                        <label><input type="checkbox" name="stomach_vomit_type" value="পিত্ত বমি"> পিত্ত বমি</label>
+                        <label><input type="checkbox" name="stomach_vomit_type" value="সকালে বমিভাব"> সকালে বমিভাব</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২০. পায়খানার অবস্থা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পায়খানা কেমন</h4>
+                        <label><input type="checkbox" name="stomach_stool" value="কোষ্ঠকাঠিন্য"> কোষ্ঠকাঠিন্য</label>
+                        <label><input type="checkbox" name="stomach_stool" value="পাতলা পায়খানা"> পাতলা পায়খানা</label>
+                        <label><input type="checkbox" name="stomach_stool" value="পায়খানা অনিয়মিত"> পায়খানা অনিয়মিত</label>
+                        <label><input type="checkbox" name="stomach_stool" value="খাওয়ার পরই পায়খানার চাপ আসে"> খাওয়ার পরই পায়খানার চাপ আসে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২১. ঘুমের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ঘুমের সাথে সম্পর্ক</h4>
+                        <label><input type="checkbox" name="stomach_sleep" value="রাতে ব্যথায় ঘুম ভেঙে যায়"> রাতে ব্যথায় ঘুম ভেঙে যায়</label>
+                        <label><input type="checkbox" name="stomach_sleep" value="শুলে বুকজ্বালা বাড়ে"> শুলে বুকজ্বালা বাড়ে</label>
+                        <label><input type="checkbox" name="stomach_sleep" value="উঁচু বালিশে শুলে আরাম লাগে"> উঁচু বালিশে শুলে আরাম লাগে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২২. মানসিক চাপের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">মানসিক চাপে</h4>
+                        <label><input type="checkbox" name="stomach_stress" value="দুশ্চিন্তায় সমস্যা বাড়ে"> দুশ্চিন্তায় সমস্যা বাড়ে</label>
+                        <label><input type="checkbox" name="stomach_stress" value="রাগে সমস্যা বাড়ে"> রাগে সমস্যা বাড়ে</label>
+                        <label><input type="checkbox" name="stomach_stress" value="কাজের চাপে সমস্যা বাড়ে"> কাজের চাপে সমস্যা বাড়ে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৩. ওষুধের ইতিহাস</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ওষুধের ইতিহাস</h4>
+                        <label><input type="checkbox" name="stomach_medicine" value="গ্যাসের ওষুধ নিয়মিত খায়"> গ্যাসের ওষুধ নিয়মিত খায়</label>
+                        <label><input type="checkbox" name="stomach_medicine" value="ব্যথার ওষুধ খায়"> ব্যথার ওষুধ খায়</label>
+                        <label><input type="checkbox" name="stomach_medicine" value="অ্যান্টিবায়োটিক খেয়েছে"> অ্যান্টিবায়োটিক খেয়েছে</label>
+                        <label><input type="checkbox" name="stomach_medicine" value="ওষুধ বন্ধ করলে আবার বাড়ে"> ওষুধ বন্ধ করলে আবার বাড়ে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৪. পরীক্ষা করা হয়েছে কিনা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পরীক্ষা</h4>
+                        <label><input type="checkbox" name="stomach_test" value="এন্ডোস্কোপি করা হয়েছে"> এন্ডোস্কোপি করা হয়েছে</label>
+                        <label><input type="checkbox" name="stomach_test" value="আলট্রাসনোগ্রাম করা হয়েছে"> আলট্রাসনোগ্রাম করা হয়েছে</label>
+                        <label><input type="checkbox" name="stomach_test" value="এইচ পাইলোরি পরীক্ষা করা হয়েছে"> এইচ পাইলোরি পরীক্ষা করা হয়েছে</label>
+                        <label><input type="checkbox" name="stomach_test" value="কোনো পরীক্ষা করা হয়নি"> কোনো পরীক্ষা করা হয়নি</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৫. পরিবারে ইতিহাস</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পরিবারের ইতিহাস</h4>
+                        <label><input type="checkbox" name="stomach_family" value="পরিবারে আলসার আছে"> পরিবারে আলসার আছে</label>
+                        <label><input type="checkbox" name="stomach_family" value="পরিবারে গ্যাস্ট্রিকের সমস্যা আছে"> পরিবারে গ্যাস্ট্রিকের সমস্যা আছে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৬. ওজনের অবস্থা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ওজন কেমন</h4>
+                        <label><input type="checkbox" name="stomach_weight" value="ওজন কমেছে"> ওজন কমেছে</label>
+                        <label><input type="checkbox" name="stomach_weight" value="ওজন বেড়েছে"> ওজন বেড়েছে</label>
+                        <label><input type="checkbox" name="stomach_weight" value="ওজন একই আছে"> ওজন একই আছে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৭. দৈনন্দিন কাজে প্রভাব</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">দৈনন্দিন প্রভাব</h4>
+                        <label><input type="checkbox" name="stomach_daily" value="কাজে মন বসে না"> কাজে মন বসে না</label>
+                        <label><input type="checkbox" name="stomach_daily" value="ঘুমের ব্যাঘাত হয়"> ঘুমের ব্যাঘাত হয়</label>
+                        <label><input type="checkbox" name="stomach_daily" value="খাওয়া দাওয়া কমে গেছে"> খাওয়া দাওয়া কমে গেছে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৮. অন্য রোগের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">অন্য রোগ</h4>
+                        <label><input type="checkbox" name="stomach_other" value="ডায়াবেটিস আছে"> ডায়াবেটিস আছে</label>
+                        <label><input type="checkbox" name="stomach_other" value="উচ্চ রক্তচাপ আছে"> উচ্চ রক্তচাপ আছে</label>
+                        <label><input type="checkbox" name="stomach_other" value="কিডনির রোগ আছে"> কিডনির রোগ আছে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৯. সতর্ক লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">জরুরি লক্ষণ</h4>
+                        <label><input type="checkbox" name="stomach_warning" value="খাবার গিলতে কষ্ট"> খাবার গিলতে কষ্ট</label>
+                        <label><input type="checkbox" name="stomach_warning" value="বারবার বমি হচ্ছে"> বারবার বমি হচ্ছে</label>
+                        <label><input type="checkbox" name="stomach_warning" value="পানিশূন্যতা"> পানিশূন্যতা</label>
+                        <label><input type="checkbox" name="stomach_warning" value="মাথা ঘুরে পড়ে যাওয়া"> মাথা ঘুরে পড়ে যাওয়া</label>
+                    </div>
+                </div>
+
+                <div id="section-30-container"><p style="padding:12px;color:#718096;">৩০ নম্বর লোড হচ্ছে...</p></div>
+                <script src="assets/js/section-30.js?v=2"></script>
 
                 <div id="additional-sections-container"></div>
 
@@ -677,7 +564,7 @@
                                     });
                                 }
                             })
-                            .catch(error => console.error('⚠️ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
                     });
                 </script>
 
@@ -771,3 +658,4 @@
 
 </body>
 </html>
+
