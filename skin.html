@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>  চর্ম সমস্যার কেসটেকিং  - নির্ভীক হোমিও</title>
+    <title>চর্ম সমস্যার কেসটেকিং - নির্ভীক হোমিও</title>
 
     <!-- ============================================================ -->
     <!-- অ্যাক্সেস কন্ট্রোল – শুধুমাত্র পেইড ইউজার প্রবেশ করতে পারবে     -->
@@ -38,357 +38,8 @@
         }
     </script>
 
-    <style>
-        body {
-            font-family: 'SolaimanLipi', system-ui, sans-serif;
-            -webkit-user-select: none;
-            /* Safari */
-            -moz-user-select: none;
-            /* Firefox */
-            -ms-user-select: none;
-            /* IE */
-            user-select: none;
-            /* Standard */
-        }
-
-        /* রেজাল্ট এলাকা কপি প্রটেক্ট */
-        #result {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        /* টেক্সট এরিয়া ও ইনপুট ফিল্ড - ইউজার যেন টাইপ করতে পারে */
-        textarea,
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
-            -webkit-user-select: text;
-            -moz-user-select: text;
-            -ms-user-select: text;
-            user-select: text;
-        }
-
-        /* চেকবক্স ও লেবেল - সিলেক্ট বন্ধ */
-        .checkbox-group label {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        .container-custom {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            padding: 30px;
-        }
-
-        .page-header {
-            text-align: center;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #e2e8f0;
-            margin-bottom: 25px;
-        }
-
-        .page-header h1 {
-            font-size: 28px;
-            color: #2d3748;
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .page-header p {
-            color: #718096;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        /* ===== সেকশন স্টাইল ===== */
-        .section {
-            background: #f7fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            margin-bottom: 16px;
-            overflow: hidden;
-            transition: all 0.2s;
-        }
-
-        .section:hover {
-            border-color: #00b8a9;
-        }
-
-        .section h3 {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-            font-size: 18px;
-            padding: 12px 18px;
-            cursor: pointer;
-            user-select: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.2s;
-        }
-
-        .section h3:hover {
-            background: linear-gradient(135deg, #00897b, #00695c);
-        }
-
-        .section h3 .arrow {
-            font-size: 12px;
-            transition: transform 0.3s;
-            display: inline-block;
-        }
-
-        .section h3 .arrow.open {
-            transform: rotate(180deg);
-        }
-
-        .checkbox-group {
-            padding: 16px 20px;
-            display: none;
-            flex-wrap: wrap;
-            gap: 8px 16px;
-            background: white;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .checkbox-group.open {
-            display: flex;
-        }
-
-        .checkbox-group label {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 14px;
-            color: #2d3748;
-            cursor: pointer;
-            padding: 4px 8px;
-            border-radius: 6px;
-            transition: background 0.15s;
-        }
-
-        .checkbox-group label:hover {
-            background: #edf2f7;
-        }
-
-        .checkbox-group input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: #00b8a9;
-            cursor: pointer;
-        }
-
-        .section-content {
-            display: none;
-        }
-
-        .section-content.open {
-            display: block;
-        }
-
-        textarea,
-        input[type="text"] {
-            width: 100%;
-            padding: 10px 14px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 15px;
-            font-family: inherit;
-            transition: border-color 0.2s;
-            background: white;
-            margin: 0;
-        }
-
-        textarea:focus,
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #00b8a9;
-            box-shadow: 0 0 0 3px rgba(0, 184, 169, 0.1);
-        }
-
-        .section textarea {
-            border: none;
-            border-radius: 0;
-            padding: 16px 20px;
-            background: #f7fafc;
-        }
-
-        .section textarea:focus {
-            background: white;
-            box-shadow: inset 0 0 0 2px #00b8a9;
-        }
-
-        /* ===== বাটন স্টাইল (JS তৈরি করবে) ===== */
-        .button-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 20px 0 10px;
-            padding: 16px 0;
-            border-top: 2px solid #e2e8f0;
-        }
-
-        .btn {
-            padding: 8px 14px;
-            font-size: 13px;
-            font-weight: 600;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            font-family: inherit;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-        }
-
-        .btn:active {
-            transform: scale(0.97);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #00b8a9, #00897b);
-            color: white;
-        }
-
-        .btn-copy {
-            background: #718096;
-            color: white;
-        }
-
-        .btn-gemini {
-            background: #4285f4;
-            color: white;
-        }
-
-        .btn-chatgpt {
-            background: #10a37f;
-            color: white;
-        }
-
-        .btn-grok {
-            background: #000000;
-            color: white;
-        }
-
-        .btn-deepseek {
-            background: #4a6cf7;
-            color: white;
-        }
-
-        .btn-perplexity {
-            background: #1f2937;
-            color: white;
-        }
-
-        .btn-pink {
-            background: linear-gradient(135deg, #d53f8c, #b83280);
-            color: white;
-        }
-
-        .btn-sm {
-            padding: 6px 12px;
-            font-size: 12px;
-            border-radius: 6px;
-        }
-
-        #result {
-            background: #f7fafc;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 20px 24px;
-            min-height: 120px;
-            margin-top: 20px;
-            font-size: 15px;
-            line-height: 1.8;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            transition: all 0.3s;
-        }
-
-        #result:empty::before {
-            content: '📋 এখানে রোগ বিশ্লেষণ/প্রম্পট দেখাবে...';
-            color: #a0aec0;
-            font-style: italic;
-        }
-
-        #result h5 {
-            color: #00b8a9;
-            font-size: 16px;
-            margin-bottom: 12px;
-        }
-
-        #result p {
-            margin-bottom: 6px;
-            padding: 4px 0;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-
-        #result p strong {
-            color: #2d3748;
-            min-width: 140px;
-            display: inline-block;
-        }
-
-        .footer-note {
-            text-align: center;
-            padding-top: 20px;
-            margin-top: 20px;
-            border-top: 2px solid #e2e8f0;
-            font-size: 13px;
-            color: #a0aec0;
-        }
-
-        @media (max-width: 700px) {
-            .container-custom {
-                padding: 16px;
-            }
-
-            .page-header h1 {
-                font-size: 22px;
-            }
-
-            .section h3 {
-                font-size: 16px;
-                padding: 10px 14px;
-            }
-
-            .checkbox-group {
-                padding: 12px 14px;
-                gap: 4px 10px;
-            }
-
-            .checkbox-group label {
-                font-size: 13px;
-            }
-
-            .btn {
-                padding: 6px 10px;
-                font-size: 11px;
-            }
-
-            .button-group {
-                gap: 6px;
-            }
-
-            #result p strong {
-                min-width: 100px;
-                display: inline;
-            }
-        }
-    </style>
+    <!-- কমন স্টাইল -->
+    <link rel="stylesheet" href="assets/snippets/common-style.css">
 </head>
 <body class="bg-gradient-to-br from-teal-50 to-cyan-50 min-h-screen flex flex-col">
 
@@ -401,385 +52,607 @@
 
             <!-- পেজ হেডার -->
             <div class="page-header">
-                <h1> চর্ম সমস্যার কেসটেকিং </h1>
+                <h1>🌿 চর্ম সমস্যার কেসটেকিং</h1>
                 <p>রোগীর সম্পূর্ণ লক্ষণ সংগ্রহ ও AI-সহায়তা বিশ্লেষণ</p>
             </div>
 
             <!-- ===== ফর্ম ===== -->
             <form id="symptomForm">
 
+                <div id="section-1-to-2-container"></div>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        fetch('assets/snippets/section-1-to-2.html')
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error('স্নিপেট ফাইলটি খুঁজে পাওয়া যায়নি (404)');
+                                }
+                                return response.text();
+                            })
+                            .then(htmlData => {
+                                const container = document.getElementById('section-1-to-2-container');
+                                if (container) {
+                                    container.innerHTML = htmlData;
+                                    console.log('✅ Section 1 to 2 সফলভাবে লোড হয়েছে!');
+
+                                    container.querySelectorAll('.checkbox-group').forEach(group => {
+                                        group.style.display = 'none';
+                                        group.classList.remove('open');
+                                    });
+                                }
+                            })
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                    });
+                </script>
+
+
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>১. রোগের বর্ণনা ও রোগের কারণ</span>
+                        <span>৩. গায়ের চামড়ায় যে ধরনের পরিবর্তন এসেছে</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <textarea name="diseaseDescription" style="width: 100%; min-height: 100px; padding: 10px; margin-top: 5px; box-sizing: border-box;"></textarea>
+                        <h4 class="sub-heading">দাগ ও ফুসকুড়ি</h4>
+                        <label><input type="checkbox" name="skinChange" value="দাগ"> দাগ</label>
+                        <label><input type="checkbox" name="skinChange" value="ফুসকুড়ি"> ফুসকুড়ি</label>
+                        <label><input type="checkbox" name="skinChange" value="ফোস্কা"> ফোস্কা</label>
+                        <label><input type="checkbox" name="skinChange" value="ফোড়া"> ফোড়া</label>
+                        <label><input type="checkbox" name="skinChange" value="গুটি"> গুটি</label>
+                        <label><input type="checkbox" name="skinChange" value="দানা দানা"> দানা দানা</label>
+                        <h4 class="sub-heading">চামড়ার অবস্থা</h4>
+                        <label><input type="checkbox" name="skinChange" value="আঁশ ওঠা"> আঁশ ওঠা</label>
+                        <label><input type="checkbox" name="skinChange" value="ছাল উঠে যায়"> ছাল উঠে যায়</label>
+                        <label><input type="checkbox" name="skinChange" value="ফেটে যাওয়া"> ফেটে যাওয়া</label>
+                        <label><input type="checkbox" name="skinChange" value="চামড়া শক্ত"> চামড়া শক্ত</label>
                     </div>
                 </div>
 
                 <div class="section">
                     <h3 onclick="toggleSection(this)">
-                        <span>২.রোগ শুরুর সময়কাল</span>
+                        <span>৪. চর্মরোগটির নাম</span>
                         <span class="arrow">▼</span>
                     </h3>
                     <div class="checkbox-group">
-                        <label><input name="startedWhen" type="checkbox" value="১-৩ দিন"> ১-৩ দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="৪-২১দিন"> ৪-২১দিন</label>
-                        <label><input name="startedWhen" type="checkbox" value="১৫দিন-১মাস"> ১৫দিন-১মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="১মাস-৩মাস"> ১মাস-৩মাস</label>
-                        <label><input name="startedWhen" type="checkbox" value="অনেক পুরাতন"> অনেক পুরাতন</label>
-                        <label><input name="startedWhen" type="checkbox" value="হঠাৎ শুরু"> হঠাৎ শুরু</label>
-                        <label><input name="startedWhen" type="checkbox" value="ধীরে শুরু"> ধীরে শুরু</label><br>
-                        <label><input name="startedWhen" type="checkbox" value="গ্রীষ্মে শুরু"> গ্রীষ্মে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বর্ষায় শুরু"> বর্ষায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="শীতে শুরু"> শীতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="শরতে শুরু"> শরতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="হেমন্তে শুরু"> হেমন্তে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সকালে শুরু"> সকালে</label>
-                        <label><input name="startedWhen" type="checkbox" value="দুপুরে শুরু"> দুপুরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="বিকেলে শুরু"> বিকেলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="সন্ধ্যায় শুরু"> সন্ধ্যায়</label>
-                        <label><input name="startedWhen" type="checkbox" value="মধ্যরাতে শুরু"> মধ্যরাতে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ভোরে শুরু"> ভোরে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুম থেকে উঠলে শুরু"> ঘুম থেকে উঠলে</label>
-                        <label><input name="startedWhen" type="checkbox" value="ঘুমাতে গেলে শুরু"> ঘুমাতে গেলে</label>
+                        <h4 class="sub-heading">রোগের নাম</h4>
+                        <label><input type="checkbox" name="skinDisease" value="একজিমা"> একজিমা</label>
+                        <label><input type="checkbox" name="skinDisease" value="সোরিয়াসিস"> সোরিয়াসিস</label>
+                        <label><input type="checkbox" name="skinDisease" value="খোসপাঁচড়া"> খোসপাঁচড়া</label>
+                        <label><input type="checkbox" name="skinDisease" value="দাদ"> দাদ</label>
+                        <label><input type="checkbox" name="skinDisease" value="চুলকানি"> চুলকানি</label>
+                        <label><input type="checkbox" name="skinDisease" value="অ্যালার্জিক ডার্মাটাইটিস"> অ্যালার্জিক ডার্মাটাইটিস</label>
+                        <label><input type="checkbox" name="skinDisease" value="বসন্ত"> বসন্ত</label>
+                        <label><input type="checkbox" name="skinDisease" value="ত্বকে ফাঙ্গাল ইনফেকশন"> ত্বকে ফাঙ্গাল ইনফেকশন</label>
+                        <label><input type="checkbox" name="skinDisease" value="আমবাত"> আমবাত</label>
+                        <label><input type="checkbox" name="skinDisease" value="নারাঙ্গা"> নারাঙ্গা</label>
+                        <label><input type="checkbox" name="skinDisease" value="অ্যাকনি"> অ্যাকনি</label>
+                        <label><input type="checkbox" name="skinDisease" value="চামড়ায় ফুসকুড়ি"> চামড়ায় ফুসকুড়ি</label>
+                        <label><input type="checkbox" name="skinDisease" value="হারপিস"> হারপিস</label>
+                        <label><input type="checkbox" name="skinDisease" value="কন্ডিলোমা"> কন্ডিলোমা</label>
+                        <label><input type="checkbox" name="skinDisease" value="ভিটিলিগো"> ভিটিলিগো</label>
+                        <label><input type="checkbox" name="skinDisease" value="জারকাটা বা পদ্মকাটা"> জারকাটা বা পদ্মকাটা</label>
+                        <label><input type="checkbox" name="skinDisease" value="চুল পড়ে যায়"> চুল পড়ে যায়</label>
+                        <label><input type="checkbox" name="skinDisease" value="জড়ুল"> জড়ুল</label>
+                        <label><input type="checkbox" name="skinDisease" value="পাকুই"> পাকুই</label>
+                        <label><input type="checkbox" name="skinDisease" value="কার্বঙ্কেল"> কার্বঙ্কেল</label>
+                        <label><input type="checkbox" name="skinDisease" value="গুটিকা"> গুটিকা</label>
+                        <label><input type="checkbox" name="skinDisease" value="উপমাংশ"> উপমাংশ</label>
+                        <label><input type="checkbox" name="skinDisease" value="লোমফোড়া"> লোমফোড়া</label>
+                        <label><input type="checkbox" name="skinDisease" value="হাম"> হাম</label>
                     </div>
                 </div>
 
-               <div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৩. গায়ের চামড়ায় যে ধরনের পরিবর্তন এসেছে</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="skinChange" value="দাগ"> দাগ</label>
-        <label><input type="checkbox" name="skinChange" value="ফুসকুড়ি"> ফুসকুড়ি</label>
-        <label><input type="checkbox" name="skinChange" value="ফোস্কা"> ফোস্কা</label>
-        <label><input type="checkbox" name="skinChange" value="ফোড়া"> ফোড়া</label>
-        <label><input type="checkbox" name="skinChange" value="গুটি"> গুটি</label>
-        <label><input type="checkbox" name="skinChange" value="আঁশ ওঠা"> আঁশ ওঠা</label>
-        <label><input type="checkbox" name="skinChange" value="ছাল উঠে যায়"> ছাল উঠে যায়</label>
-        <label><input type="checkbox" name="skinChange" value="ফেটে যাওয়া"> ফেটে যাওয়া</label>
-        <label><input type="checkbox" name="skinChange" value="চামড়া শক্ত"> চামড়া শক্ত</label>
-        <label><input type="checkbox" name="skinChange" value="দানা দানা"> দানা দানা</label>
-    </div>
-</div>  
-      
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৪. চর্মরোগটির নাম</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="skinDisease" value="একজিমা"> একজিমা</label>
-        <label><input type="checkbox" name="skinDisease" value="সোরিয়াসিস"> সোরিয়াসিস</label>
-        <label><input type="checkbox" name="skinDisease" value="খোসপাঁচড়া"> খোসপাঁচড়া</label>
-        <label><input type="checkbox" name="skinDisease" value="দাদ"> দাদ</label>
-        <label><input type="checkbox" name="skinDisease" value="চুলকানি"> চুলকানি</label>
-        <label><input type="checkbox" name="skinDisease" value="এলার্জিক ডার্মাটাইটিস"> এলার্জিক ডার্মাটাইটিস</label>
-        <label><input type="checkbox" name="skinDisease" value="বসন্ত"> বসন্ত</label>
-        <label><input type="checkbox" name="skinDisease" value="ত্বকে ফাঙ্গাল ইনফেকশন"> ত্বকে ফাঙ্গাল ইনফেকশন</label>
-        <label><input type="checkbox" name="skinDisease" value=" আমবাত"> আমবাত</label>
-        <label><input type="checkbox" name="skinDisease" value="নারাঙ্গা"> নারাঙ্গা</label>
-        <label><input type="checkbox" name="skinDisease" value="অ্যাকনি"> অ্যাকনি</label>
-        <label><input type="checkbox" name="skinDisease" value="চামড়ায় ফুসকুড়ি"> চামড়ায় ফুসকুড়ি</label>
-        <label><input type="checkbox" name="skinDisease" value="হ্যারপিস"> হ্যারপিস</label>
-        <label><input type="checkbox" name="skinDisease" value="কন্ডিলোমা"> কন্ডিলোমা</label>
-        <label><input type="checkbox" name="skinDisease" value="ভিটিলিগো"> ভিটিলিগো</label>
-        <label><input type="checkbox" name="skinDisease" value="জারকাটা বা পদ্মকাটা"> জারকাটা বা পদ্মকাটা</label>
-        <label><input type="checkbox" name="skinDisease" value="চুল পড়ে যায়"> চুল পড়ে যায়</label>
-        <label><input type="checkbox" name="skinDisease" value="জড়ুল"> জড়ুল</label>
-        <label><input type="checkbox" name="skinDisease" value="পাকুই"> পাকুই</label>
-        <label><input type="checkbox" name="skinDisease" value="কার্বঙ্কেল"> কার্বঙ্কেল</label>
-        <label><input type="checkbox" name="skinDisease" value="গুটিকা"> গুটিকা</label>
-        <label><input type="checkbox" name="skinDisease" value="উপমাংশ"> উপমাংশ</label>
-        <label><input type="checkbox" name="skinDisease" value="লোমফোড়া"> লোমফোড়া</label>
-        <label><input type="checkbox" name="skinDisease" value=" হাম"> হাম</label>
-    </div>
-</div>  
-      
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৫.শরীরের যে অংশে চর্মরোগ হয়েছে</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="affectedArea" value="সারা দেহে"> সারা দেহে</label>
-        <label><input type="checkbox" name="affectedArea" value="মাথার ত্বক"> মাথার ত্বক</label>
-        <label><input type="checkbox" name="affectedArea" value="মুখমণ্ডল"> মুখমণ্ডল</label>
-        <label><input type="checkbox" name="affectedArea" value="ঠোঁট"> ঠোঁট</label>
-        <label><input type="checkbox" name="affectedArea" value="কান"> 耳</label>
-        <label><input type="checkbox" name="affectedArea" value="গলা"> গলা</label>
-        <label><input type="checkbox" name="affectedArea" value="বুক"> বুক</label>
-        <label><input type="checkbox" name="affectedArea" value="পেট"> পেট</label>
-        <label><input type="checkbox" name="affectedArea" value="পিঠ"> পিঠ</label>
-        <label><input type="checkbox" name="affectedArea" value="হাত"> হাত</label>
-        <label><input type="checkbox" name="affectedArea" value="কনুই"> কনুই</label>
-        <label><input type="checkbox" name="affectedArea" value="আঙুল"> আঙুল</label>
-        <label><input type="checkbox" name="affectedArea" value="নখ"> নখ</label>
-        <label><input type="checkbox" name="affectedArea" value="উরু"> উরু</label>
-        <label><input type="checkbox" name="affectedArea" value="হাঁটু"> হাঁটু</label>
-        <label><input type="checkbox" name="affectedArea" value="পায়ের পাতা"> পায়ের পাতা</label>
-    </div>
-</div>  
-      
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৬.চামড়ার কষ্ট সংক্রান্ত লক্ষণ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="skinPainSymptoms" value="ব্যথা করে"> ব্যথা করে</label>
-        <label><input type="checkbox" name="skinPainSymptoms" value="জ্বালা করে"> জ্বালা করে</label>
-        <label><input type="checkbox" name="skinPainSymptoms" value="কামরানো"> কামরানো</label>
-        <label><input type="checkbox" name="skinPainSymptoms" value="প্রদাহ"> প্রদাহ</label>
-        <label><input type="checkbox" name="skinPainSymptoms" value=" টানবোধ"> টানবোধ</label>
-        <label><input type="checkbox" name="skinPainSymptoms" value="হুলবিদ্ধ"> হুলবিদ্ধ</label>
-        <label><input type="checkbox" name="skinPainSymptoms" value="সুরসুরি"> সুরসুরি</label>
-        <label><input type="checkbox" name="skinPainSymptoms" value="дургন্ধ বের হয়"> দুর্গন্ধ বের হয়</label>
-        <label><input type="checkbox" name="skinPainSymptoms" value="স্পর্শকাতর"> স্পর্শকরলে কষ্ট হয় </label>
-        <label><input type="checkbox" name="skinPainSymptoms" value=" স্পর্শ করলে গড়ম লাগে"> স্পর্শকরলে গড়ম লাগে </label>
-        <label><input type="checkbox" name="skinPainSymptoms" value="বোধশুন্য"> বোধশুন্য </label>
-    </div>
-</div>  
-      
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৭.চুলকানি সংক্রান্ত সমস্যা</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="itchingIssue" value="চুলকানি আছে"> চুলকানি আছে</label>
-        <label><input type="checkbox" name="itchingIssue" value="চুলকানি নেই"> চুলকানি নেই</label>
-        <label><input type="checkbox" name="itchingIssue" value="প্রচন্ড চুলকানি"> প্রচন্ড চুলকানি</label>
-        <label><input type="checkbox" name="itchingIssue" value="রাতে চুলকানি বাড়ে"> রাতে চুলকানি বাড়ে</label>
-        <label><input type="checkbox" name="itchingIssue" value="গরমে চুলকানি বাড়ে"> গরমে চুলকানি বাড়ে</label>
-        <label><input type="checkbox" name="itchingIssue" value="ঘামে চুলকানি বাড়ে"> ঘামে চুলকানি বাড়ে</label>
-        <label><input type="checkbox" name="itchingIssue" value="কাপড় খুললে বাড়ে"> কাপড় খুললে বাড়ে</label>
-        <label><input type="checkbox" name="itchingIssue" value="শরীর গরম করলে চুলকানি বাড়ে"> শরীর গরম করলে চুলকানি বাড়ে</label>
-        <label><input type="checkbox" name="itchingIssue" value="গোসলের পর চুলকানি বাড়ে"> গোসলের পর চুলকানি বাড়ে</label>
-        <label><input type="checkbox" name="itchingIssue" value="শুকনো ত্বকে চুলকানি"> শুকনো ত্বকে চুলকানি</label>
-        <label><input type="checkbox" name="itchingIssue" value="চুলকাতে চুলকাতে রক্ত বের হয়"> চুলকাতে চুলকাতে রক্ত বের হয়</label>
-        <label><input type="checkbox" name="itchingIssue" value="চুলকালে আরাম লাগে"> চুলকালে আরাম লাগে</label>
-        <label><input type="checkbox" name="itchingIssue" value="চুলকানোর পরে ব্যাথা"> চুলকানোর পরে ব্যাথা</label>
-        <label><input type="checkbox" name="itchingIssue" value="বিছানায় গেলে চুলকানি বাড়ে"> বিছানায় গেলে চুলকানি বাড়ে</label>
-        <label><input type="checkbox" name="itchingIssue" value="কাপড়ে ঘষা লাগলে চুলকানি হয়"> কাপড়ে ঘষা লাগলে চুলকানি হয়</label>
-        <label><input type="checkbox" name="itchingIssue" value="চুলকাইলে চুলকানি স্থান পরিবর্তন করে"> চুলকাইলে চুলকানি স্থান পরিবর্তন করে</label>
-        <label><input type="checkbox" name="itchingIssue" value="উদ্ভেদ সহ চুলকানি"> উদ্ভেদ সহ চুলকানি</label>
-        <label><input type="checkbox" name="itchingIssue" value="উদ্ভেদ ছাড়া চুলকানি"> উদ্ভেদ ছাড়া চুলকানি</label>
-    </div>
-</div>  
-      
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৮. চামড়ার স্রাব নিঃসরণ সংক্রান্ত লক্ষণ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="skinDischargeSymptoms" value="পানি বের হয়"> পানি বের হয়</label>
-        <label><input type="checkbox" name="skinDischargeSymptoms" value="পুঁজ বের হয়"> পুঁজ বের হয়</label>
-        <label><input type="checkbox" name="skinDischargeSymptoms" value="রক্ত বের হয়"> রক্ত বের হয়</label>
-        <label><input type="checkbox" name="skinDischargeSymptoms" value="গন্ধযুক্ত স্রাব"> গন্ধযুক্ত স্রাব</label>
-        <label><input type="checkbox" name="skinDischargeSymptoms" value="ঘন স্রাব"> ঘন স্রাব</label>
-        <label><input type="checkbox" name="skinDischargeSymptoms" value="পাতলা স্রাব"> পাতলা স্রাব</label>
-        <label><input type="checkbox" name="skinDischargeSymptoms" value="চটচটে স্রাব"> চটচটে স্রাব</label>
-        <label><input type="checkbox" name="skinDischargeSymptoms" value="শুকনো স্রাব"> শুকনো স্রাব</label>
-        <label><input type="checkbox" name="skinDischargeSymptoms" value="সাদা রঙের স্রাব"> সাদা রঙের স্রাব</label>
-        <label><input type="checkbox" name="skinDischargeSymptoms" value="হলুদ রঙের স্রাব"> হলুদ রঙের স্রাব</label>
-        <label><input type="checkbox" name="skinDischargeSymptoms" value="সবুজ রঙের স্রাব"> সবুজ রঙের স্রাব</label>
-    </div>
-</div>  
-      
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>৯. ফুস্কুড়ি বা Eruption সংক্রান্ত লক্ষণ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="eruptionSymptoms" value="ফুসকুড়ি আছে"> ফুসকুড়ি আছে</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="ফুসকুড়ি নেই"> ফুসকুড়ি নেই</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="লাল দানা"> লাল দানা</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="সাদা দানা"> সাদা দানা</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="ছোট ফোসকা"> ছোট ফোসকা</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="বড় ফোসকা"> বড় ফোসকা</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="অনেক ফোসকা"> অনেক ফোসকা</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="ফূস্কুরি লাগাতার উঠতে থাকে">ফূস্কুরি লাগাতার উঠতে থাকে</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="পুঁজসহ ফোসকা"> পুঁজসহ ফোসকা</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="চামড়ার গাঢ় হওয়া"> চামড়ার গাঢ় হওয়া</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="চুলকানি সহ ফুসকুড়ি"> চুলকানি সহ ফুসকুড়ি</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="ঘা হওয়া"> ঘা হওয়া</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="রক্তক্ষরণ"> রক্তক্ষরণ</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="দানা জমে ফেলা"> দানা জমে ফেলা</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="চামড়ার ফাটল"> চামড়ার ফাটল</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="ত্বকে ফোলা বা স্ফীতি"> ত্বকে ফোলা বা স্ফীতি</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="চাপা লাগা ফোসকা"> চাপা লাগা ফোসকা</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="গুচ্ছ ভাবে প্রকাশিত ফোসকা"> গুচ্ছ ভাবে প্রকাশিত ফোসকা</label>
-        <label><input type="checkbox" name="eruptionSymptoms" value="গোলাকার লাল"> গোলাকার লাল</label>
-    </div>
-</div>  
-      
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>১০. চামড়ার রঙ সংক্রান্ত লক্ষণ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="skinColorChange" value="চামড়ার রং পরিবর্তন হয়েছে"> চামড়ার রং পরিবর্তন হয়েছে</label>
-        <label><input type="checkbox" name="skinColorChange" value="চামড়ার রং পরিবর্তন হয়নি"> চামড়ার রং পরিবর্তন হয়নি</label>
-        <label><input type="checkbox" name="skinColorChange" value="লালচে রং"> লালচে রং</label>
-        <label><input type="checkbox" name="skinColorChange" value="পাতলা হলুদ রং"> পাতলা হলুদ রং</label>
-        <label><input type="checkbox" name="skinColorChange" value="সাদা"> সাদা</label>
-        <label><input type="checkbox" name="skinColorChange" value="বাদামী"> বাদামী</label>
-        <label><input type="checkbox" name="skinColorChange" value="নীলচে"> নীলচে</label>
-        <label><input type="checkbox" name="skinColorChange" value="গোলাপী"> গোলাপী</label>
-        <label><input type="checkbox" name="skinColorChange" value="কালো"> কালো</label>
-        <label><input type="checkbox" name="skinColorChange" value="ধূসর রং"> ধূসর রং</label>
-        <label><input type="checkbox" name="skinColorChange" value="ছিটেফোঁটা দাগ"> ছিটেফোঁটা দাগ</label>
-        <label><input type="checkbox" name="skinColorChange" value="ফ্যাকাশে রং"> ফ্যাকাশে রং</label>
-        <label><input type="checkbox" name="skinColorChange" value="তামাটে রং"> তামাটে রং</label>
-    </div>
-</div>  
-      
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>১১. চামড়া দেখতে যেমন</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="skinlooking" value="সংকুচিত ভাজ ভাজ"> সংকুচিত ভাজ ভাজ</label>
-        <label><input type="checkbox" name="skinlooking" value="কালো ক্ষত চিহ্ন"> কালো ক্ষত চিহ্ন</label>
-        <label><input type="checkbox" name="skinlooking" value="বিশ্রি চর্ম"> বিশ্রি চর্ম</label>
-        <label><input type="checkbox" name="skinlooking" value="জালের মত বিছানো রক্তনালী"> জালের মত বিছানো রক্তনালী </label>
-        <label><input type="checkbox" name="skinlooking" value="থলথলে"> থলথলে</label>
-        <label><input type="checkbox" name="skinlooking" value="চামড়া মোটা"> চামড়া মোটা</label>
-        <label><input type="checkbox" name="skinlooking" value="চামড়া কড়া পরার মত"> চামড়া কড়া পরার মত</label>
-        <label><input type="checkbox" name="skinlooking" value="ফোলা"> ফোলা</label>    
-        <label><input type="checkbox" name="skinlooking" value="শুস্ক"> শুকনা</label>
-        <label><input type="checkbox" name="skinChange" value="আদ্র বা ভেজা"> আদ্র বা ভেজা</label>
-        <label><input type="checkbox" name="skinChange" value="খসখসে"> খসখসে</label>
-        <label><input type="checkbox" name="skinChange" value="স্বাভাবিক">স্বাভাবিক</label>
-        <label><input type="checkbox" name="skinChange" value="কাঠিন্য">কাঠিন্য</label>
-        <label><input type="checkbox" name="skinChange" value="অনমনীয়">অনমনীয়</label>
-        <label><input type="checkbox" name="skinChange" value="হারে লেগে থাকা">হারে লেগে থাকা</label>
-        <label><input type="checkbox" name="skinChange" value="উজ্জ্বল">উজ্জ্বল</label>
-    </div>
-</div>  
-      
-<div class="section"> 
-    <h3 onclick="toggleSection(this)">
-        <span>১২. যে সকল খাবারে বা কারনে এলার্জি বৃদ্ধি পায়</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <label><input type="checkbox" name="allergyTriggers" value="ডিম"> ডিম</label>
-        <label><input type="checkbox" name="allergyTriggers" value="দুধ"> দুধ</label>
-        <label><input type="checkbox" name="allergyTriggers" value="মটরশুটি"> মটরশুটি</label>
-        <label><input type="checkbox" name="allergyTriggers" value="বাদাম"> বাদাম</label>
-        <label><input type="checkbox" name="allergyTriggers" value="গম"> গম</label>
-        <label><input type="checkbox" name="allergyTriggers" value="সয়াবিন"> সয়াবিন</label>
-        <label><input type="checkbox" name="allergyTriggers" value="মাছ"> মাছ</label>
-        <label><input type="checkbox" name="allergyTriggers" value="শেলফিশ (চিংড়ি, কাঁকড়া)"> শেলফিশ (চিংড়ি, কাঁকড়া)</label>
-        <label><input type="checkbox" name="allergyTriggers" value="মশলাদার খাবার"> মশলাদার খাবার</label>
-        <label><input type="checkbox" name="allergyTriggers" value="তেলযুক্ত খাবার"> তেলযুক্ত খাবার</label>
-        <label><input type="checkbox" name="allergyTriggers" value="চকলেট"> চকলেট</label>
-        <label><input type="checkbox" name="allergyTriggers" value="প্রсесড ফুড"> প্রসেসড ফুড</label>
-        <label><input type="checkbox" name="allergyTriggers" value="ঠান্ডা পানীয়"> ঠান্ডা পানীয়</label>
-        <label><input type="checkbox" name="allergyTriggers" value="অ্যালকোহল"> অ্যালকোহল</label>
-        <label><input type="checkbox" name="allergyTriggers" value="धুলো ও পরাগকণা"> ধুলো ও পরাগকণা</label>
-    </div>
-</div>  
-      
-<div class="section">
-    <h3 onclick="toggleSection(this)">
-        <span>১৩. খোস পাচড়া বা স্ক্যাবিশ</span>
-        <span class="arrow">▼</span>
-    </h3>
-    <div class="checkbox-group">
-        <!-- 🟩 ত্বক -->
-        <p><strong>ত্বক</strong></p>
-        <label><input type="checkbox" name="skin" value="খোসপাচড়া"> খোসপাচড়া</label>
-        <label><input type="checkbox" name="skin" value="চুলকানি"> চুলকানি</label>
-        <label><input type="checkbox" name="skin" value="তীব্র_চুলকানি"> তীব্র_চুলকানি</label>
-        <label><input type="checkbox" name="skin" value="রাতের_চুলকানি"> রাতের_চুলকানি</label>
-        <label><input type="checkbox" name="skin" value="উষ্ণতায়_চুলকানি"> উষ্ণতায়_চুলকানি</label>
-        <label><input type="checkbox" name="skin" value="বিছানায়_চুলকানি"> বিছানায়_চুলকানি</label>
-        <label><input type="checkbox" name="skin" value="ছোট_ফুসকুড়ি"> ছোট_ফুসকুড়ি</label>
-        <label><input type="checkbox" name="skin" value="পুঁজ_দানা"> পুঁজ_দানা</label>
-        <label><input type="checkbox" name="skin" value="পাপুল"> পাপুল</label>
-        <label><input type="checkbox" name="skin" value="পুস্টুল"> পুস্টুল</label>
-        <label><input type="checkbox" name="skin" value="ফুসকুড়ি_ছড়ানো"> ফুসকুড়ি_ছড়ানো</label>
-        <label><input type="checkbox" name="skin" value="আঁচড়ের_চিহ্ন"> আঁচড়ের_চিহ্ন</label>
-        <label><input type="checkbox" name="skin" value="ঘা"> ঘা</label>
-        <label><input type="checkbox" name="skin" value="চামড়া_ফাটা"> চামড়া_ফাটা</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৫. শরীরের যে অংশে চর্মরোগ হয়েছে</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">মাথা ও মুখ</h4>
+                        <label><input type="checkbox" name="affectedArea" value="মাথার ত্বক"> মাথার ত্বক</label>
+                        <label><input type="checkbox" name="affectedArea" value="মুখমণ্ডল"> মুখমণ্ডল</label>
+                        <label><input type="checkbox" name="affectedArea" value="ঠোঁট"> ঠোঁট</label>
+                        <label><input type="checkbox" name="affectedArea" value="কান"> কান</label>
+                        <label><input type="checkbox" name="affectedArea" value="গলা"> গলা</label>
+                        <h4 class="sub-heading">শরীর</h4>
+                        <label><input type="checkbox" name="affectedArea" value="সারা দেহে"> সারা দেহে</label>
+                        <label><input type="checkbox" name="affectedArea" value="বুক"> বুক</label>
+                        <label><input type="checkbox" name="affectedArea" value="পেট"> পেট</label>
+                        <label><input type="checkbox" name="affectedArea" value="পিঠ"> পিঠ</label>
+                        <label><input type="checkbox" name="affectedArea" value="বগল"> বগল</label>
+                        <label><input type="checkbox" name="affectedArea" value="কোমর"> কোমর</label>
+                        <h4 class="sub-heading">হাত ও পা</h4>
+                        <label><input type="checkbox" name="affectedArea" value="হাত"> হাত</label>
+                        <label><input type="checkbox" name="affectedArea" value="কনুই"> কনুই</label>
+                        <label><input type="checkbox" name="affectedArea" value="আঙুল"> আঙুল</label>
+                        <label><input type="checkbox" name="affectedArea" value="নখ"> নখ</label>
+                        <label><input type="checkbox" name="affectedArea" value="উরু"> উরু</label>
+                        <label><input type="checkbox" name="affectedArea" value="হাঁটু"> হাঁটু</label>
+                        <label><input type="checkbox" name="affectedArea" value="পা"> পা</label>
+                        <label><input type="checkbox" name="affectedArea" value="পায়ের পাতা"> পায়ের পাতা</label>
+                    </div>
+                </div>
 
-        <!-- 🟩 চুলকানির ধরন -->
-        <p><strong>চুলকানির ধরন</strong></p>
-        <label><input type="checkbox" name="itch_type" value="রাতে_বাড়ে"> রাতে_বাড়ে</label>
-        <label><input type="checkbox" name="itch_type" value="উষ্ণতায়_বাড়ে"> উষ্ণতায়_বাড়ে</label>
-        <label><input type="checkbox" name="itch_type" value="স্নানের_পর_বাড়ে"> স্নানের_পর_বাড়ে</label>
-        <label><input type="checkbox" name="itch_type" value="ঘর্মে_বাড়ে"> ঘর্মে_বাড়ে</label>
-        <label><input type="checkbox" name="itch_type" value="বিছানায়_বাড়ে"> বিছানায়_বাড়ে</label>
-        <label><input type="checkbox" name="itch_type" value="খুঁটলেই_বাড়ে"> খুঁটলেই_বাড়ে</label>
-        <label><input type="checkbox" name="itch_type" value="আর্দ্রতায়_বাড়ে"> আর্দ্রতায়_বাড়ে</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৬. চামড়ার কষ্ট সংক্রান্ত লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">কষ্টের ধরন</h4>
+                        <label><input type="checkbox" name="skinPainSymptoms" value="ব্যথা করে"> ব্যথা করে</label>
+                        <label><input type="checkbox" name="skinPainSymptoms" value="জ্বালা করে"> জ্বালা করে</label>
+                        <label><input type="checkbox" name="skinPainSymptoms" value="কামড়ানো"> কামড়ানো</label>
+                        <label><input type="checkbox" name="skinPainSymptoms" value="প্রদাহ"> প্রদাহ</label>
+                        <label><input type="checkbox" name="skinPainSymptoms" value="টানবোধ"> টানবোধ</label>
+                        <label><input type="checkbox" name="skinPainSymptoms" value="হুল ফোটার মতো বোধ"> হুল ফোটার মতো বোধ</label>
+                        <label><input type="checkbox" name="skinPainSymptoms" value="সুড়সুড়ি"> সুড়সুড়ি</label>
+                        <label><input type="checkbox" name="skinPainSymptoms" value="দুর্গন্ধ বের হয়"> দুর্গন্ধ বের হয়</label>
+                        <h4 class="sub-heading">স্পর্শে অনুভূতি</h4>
+                        <label><input type="checkbox" name="skinPainSymptoms" value="স্পর্শ করলে কষ্ট হয়"> স্পর্শ করলে কষ্ট হয়</label>
+                        <label><input type="checkbox" name="skinPainSymptoms" value="স্পর্শ করলে গরম লাগে"> স্পর্শ করলে গরম লাগে</label>
+                        <label><input type="checkbox" name="skinPainSymptoms" value="বোধশূন্য"> বোধশূন্য</label>
+                    </div>
+                </div>
 
-        <!-- 🟩 চুলকানির স্থান -->
-        <p><strong>চুলকানির স্থান</strong></p>
-        <label><input type="checkbox" name="itch_place" value="আঙ্গুলের_ফাঁক"> আঙ্গুলের_ফাঁক</label>
-        <label><input type="checkbox" name="itch_place" value="কব্জি"> কব্জি</label>
-        <label><input type="checkbox" name="itch_place" value="কনুই"> কনুই</label>
-        <label><input type="checkbox" name="itch_place" value="বাহুর_ভেতর"> বাহুর_ভেতর</label>
-        <label><input type="checkbox" name="itch_place" value="বগল"> বগল</label>
-        <label><input type="checkbox" name="itch_place" value="কোমর"> কোমর</label>
-        <label><input type="checkbox" name="itch_place" value="নাভির_চারপাশ"> নাভির_চারপাশ</label>
-        <label><input type="checkbox" name="itch_place" value="যৌনাঙ্গ"> যৌনাঙ্গ</label>
-        <label><input type="checkbox" name="itch_place" value="নিতম্ব"> নিতম্ব</label>
-        <label><input type="checkbox" name="itch_place" value="উরু"> উরু</label>
-        <label><input type="checkbox" name="itch_place" value="পায়ের_গোড়ালি"> পায়ের_গোড়ালি</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৭. চুলকানি সংক্রান্ত সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">চুলকানি আছে কিনা</h4>
+                        <label><input type="checkbox" name="itchingIssue" value="চুলকানি আছে"> চুলকানি আছে</label>
+                        <label><input type="checkbox" name="itchingIssue" value="চুলকানি নেই"> চুলকানি নেই</label>
+                        <label><input type="checkbox" name="itchingIssue" value="প্রচণ্ড চুলকানি"> প্রচণ্ড চুলকানি</label>
+                        <label><input type="checkbox" name="itchingIssue" value="উদ্ভেদসহ চুলকানি"> উদ্ভেদসহ চুলকানি</label>
+                        <label><input type="checkbox" name="itchingIssue" value="উদ্ভেদ ছাড়া চুলকানি"> উদ্ভেদ ছাড়া চুলকানি</label>
+                        <label><input type="checkbox" name="itchingIssue" value="শুকনো ত্বকে চুলকানি"> শুকনো ত্বকে চুলকানি</label>
+                        <h4 class="sub-heading">কখন বাড়ে</h4>
+                        <label><input type="checkbox" name="itchingIssue" value="রাতে চুলকানি বাড়ে"> রাতে চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="itchingIssue" value="গরমে চুলকানি বাড়ে"> গরমে চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="itchingIssue" value="ঘামে চুলকানি বাড়ে"> ঘামে চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="itchingIssue" value="কাপড় খুললে চুলকানি বাড়ে"> কাপড় খুললে চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="itchingIssue" value="শরীর গরম হলে চুলকানি বাড়ে"> শরীর গরম হলে চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="itchingIssue" value="গোসলের পর চুলকানি বাড়ে"> গোসলের পর চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="itchingIssue" value="বিছানায় গেলে চুলকানি বাড়ে"> বিছানায় গেলে চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="itchingIssue" value="কাপড়ে ঘষা লাগলে চুলকানি হয়"> কাপড়ে ঘষা লাগলে চুলকানি হয়</label>
+                        <h4 class="sub-heading">চুলকালে যা হয়</h4>
+                        <label><input type="checkbox" name="itchingIssue" value="চুলকাতে চুলকাতে রক্ত বের হয়"> চুলকাতে চুলকাতে রক্ত বের হয়</label>
+                        <label><input type="checkbox" name="itchingIssue" value="চুলকালে আরাম লাগে"> চুলকালে আরাম লাগে</label>
+                        <label><input type="checkbox" name="itchingIssue" value="চুলকানোর পরে ব্যথা"> চুলকানোর পরে ব্যথা</label>
+                        <label><input type="checkbox" name="itchingIssue" value="চুলকালে চুলকানি স্থান পরিবর্তন করে"> চুলকালে চুলকানি স্থান পরিবর্তন করে</label>
+                    </div>
+                </div>
 
-        <!-- 🟩 ক্ষত / ফুসকুড়ির বৈশিষ্ট্য -->
-        <p><strong>ক্ষত / ফুসকুড়ির বৈশিষ্ট্য</strong></p>
-        <label><input type="checkbox" name="eruption" value="সুড়সুড়ি_টানেল"> সুড়সুড়ি_টানেল</label>
-        <label><input type="checkbox" name="eruption" value="রেখা_আকৃতি"> রেখা_আকৃতি</label>
-        <label><input type="checkbox" name="eruption" value="লাল_দানা"> লাল_দানা</label>
-        <label><input type="checkbox" name="eruption" value="জ্বালাধরা_দানা"> জ্বালাধরা_দানা</label>
-        <label><input type="checkbox" name="eruption" value="পানি_পড়া"> পানি_পড়া</label>
-        <label><input type="checkbox" name="eruption" value="দাগ"> দাগ</label>
-        <label><input type="checkbox" name="eruption" value="পুঁজ"> পুঁজ</label>
-        <label><input type="checkbox" name="eruption" value="ঘা"> ঘা</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৮. চামড়ার স্রাব নিঃসরণ সংক্রান্ত লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">স্রাবের ধরন</h4>
+                        <label><input type="checkbox" name="skinDischargeSymptoms" value="পানি বের হয়"> পানি বের হয়</label>
+                        <label><input type="checkbox" name="skinDischargeSymptoms" value="পুঁজ বের হয়"> পুঁজ বের হয়</label>
+                        <label><input type="checkbox" name="skinDischargeSymptoms" value="রক্ত বের হয়"> রক্ত বের হয়</label>
+                        <label><input type="checkbox" name="skinDischargeSymptoms" value="গন্ধযুক্ত স্রাব"> গন্ধযুক্ত স্রাব</label>
+                        <label><input type="checkbox" name="skinDischargeSymptoms" value="ঘন স্রাব"> ঘন স্রাব</label>
+                        <label><input type="checkbox" name="skinDischargeSymptoms" value="পাতলা স্রাব"> পাতলা স্রাব</label>
+                        <label><input type="checkbox" name="skinDischargeSymptoms" value="চটচটে স্রাব"> চটচটে স্রাব</label>
+                        <label><input type="checkbox" name="skinDischargeSymptoms" value="শুকনো স্রাব"> শুকনো স্রাব</label>
+                        <h4 class="sub-heading">স্রাবের রঙ</h4>
+                        <label><input type="checkbox" name="skinDischargeSymptoms" value="সাদা রঙের স্রাব"> সাদা রঙের স্রাব</label>
+                        <label><input type="checkbox" name="skinDischargeSymptoms" value="হলুদ রঙের স্রাব"> হলুদ রঙের স্রাব</label>
+                        <label><input type="checkbox" name="skinDischargeSymptoms" value="সবুজ রঙের স্রাব"> সবুজ রঙের স্রাব</label>
+                    </div>
+                </div>
 
-        <!-- 🟩 সামগ্রিক অনুভূতি -->
-        <p><strong>সামগ্রিক অনুভূতি</strong></p>
-        <label><input type="checkbox" name="sensation" value="জ্বালা"> জ্বালা</label>
-        <label><input type="checkbox" name="sensation" value="পোড়া_অনুভূতি"> পোড়া_অনুভূতি</label>
-        <label><input type="checkbox" name="sensation" value="খোঁচা_খোঁচা"> খোঁচা_খোঁচা</label>
-        <label><input type="checkbox" name="sensation" value="কামড়ানো_ব্যথা"> কামড়ানো_ব্যথা</label>
-        <label><input type="checkbox" name="sensation" value="সুচ_ফোটার_মতো"> সুচ_ফোটার_মতো</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>৯. ফুসকুড়ি সংক্রান্ত লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ফুসকুড়ি আছে কিনা</h4>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="ফুসকুড়ি আছে"> ফুসকুড়ি আছে</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="ফুসকুড়ি নেই"> ফুসকুড়ি নেই</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="ফুসকুড়ি লাগাতার উঠতে থাকে"> ফুসকুড়ি লাগাতার উঠতে থাকে</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="চুলকানিসহ ফুসকুড়ি"> চুলকানিসহ ফুসকুড়ি</label>
+                        <h4 class="sub-heading">দানা ও ফোস্কা</h4>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="লাল দানা"> লাল দানা</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="সাদা দানা"> সাদা দানা</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="ছোট ফোস্কা"> ছোট ফোস্কা</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="বড় ফোস্কা"> বড় ফোস্কা</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="অনেক ফোস্কা"> অনেক ফোস্কা</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="পুঁজসহ ফোস্কা"> পুঁজসহ ফোস্কা</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="চাপা পড়া ফোস্কা"> চাপা পড়া ফোস্কা</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="গুচ্ছভাবে প্রকাশিত ফোস্কা"> গুচ্ছভাবে প্রকাশিত ফোস্কা</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="গোলাকার লাল দাগ"> গোলাকার লাল দাগ</label>
+                        <h4 class="sub-heading">অন্যান্য লক্ষণ</h4>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="চামড়া গাঢ় হওয়া"> চামড়া গাঢ় হওয়া</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="ঘা হওয়া"> ঘা হওয়া</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="রক্তক্ষরণ"> রক্তক্ষরণ</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="দানাগুলো জমাট বাঁধা"> দানাগুলো জমাট বাঁধা</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="চামড়ার ফাটল"> চামড়ার ফাটল</label>
+                        <label><input type="checkbox" name="eruptionSymptoms" value="ত্বকে ফোলা বা স্ফীতি"> ত্বকে ফোলা বা স্ফীতি</label>
+                    </div>
+                </div>
 
-        <!-- 🟩 সংবেদনশীলতা / Modalities -->
-        <p><strong>সংবেদনশীলতা / Modalities</strong></p>
-        <label><input type="checkbox" name="modalities" value="রাতে_বাড়ে"> রাতে_বাড়ে</label>
-        <label><input type="checkbox" name="modalities" value="আঁচড়ালে_আরাম"> আঁচড়ালে_আরাম</label>
-        <label><input type="checkbox" name="modalities" value="ঠান্ডায়_আরাম">  ঠান্ডায়_আরাম</label>
-        <label><input type="checkbox" name="modalities" value="উষ্ণতায়_বাড়ে"> উষ্ণতায়_বাড়ে</label>
-        <label><input type="checkbox" name="modalities" value="পরিশ্রমে_বাড়ে"> পরিশ্রমে_বাড়ে</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১০. চামড়ার রঙ সংক্রান্ত লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">রঙ বদলেছে কিনা</h4>
+                        <label><input type="checkbox" name="skinColorChange" value="চামড়ার রঙ পরিবর্তন হয়েছে"> চামড়ার রঙ পরিবর্তন হয়েছে</label>
+                        <label><input type="checkbox" name="skinColorChange" value="চামড়ার রঙ পরিবর্তন হয়নি"> চামড়ার রঙ পরিবর্তন হয়নি</label>
+                        <h4 class="sub-heading">রঙ কেমন</h4>
+                        <label><input type="checkbox" name="skinColorChange" value="লালচে রঙ"> লালচে রঙ</label>
+                        <label><input type="checkbox" name="skinColorChange" value="হালকা হলুদ রঙ"> হালকা হলুদ রঙ</label>
+                        <label><input type="checkbox" name="skinColorChange" value="সাদা রঙ"> সাদা রঙ</label>
+                        <label><input type="checkbox" name="skinColorChange" value="বাদামি রঙ"> বাদামি রঙ</label>
+                        <label><input type="checkbox" name="skinColorChange" value="নীলচে রঙ"> নীলচে রঙ</label>
+                        <label><input type="checkbox" name="skinColorChange" value="গোলাপি রঙ"> গোলাপি রঙ</label>
+                        <label><input type="checkbox" name="skinColorChange" value="কালো রঙ"> কালো রঙ</label>
+                        <label><input type="checkbox" name="skinColorChange" value="ধূসর রঙ"> ধূসর রঙ</label>
+                        <label><input type="checkbox" name="skinColorChange" value="ছিটেফোঁটা দাগ"> ছিটেফোঁটা দাগ</label>
+                        <label><input type="checkbox" name="skinColorChange" value="ফ্যাকাশে রঙ"> ফ্যাকাশে রঙ</label>
+                        <label><input type="checkbox" name="skinColorChange" value="তামাটে রঙ"> তামাটে রঙ</label>
+                    </div>
+                </div>
 
-        <!-- 🟩 সহযোগী লক্ষণ -->
-        <p><strong>সহযোগী লক্ষণ</strong></p>
-        <label><input type="checkbox" name="associated" value="ব্যথা"> ব্যথা</label>
-        <label><input type="checkbox" name="associated" value="ত্বক_ঘন"> ত্বক_ঘন</label>
-        <label><input type="checkbox" name="associated" value="খোসা_ছাড়ানো"> খোসা_ছাড়ানো</label>
-        <label><input type="checkbox" name="associated" value="দাগ_ثাকা"> দাগ_থাকা</label>
-        <label><input type="checkbox" name="associated" value="নখের_আঁচড়"> নখের_আঁচড়</label>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১১. চামড়া দেখতে যেমন</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">দেখতে কেমন</h4>
+                        <label><input type="checkbox" name="skinlooking" value="সংকুচিত ভাঁজ ভাঁজ"> সংকুচিত ভাঁজ ভাঁজ</label>
+                        <label><input type="checkbox" name="skinlooking" value="কালো ক্ষত চিহ্ন"> কালো ক্ষত চিহ্ন</label>
+                        <label><input type="checkbox" name="skinlooking" value="বিশ্রী চর্ম"> বিশ্রী চর্ম</label>
+                        <label><input type="checkbox" name="skinlooking" value="জালের মতো বিছানো রক্তনালী"> জালের মতো বিছানো রক্তনালী</label>
+                        <label><input type="checkbox" name="skinlooking" value="থলথলে"> থলথলে</label>
+                        <label><input type="checkbox" name="skinlooking" value="চামড়া মোটা"> চামড়া মোটা</label>
+                        <label><input type="checkbox" name="skinlooking" value="চামড়া কড়া পড়ার মতো"> চামড়া কড়া পড়ার মতো</label>
+                        <label><input type="checkbox" name="skinlooking" value="ফোলা"> ফোলা</label>
+                        <h4 class="sub-heading">ছুঁয়ে কেমন লাগে</h4>
+                        <label><input type="checkbox" name="skinChange" value="শুষ্ক"> শুষ্ক</label>
+                        <label><input type="checkbox" name="skinChange" value="আর্দ্র বা ভেজা"> আর্দ্র বা ভেজা</label>
+                        <label><input type="checkbox" name="skinChange" value="খসখসে"> খসখসে</label>
+                        <label><input type="checkbox" name="skinChange" value="স্বাভাবিক"> স্বাভাবিক</label>
+                        <label><input type="checkbox" name="skinChange" value="কাঠিন্য"> কাঠিন্য</label>
+                        <label><input type="checkbox" name="skinChange" value="অনমনীয়"> অনমনীয়</label>
+                        <label><input type="checkbox" name="skinChange" value="হাড়ে লেগে থাকা"> হাড়ে লেগে থাকা</label>
+                        <label><input type="checkbox" name="skinChange" value="উজ্জ্বল"> উজ্জ্বল</label>
+                    </div>
+                </div>
 
-        <!-- 🟩 সংক্রমণের ধরণ -->
-        <p><strong>সংক্রমণের ধরণ</strong></p>
-        <label><input type="checkbox" name="spread" value="পরিবারে_ছড়ানো"> পরিবারে_ছড়ানো</label>
-        <label><input type="checkbox" name="spread" value="স্পর্শে_ছড়ানো"> স্পর্শে_ছড়ানো</label>
-        <label><input type="checkbox" name="spread" value="ধীরে_ছড়ানো"> ধীরে_ছড়ানো</label>
-        <label><input type="checkbox" name="spread" value="ক্রমাগত_বিস্তৃতি"> ক্রমাগত_বিস্তৃতি</label>
-    </div>
-</div>
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১২. যে সকল খাবারে বা কারণে অ্যালার্জি বৃদ্ধি পায়</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">খাবার</h4>
+                        <label><input type="checkbox" name="allergyTriggers" value="ডিম"> ডিম</label>
+                        <label><input type="checkbox" name="allergyTriggers" value="দুধ"> দুধ</label>
+                        <label><input type="checkbox" name="allergyTriggers" value="মটরশুটি"> মটরশুটি</label>
+                        <label><input type="checkbox" name="allergyTriggers" value="বাদাম"> বাদাম</label>
+                        <label><input type="checkbox" name="allergyTriggers" value="গম"> গম</label>
+                        <label><input type="checkbox" name="allergyTriggers" value="সয়াবিন"> সয়াবিন</label>
+                        <label><input type="checkbox" name="allergyTriggers" value="মাছ"> মাছ</label>
+                        <label><input type="checkbox" name="allergyTriggers" value="শেলফিশ (চিংড়ি, কাঁকড়া)"> শেলফিশ (চিংড়ি, কাঁকড়া)</label>
+                        <label><input type="checkbox" name="allergyTriggers" value="মশলাদার খাবার"> মশলাদার খাবার</label>
+                        <label><input type="checkbox" name="allergyTriggers" value="তেলযুক্ত খাবার"> তেলযুক্ত খাবার</label>
+                        <label><input type="checkbox" name="allergyTriggers" value="চকলেট"> চকলেট</label>
+                        <label><input type="checkbox" name="allergyTriggers" value="প্রসেসড ফুড"> প্রসেসড ফুড</label>
+                        <h4 class="sub-heading">অন্যান্য কারণ</h4>
+                        <label><input type="checkbox" name="allergyTriggers" value="ঠান্ডা পানীয়"> ঠান্ডা পানীয়</label>
+                        <label><input type="checkbox" name="allergyTriggers" value="অ্যালকোহল"> অ্যালকোহল</label>
+                        <label><input type="checkbox" name="allergyTriggers" value="ধুলো ও পরাগকণা"> ধুলো ও পরাগকণা</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৩. খোসপাঁচড়া বা স্ক্যাবিস</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ত্বক</h4>
+                        <label><input type="checkbox" name="skin" value="খোসপাঁচড়া"> খোসপাঁচড়া</label>
+                        <label><input type="checkbox" name="skin" value="চুলকানি"> চুলকানি</label>
+                        <label><input type="checkbox" name="skin" value="তীব্র চুলকানি"> তীব্র চুলকানি</label>
+                        <label><input type="checkbox" name="skin" value="রাতের চুলকানি"> রাতের চুলকানি</label>
+                        <label><input type="checkbox" name="skin" value="উষ্ণতায় চুলকানি"> উষ্ণতায় চুলকানি</label>
+                        <label><input type="checkbox" name="skin" value="বিছানায় চুলকানি"> বিছানায় চুলকানি</label>
+                        <label><input type="checkbox" name="skin" value="ছোট ফুসকুড়ি"> ছোট ফুসকুড়ি</label>
+                        <label><input type="checkbox" name="skin" value="পুঁজ দানা"> পুঁজ দানা</label>
+                        <label><input type="checkbox" name="skin" value="পাপুল"> পাপুল</label>
+                        <label><input type="checkbox" name="skin" value="পুস্টুল"> পুস্টুল</label>
+                        <label><input type="checkbox" name="skin" value="ফুসকুড়ি ছড়ানো"> ফুসকুড়ি ছড়ানো</label>
+                        <label><input type="checkbox" name="skin" value="আঁচড়ের চিহ্ন"> আঁচড়ের চিহ্ন</label>
+                        <label><input type="checkbox" name="skin" value="ঘা"> ঘা</label>
+                        <label><input type="checkbox" name="skin" value="চামড়া ফাটা"> চামড়া ফাটা</label>
+                        <h4 class="sub-heading">চুলকানির ধরন</h4>
+                        <label><input type="checkbox" name="itch_type" value="রাতে চুলকানি বাড়ে"> রাতে চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="itch_type" value="উষ্ণতায় চুলকানি বাড়ে"> উষ্ণতায় চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="itch_type" value="গোসলের পর চুলকানি বাড়ে"> গোসলের পর চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="itch_type" value="ঘামে চুলকানি বাড়ে"> ঘামে চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="itch_type" value="বিছানায় চুলকানি বাড়ে"> বিছানায় চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="itch_type" value="খুঁটলেই চুলকানি বাড়ে"> খুঁটলেই চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="itch_type" value="আর্দ্রতায় চুলকানি বাড়ে"> আর্দ্রতায় চুলকানি বাড়ে</label>
+                        <h4 class="sub-heading">চুলকানির স্থান</h4>
+                        <label><input type="checkbox" name="itch_place" value="আঙুলের ফাঁক"> আঙুলের ফাঁক</label>
+                        <label><input type="checkbox" name="itch_place" value="কব্জি"> কব্জি</label>
+                        <label><input type="checkbox" name="itch_place" value="কনুই"> কনুই</label>
+                        <label><input type="checkbox" name="itch_place" value="বাহুর ভেতর"> বাহুর ভেতর</label>
+                        <label><input type="checkbox" name="itch_place" value="বগল"> বগল</label>
+                        <label><input type="checkbox" name="itch_place" value="কোমর"> কোমর</label>
+                        <label><input type="checkbox" name="itch_place" value="নাভির চারপাশ"> নাভির চারপাশ</label>
+                        <label><input type="checkbox" name="itch_place" value="যৌনাঙ্গ"> যৌনাঙ্গ</label>
+                        <label><input type="checkbox" name="itch_place" value="নিতম্ব"> নিতম্ব</label>
+                        <label><input type="checkbox" name="itch_place" value="উরু"> উরু</label>
+                        <label><input type="checkbox" name="itch_place" value="পায়ের গোড়ালি"> পায়ের গোড়ালি</label>
+                        <h4 class="sub-heading">ক্ষত ও ফুসকুড়ির বৈশিষ্ট্য</h4>
+                        <label><input type="checkbox" name="eruption" value="টানেলের মতো রেখা"> টানেলের মতো রেখা</label>
+                        <label><input type="checkbox" name="eruption" value="রেখা আকৃতি"> রেখা আকৃতি</label>
+                        <label><input type="checkbox" name="eruption" value="লাল দানা"> লাল দানা</label>
+                        <label><input type="checkbox" name="eruption" value="জ্বালাধরা দানা"> জ্বালাধরা দানা</label>
+                        <label><input type="checkbox" name="eruption" value="পানি পড়া"> পানি পড়া</label>
+                        <label><input type="checkbox" name="eruption" value="দাগ"> দাগ</label>
+                        <label><input type="checkbox" name="eruption" value="পুঁজ"> পুঁজ</label>
+                        <h4 class="sub-heading">সামগ্রিক অনুভূতি</h4>
+                        <label><input type="checkbox" name="sensation" value="জ্বালা"> জ্বালা</label>
+                        <label><input type="checkbox" name="sensation" value="পোড়া অনুভূতি"> পোড়া অনুভূতি</label>
+                        <label><input type="checkbox" name="sensation" value="খোঁচা খোঁচা বোধ"> খোঁচা খোঁচা বোধ</label>
+                        <label><input type="checkbox" name="sensation" value="কামড়ানো ব্যথা"> কামড়ানো ব্যথা</label>
+                        <label><input type="checkbox" name="sensation" value="সুচ ফোটার মতো বোধ"> সুচ ফোটার মতো বোধ</label>
+                        <h4 class="sub-heading">বাড়ে কমে যাতে</h4>
+                        <label><input type="checkbox" name="modalities" value="আঁচড়ালে আরাম"> আঁচড়ালে আরাম</label>
+                        <label><input type="checkbox" name="modalities" value="ঠান্ডায় আরাম"> ঠান্ডায় আরাম</label>
+                        <label><input type="checkbox" name="modalities" value="পরিশ্রমে বাড়ে"> পরিশ্রমে বাড়ে</label>
+                        <h4 class="sub-heading">সহযোগী লক্ষণ</h4>
+                        <label><input type="checkbox" name="associated" value="ব্যথা"> ব্যথা</label>
+                        <label><input type="checkbox" name="associated" value="ত্বক মোটা"> ত্বক মোটা</label>
+                        <label><input type="checkbox" name="associated" value="খোসা ছাড়ানো"> খোসা ছাড়ানো</label>
+                        <label><input type="checkbox" name="associated" value="দাগ থাকা"> দাগ থাকা</label>
+                        <label><input type="checkbox" name="associated" value="নখের আঁচড়"> নখের আঁচড়</label>
+                        <h4 class="sub-heading">ছড়ানোর ধরন</h4>
+                        <label><input type="checkbox" name="spread" value="পরিবারে ছড়ানো"> পরিবারে ছড়ানো</label>
+                        <label><input type="checkbox" name="spread" value="স্পর্শে ছড়ানো"> স্পর্শে ছড়ানো</label>
+                        <label><input type="checkbox" name="spread" value="ধীরে ছড়ানো"> ধীরে ছড়ানো</label>
+                        <label><input type="checkbox" name="spread" value="ক্রমাগত বিস্তৃতি"> ক্রমাগত বিস্তৃতি</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৪. চুলকানি বাড়ে কমে যাতে</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">বাড়ে কমে</h4>
+                        <label><input type="checkbox" name="skin_itch_modalities" value="ঠান্ডায় চুলকানি কমে"> ঠান্ডায় চুলকানি কমে</label>
+                        <label><input type="checkbox" name="skin_itch_modalities" value="গরম পানিতে চুলকানি বাড়ে"> গরম পানিতে চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="skin_itch_modalities" value="শীতকালে চুলকানি বাড়ে"> শীতকালে চুলকানি বাড়ে</label>
+                        <label><input type="checkbox" name="skin_itch_modalities" value="বর্ষায় চুলকানি বাড়ে"> বর্ষায় চুলকানি বাড়ে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৫. ঋতু অনুযায়ী অবস্থা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ঋতু অনুযায়ী</h4>
+                        <label><input type="checkbox" name="skin_season" value="শীতে চর্মরোগ বাড়ে"> শীতে চর্মরোগ বাড়ে</label>
+                        <label><input type="checkbox" name="skin_season" value="গরমে চর্মরোগ বাড়ে"> গরমে চর্মরোগ বাড়ে</label>
+                        <label><input type="checkbox" name="skin_season" value="বর্ষায় চর্মরোগ বাড়ে"> বর্ষায় চর্মরোগ বাড়ে</label>
+                        <label><input type="checkbox" name="skin_season" value="ঋতু বদলালে চর্মরোগ বাড়ে"> ঋতু বদলালে চর্মরোগ বাড়ে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৬. গোসল ও পানির সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">গোসল ও পানি</h4>
+                        <label><input type="checkbox" name="skin_bathing" value="গোসলে আরাম লাগে"> গোসলে আরাম লাগে</label>
+                        <label><input type="checkbox" name="skin_bathing" value="গোসলে চর্মরোগ বাড়ে"> গোসলে চর্মরোগ বাড়ে</label>
+                        <label><input type="checkbox" name="skin_bathing" value="সাবানে চর্মরোগ বাড়ে"> সাবানে চর্মরোগ বাড়ে</label>
+                        <label><input type="checkbox" name="skin_bathing" value="পানিতে হাত ভেজালে চর্মরোগ বাড়ে"> পানিতে হাত ভেজালে চর্মরোগ বাড়ে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৭. কাপড় ও স্পর্শে প্রতিক্রিয়া</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">কাপড়ে প্রতিক্রিয়া</h4>
+                        <label><input type="checkbox" name="skin_clothing" value="উলের কাপড়ে চর্মরোগ বাড়ে"> উলের কাপড়ে চর্মরোগ বাড়ে</label>
+                        <label><input type="checkbox" name="skin_clothing" value="টাইট কাপড়ে চর্মরোগ বাড়ে"> টাইট কাপড়ে চর্মরোগ বাড়ে</label>
+                        <label><input type="checkbox" name="skin_clothing" value="ঘামে ভেজা কাপড়ে চর্মরোগ বাড়ে"> ঘামে ভেজা কাপড়ে চর্মরোগ বাড়ে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৮. আগের চিকিৎসা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">আগের চিকিৎসা</h4>
+                        <label><input type="checkbox" name="skin_treatment" value="মলম ব্যবহার করেছে"> মলম ব্যবহার করেছে</label>
+                        <label><input type="checkbox" name="skin_treatment" value="স্টেরয়েড মলম ব্যবহার করেছে"> স্টেরয়েড মলম ব্যবহার করেছে</label>
+                        <label><input type="checkbox" name="skin_treatment" value="অ্যান্টিহিস্টামিন খেয়েছে"> অ্যান্টিহিস্টামিন খেয়েছে</label>
+                        <label><input type="checkbox" name="skin_treatment" value="আগে হোমিও ওষুধ খেয়েছে"> আগে হোমিও ওষুধ খেয়েছে</label>
+                        <label><input type="checkbox" name="skin_treatment" value="মলম বন্ধ করলে আবার বাড়ে"> মলম বন্ধ করলে আবার বাড়ে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>১৯. পরিবারে ইতিহাস</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">পরিবারের ইতিহাস</h4>
+                        <label><input type="checkbox" name="skin_family" value="পরিবারে একজিমা আছে"> পরিবারে একজিমা আছে</label>
+                        <label><input type="checkbox" name="skin_family" value="পরিবারে অ্যালার্জি আছে"> পরিবারে অ্যালার্জি আছে</label>
+                        <label><input type="checkbox" name="skin_family" value="পরিবারে হাঁপানি আছে"> পরিবারে হাঁপানি আছে</label>
+                        <label><input type="checkbox" name="skin_family" value="পরিবারে খোসপাঁচড়া হয়েছে"> পরিবারে খোসপাঁচড়া হয়েছে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২০. ছড়ানোর ধরন</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ছড়ানো কেমন</h4>
+                        <label><input type="checkbox" name="skin_spread" value="ধীরে ধীরে ছড়ায়"> ধীরে ধীরে ছড়ায়</label>
+                        <label><input type="checkbox" name="skin_spread" value="দ্রুত ছড়ায়"> দ্রুত ছড়ায়</label>
+                        <label><input type="checkbox" name="skin_spread" value="এক জায়গা থেকে অন্য জায়গায় ছড়ায়"> এক জায়গা থেকে অন্য জায়গায় ছড়ায়</label>
+                        <label><input type="checkbox" name="skin_spread" value="ছড়ায় না, এক জায়গায় থাকে"> ছড়ায় না, এক জায়গায় থাকে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২১. দাগের ধরন</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">দাগ কেমন</h4>
+                        <label><input type="checkbox" name="skin_spot" value="গোল দাগ"> গোল দাগ</label>
+                        <label><input type="checkbox" name="skin_spot" value="ছোট ছোট দাগ"> ছোট ছোট দাগ</label>
+                        <label><input type="checkbox" name="skin_spot" value="বড় দাগ"> বড় দাগ</label>
+                        <label><input type="checkbox" name="skin_spot" value="দাগের কিনারা স্পষ্ট"> দাগের কিনারা স্পষ্ট</label>
+                        <label><input type="checkbox" name="skin_spot" value="দাগে অনুভূতি কম"> দাগে অনুভূতি কম</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২২. নখের সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">নখের সমস্যা</h4>
+                        <label><input type="checkbox" name="skin_nail" value="নখ মোটা হয়ে গেছে"> নখ মোটা হয়ে গেছে</label>
+                        <label><input type="checkbox" name="skin_nail" value="নখ ভঙ্গুর"> নখ ভঙ্গুর</label>
+                        <label><input type="checkbox" name="skin_nail" value="নখের রঙ বদলেছে"> নখের রঙ বদলেছে</label>
+                        <label><input type="checkbox" name="skin_nail" value="নখের চারপাশে ফোলা"> নখের চারপাশে ফোলা</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৩. চুলের সমস্যা</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">চুলের সমস্যা</h4>
+                        <label><input type="checkbox" name="skin_hair" value="চুল পড়া"> চুল পড়া</label>
+                        <label><input type="checkbox" name="skin_hair" value="মাথায় খুশকি"> মাথায় খুশকি</label>
+                        <label><input type="checkbox" name="skin_hair" value="মাথার ত্বকে চুলকানি"> মাথার ত্বকে চুলকানি</label>
+                        <label><input type="checkbox" name="skin_hair" value="চুল শুষ্ক"> চুল শুষ্ক</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৪. ঘামের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">ঘামের সাথে সম্পর্ক</h4>
+                        <label><input type="checkbox" name="skin_sweat" value="ঘাম বেশি হয়"> ঘাম বেশি হয়</label>
+                        <label><input type="checkbox" name="skin_sweat" value="ঘামে গন্ধ হয়"> ঘামে গন্ধ হয়</label>
+                        <label><input type="checkbox" name="skin_sweat" value="ঘাম হলে চুলকানি বাড়ে"> ঘাম হলে চুলকানি বাড়ে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৫. রোদে প্রতিক্রিয়া</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">রোদে প্রতিক্রিয়া</h4>
+                        <label><input type="checkbox" name="skin_sun" value="রোদে গেলে চর্মরোগ বাড়ে"> রোদে গেলে চর্মরোগ বাড়ে</label>
+                        <label><input type="checkbox" name="skin_sun" value="রোদে গেলে চামড়া লাল হয়"> রোদে গেলে চামড়া লাল হয়</label>
+                        <label><input type="checkbox" name="skin_sun" value="রোদে আরাম লাগে"> রোদে আরাম লাগে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৬. মানসিক চাপের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">মানসিক চাপে</h4>
+                        <label><input type="checkbox" name="skin_stress" value="দুশ্চিন্তায় চর্মরোগ বাড়ে"> দুশ্চিন্তায় চর্মরোগ বাড়ে</label>
+                        <label><input type="checkbox" name="skin_stress" value="রাগে চর্মরোগ বাড়ে"> রাগে চর্মরোগ বাড়ে</label>
+                        <label><input type="checkbox" name="skin_stress" value="ঘুম কম হলে চর্মরোগ বাড়ে"> ঘুম কম হলে চর্মরোগ বাড়ে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৭. দৈনন্দিন কাজে প্রভাব</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">দৈনন্দিন প্রভাব</h4>
+                        <label><input type="checkbox" name="skin_daily" value="ঘুমের ব্যাঘাত হয়"> ঘুমের ব্যাঘাত হয়</label>
+                        <label><input type="checkbox" name="skin_daily" value="কাজে মন বসে না"> কাজে মন বসে না</label>
+                        <label><input type="checkbox" name="skin_daily" value="লোকের সামনে যেতে সংকোচ হয়"> লোকের সামনে যেতে সংকোচ হয়</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৮. অন্য রোগের সাথে সম্পর্ক</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">অন্য রোগ</h4>
+                        <label><input type="checkbox" name="skin_other" value="ডায়াবেটিস আছে"> ডায়াবেটিস আছে</label>
+                        <label><input type="checkbox" name="skin_other" value="থাইরয়েডের রোগ আছে"> থাইরয়েডের রোগ আছে</label>
+                        <label><input type="checkbox" name="skin_other" value="হাঁপানি আছে"> হাঁপানি আছে</label>
+                        <label><input type="checkbox" name="skin_other" value="অ্যালার্জি আছে"> অ্যালার্জি আছে</label>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3 onclick="toggleSection(this)">
+                        <span>২৯. সতর্ক লক্ষণ</span>
+                        <span class="arrow">▼</span>
+                    </h3>
+                    <div class="checkbox-group">
+                        <h4 class="sub-heading">জরুরি লক্ষণ</h4>
+                        <label><input type="checkbox" name="skin_warning" value="জ্বরসহ ফোলা"> জ্বরসহ ফোলা</label>
+                        <label><input type="checkbox" name="skin_warning" value="দ্রুত ছড়ানো লালচে ভাব"> দ্রুত ছড়ানো লালচে ভাব</label>
+                        <label><input type="checkbox" name="skin_warning" value="তীব্র ব্যথা"> তীব্র ব্যথা</label>
+                        <label><input type="checkbox" name="skin_warning" value="পুঁজসহ ফোড়া"> পুঁজসহ ফোড়া</label>
+                        <label><input type="checkbox" name="skin_warning" value="দাগ থেকে রক্ত পড়া"> দাগ থেকে রক্ত পড়া</label>
+                        <label><input type="checkbox" name="skin_warning" value="দাগ বড় হচ্ছে"> দাগ বড় হচ্ছে</label>
+                    </div>
+                </div>
+
+                <div id="section-30-container"><p style="padding:12px;color:#718096;">৩০ নম্বর লোড হচ্ছে...</p></div>
+                <script src="assets/js/section-30.js?v=2"></script>
 
                 <div id="additional-sections-container"></div>
 
@@ -806,7 +679,7 @@
                                     });
                                 }
                             })
-                            .catch(error => console.error('⚠️ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
+                            .catch(error => console.error('⚠ স্নিপেট লোড করতে সমস্যা হয়েছে:', error));
                     });
                 </script>
 
@@ -900,3 +773,5 @@
 
 </body>
 </html>
+
+﻿
