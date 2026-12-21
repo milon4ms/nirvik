@@ -52,7 +52,7 @@ function generateSymptomPrompt() {
 
     const checkboxNames = [
         { name: 'startedWhen', label: 'রোগ শুরুর সময়কাল' },
-        { name: 'additionalPageSymptoms', label: '৩০. অন্য পেজ থেকে অতিরিক্ত লক্ষণ' },
+        { name: 'additionalPageSymptoms', label: 'শরীরের অন্যান্য অঙ্গের লক্ষণ' },
         { name: 'aggravationFactors', label: 'রোগ বৃদ্ধির কারণ ও সময়' },
         { name: 'aggravationdeasis', label: 'রোগ উপশমের কারণ ও সময়' },
         { name: 'diseaseSelection', label: 'রোগীর অন্যান্য রোগ' },
