@@ -1,29 +1,24 @@
 /**
  * ============================================
  *   হোমিও রোগী বিশ্লেষণ - কমন ফাংশনালিটি
- *   সব পেজে ব্যবহারের জন্য তৈরি
- *   বাটন ডায়নামিক্যালি তৈরি করা হয়
+ *   সব কেসটেকিং পেজে ব্যবহারের জন্য
+ *   প্রম্পটের ফরম্যাট prescription.html এর পার্সারের সাথে মিলিয়ে তৈরি
  * ============================================
  */
+
+// সর্বশেষ তৈরি প্রম্পট (কপির জন্য)
+let lastGeneratedPrompt = '';
 
 // ---------- সেকশন টগল ----------
 function toggleSection(element) {
     const group = element.nextElementSibling;
     if (group && group.classList.contains('checkbox-group')) {
         group.classList.toggle('open');
-        if (group.classList.contains('open')) {
-            group.style.display = 'flex';
-        } else {
-            group.style.display = 'none';
-        }
+        group.style.display = group.classList.contains('open') ? 'flex' : 'none';
         element.classList.toggle('collapsed');
     }
     if (group && group.classList.contains('section-content')) {
-        if (group.style.display === 'none' || group.style.display === '') {
-            group.style.display = 'block';
-        } else {
-            group.style.display = 'none';
-        }
+        group.style.display = (group.style.display === 'none' || group.style.display === '') ? 'block' : 'none';
     }
 }
 
@@ -44,17 +39,28 @@ function isOwnSectionField(field) {
     return sectionNumber !== null && sectionNumber >= 3 && sectionNumber <= 29;
 }
 
+// ---------- একই মান বারবার থাকলে একবার রাখা ----------
+function uniqueValues(values) {
+    const seen = new Set();
+    return values.filter(value => {
+        const key = String(value).trim();
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+}
+
 // ---------- চেকবক্স থেকে ভ্যালু নেওয়া ----------
 function getCheckedValues(name) {
     const checked = document.querySelectorAll('input[name="' + name + '"]:checked');
-    return Array.from(checked)
+    const values = Array.from(checked)
         .filter(cb => !isOwnSectionField(cb))
-        .map(cb => cb.value)
-        .join(', ');
+        .map(cb => cb.value);
+    return uniqueValues(values).join(', ');
 }
 
 // ---------- পেজের নিজস্ব ৩-২৯ নম্বর শিরোনামের লক্ষণ নেওয়া ----------
-function getOwnSectionSymptoms(commonNames) {
+function getOwnSectionSymptoms() {
     const skipNames = new Set(['diseaseDescription', 'pationtinfo', 'additionalPageSymptoms']);
     let text = '';
 
@@ -89,9 +95,10 @@ function getOwnSectionSymptoms(commonNames) {
             }
         });
 
-        if (values.length) {
+        const unique = uniqueValues(values);
+        if (unique.length) {
             const label = rawTitle.replace(/^\s*[০-৯0-9]+\s*\.\s*/, '').trim();
-            text += label + ': ' + values.join(', ') + '\n';
+            text += label + ': ' + unique.join(', ') + '\n';
         }
     });
 
@@ -100,20 +107,13 @@ function getOwnSectionSymptoms(commonNames) {
 
 // ---------- প্রম্পট জেনারেট ----------
 function generateSymptomPrompt() {
-    const patientInfo = document.querySelector('textarea[name="pationtinfo"]')?.value || '';
-    const diseaseDesc = document.querySelector('textarea[name="diseaseDescription"]')?.value || '';
-
-    let promptText = `আমি একজন অভিজ্ঞ হোমিওপ্যাথিক চিকিৎসক। আমার রোগীর লক্ষণসমূহ বিশ্লেষণ করে তোমাকে দিচ্ছি, তুমি লক্ষণ সমুহ  হোমিওপ্যাথিক রেপার্টরিসমুহে যাচাই করে হোমিওপ্যাথিক নিয়ম নীতি অনুযায়ী সঠিক ঔষধ নির্বাচন করবে। এমন কোনো ঔষধ নির্বাচন করবে  না যা পরস্পরের ক্রিয়া নাশক , শত্রুভাবাপন্ন  বা রোগ বৃদ্ধিকারক।`;
+    const patientInfo = (document.querySelector('textarea[name="pationtinfo"]')?.value || '').trim();
+    const diseaseDesc = (document.querySelector('textarea[name="diseaseDescription"]')?.value || '').trim();
 
     let symptoms = '';
 
-    if (diseaseDesc) {
-        symptoms += `রোগের বর্ণনা: ${diseaseDesc}\n`;
-    }
-
-    if (patientInfo) {
-        symptoms += `রোগীর তথ্য: ${patientInfo}\n`;
-    }
+    if (diseaseDesc) symptoms += 'রোগের বর্ণনা: ' + diseaseDesc + '\n';
+    if (patientInfo) symptoms += 'রোগীর তথ্য: ' + patientInfo + '\n';
 
     const checkboxNames = [
         { name: 'startedWhen', label: 'রোগ শুরুর সময়কাল' },
@@ -123,149 +123,160 @@ function generateSymptomPrompt() {
         { name: 'diseaseSelection', label: 'রোগীর অন্যান্য রোগ' },
         { name: 'olddisease', label: 'অতীতের বড় রোগ' },
         { name: 'relativesdisease', label: 'আত্মীয়দের রোগ' },
-        { name: 'diseaseLocationSpread', label: 'রোগের অবস্থান' },
-        { name: 'tongue', label: 'পিপাসা, জিহবা ও মুখের লক্ষণ' },
+        { name: 'diseaseLocationSpread', label: 'রোগের অবস্থান ও বিস্তার' },
+        { name: 'tongue', label: 'পিপাসা, জিহ্বা ও মুখের লক্ষণ' },
         { name: 'sweat', label: 'ঘাম সম্পর্কিত লক্ষণ' },
         { name: 'sleep', label: 'ঘুম সম্পর্কিত লক্ষণ' },
-        { name: 'stomach', label: 'পাকস্থলি সম্পর্কিত লক্ষণ' },
+        { name: 'stomach', label: 'পাকস্থলী সম্পর্কিত লক্ষণ' },
         { name: 'food', label: 'খাবার সম্পর্কিত লক্ষণ' },
         { name: 'stool', label: 'পায়খানা সম্পর্কিত লক্ষণ' },
-        { name: 'urine', label: 'প্রসাব সম্পর্কিত লক্ষণ' },
+        { name: 'urine', label: 'প্রস্রাব সম্পর্কিত লক্ষণ' },
         { name: 'anger', label: 'রাগ সম্পর্কিত লক্ষণ' },
         { name: 'stress', label: 'টেনশন সম্পর্কিত লক্ষণ' },
         { name: 'fear', label: 'ভয় সম্পর্কিত লক্ষণ' },
         { name: 'dreams', label: 'স্বপ্ন সম্পর্কিত লক্ষণ' },
-        { name: 'memoryspeech', label: 'স্মৃতি ও কথা বলার ভংগিমা' },
-        { name: 'bathtemperaturesocial', label: 'গোসল, তাপমাত্রা ও সামাজিক' },
+        { name: 'memoryspeech', label: 'স্মৃতি ও কথা বলার ভঙ্গিমা' },
+        { name: 'bathtemperaturesocial', label: 'গোসল, তাপমাত্রা ও সামাজিক লক্ষণ' },
         { name: 'body_type', label: 'লিঙ্গ, শারীরিক গঠন ও মায়াজম' }
     ];
 
-    const commonNames = checkboxNames.map(item => item.name);
-
     checkboxNames.forEach(item => {
         const values = getCheckedValues(item.name);
-        if (values) {
-            symptoms += `${item.label}: ${values}\n`;
-        }
-        if (item.name === 'startedWhen') {
-            symptoms += getOwnSectionSymptoms(commonNames);
-        }
+        if (values) symptoms += item.label + ': ' + values + '\n';
+        if (item.name === 'startedWhen') symptoms += getOwnSectionSymptoms();
     });
 
-    if (symptoms) {
-        promptText += `রোগীর লক্ষণসমূহ:\n${symptoms}\n\n`;
-    } else {
-        promptText += `রোগীর লক্ষণসমূহ: (কোনো লক্ষণ সিলেক্ট করা হয়নি)\n\n`;
-    }
+    if (!symptoms.trim()) symptoms = '(কোনো লক্ষণ সিলেক্ট করা হয়নি)\n';
 
-    promptText += `নির্দেশনা:
-তুমি আউটপুট দিবে ২টি অংশে। প্রথম অংশে থাকবে প্রেসক্রিপশন ; দ্বিতীয় অংশে থাকবে চিকিৎসকের জ্ঞাতার্থে নামক অংশ।
-প্রেসক্রিপশন ফরম্যাট: রোগীর নাম: ঠিকানা:  বয়স: ফোন নম্বর: তারিখ:(আজকের তারিখ)  ১. প্রধান হোমিওপ্যাথিক ঔষধ: (ঔষধের নাম ও ডোজ) ২. সহায়ক ঔষধ: (ঔষধের নাম ও ডোজ) ৩. বায়োকেমিক:(ঔষধের নাম ও ডোজ) ৪. পরামর্শ: ৫.রোগ লক্ষণ সমুহ: ৬. রোগের সম্ভব্য নাম: ৭. বিকল্প ঔষধ সমুহের তালিকা:
-চিকিৎসকের জ্ঞাতার্থে ফরম্যাট:   ৮. বিজ্ঞ চিকিৎসকদের পছন্দের ঔষধ: ৯. এলোপ্যাথিক ঔষধ: ১০. ইউনানি ঔষধ: ১১. রেপার্টরি রুব্রিক তালিকা: ১২. সতর্কতা:  ১৩. প্যাথলজি পরীক্ষা: 
-উপরের পয়েন্ট গুলি তৈরিতে নিচের নির্দেশনা লক্ষণীয়-
-১. প্রধান হোমিওপ্যাথিক ঔষধ (সবচেয়ে উপযুক্ত একটি ঔষধ যা রোগীর লক্ষণগুলির সাথে রেপার্টরির রুব্রিক গুলির প্রচলিত নিয়ম অনুযায়ী সর্বোচ্চ স্কোর করে)
-২. সহায়ক ঔষধ (প্রধান ঔষধের পরে রেপার্টরিতে নিয়ম অনুযায়ী সর্বোচ্চ স্কোর করে এমন একটি ঔষধের নাম যা প্রধান ঔষধের সাথে  ক্রিয়নাশক ও শত্রুভাবাপন্ন নয় )
-৩. বায়োকেমিক: (সবচেয়ে উপযুক্ত Biochemic salt এবং Biocombination ট্যাবলেট )
-৪. পরামর্শ: এ অংশে রোগীর জন্য অনুমোদিত খাবার,বর্জনীয় খাবার, বিশ্রাম, ব্যায়াম ও জীবনযাপনের সংক্ষিপ্ত পরামর্শ উল্লেখ করবেে
-৫.রোগ লক্ষণ সমুহ: ইনপুট দেয়া রোগ লক্ষণ গুলিকে সাজিয়ে সংক্ষেপে উপস্থাপন করিও
-৬. রোগের সম্ভব্য নাম: লক্ষণের ভিত্তিতে রোগের নাম কি হতে পারে তা উল্লেখ করিও সংক্ষেপে 
-৭. বিকল্প ঔষধ সমুহের তালিকা: লক্ষণের সাথে মিল আছে এমন ৭-৮টি ঔষধের তালিকা। (১ ও ২ নং পয়েন্টে সিলেক্ট করা ঔষধ দুটি থাকবে প্রথমে। পাশে ব্রাকেট কেন নির্বাচন করা হল সংক্ষেপে সেই লক্ষণগুলি থাকবে। এই তালিকার কোনো ঔষধ যদি পরস্পরের ক্রিয়া নাশক বা শত্রু হয়, তাহলে স্পষ্ট সতর্কতা দিও)
-৮. ঔষধের সংক্ষিপ্ত লক্ষণ:অনলাইন অফলাইনে এই রোগের ক্ষেত্রে বিজ্ঞ চিকিৎসক গণ কি মেডিসিন দিয়েছেন এমন একটি তালিকা
-৯. এলোপ্যাথিক ঔষধ: এই রোগ লক্ষণ গুলির ক্ষেত্রে কী কী এলোপ্যাথিক ঔষধ সিলেক্ট করা হয় ডোজ সহ উল্লেখ করে দাও।
-১০. ইউনানি ঔষধ: এই রোগ লক্ষণ গুলির ক্ষেত্রে কী কী ইউনানি ও আয়ুর্বেদ ঔষধ সিলেক্ট করা হয় নাম দাও।
-১১. রেপার্টরি রুব্রিক তালিকা: লক্ষণ গুলি রেপাটরির কোন অংগে কোন অংশে খুজে পেলে তা সংক্ষেপে লিষ্ট আকারে দেখাও
-১২. সতর্কতা: লক্ষণ গুলি যদি রোগীর স্বাস্থ্যে জরুরী অবস্থা, খুব খারাপ অবস্থা, বা বিশেষজ্ঞ চিকিৎসকের নিকট যাওয়ার অবস্থা নির্দেশ করে তাহলে সতর্কতা দিও।
-১৩. প্যাথলজি পরীক্ষা:  এই রোগে যে সকল প্যাথলজি পরীক্ষা দেয়া হয় তার নাম
-১৪.  প্রেসক্রিপশন অংশটি একটি Markdown Code Block-এর মধ্যে থাকবে তবে কোনো Markdown Syntax থাকবেনা। সম্পুর্ন  প্রেসক্রিপশন অংশটি কপি করার জন্য ব্যবস্থা রেখ `;
+    const promptText =
+`তুমি একজন অভিজ্ঞ হোমিওপ্যাথিক চিকিৎসকের সহকারী। নিচে আমার রোগীর লক্ষণসমূহ দেওয়া হলো। হোমিওপ্যাথিক নীতি অনুযায়ী লক্ষণের সামগ্রিক চিত্র বিচার করে ঔষধ নির্বাচন করবে।
 
+বিশ্লেষণের নিয়ম:
+ক. বৈশিষ্ট্যপূর্ণ ও অদ্ভুত লক্ষণ, মানসিক লক্ষণ, বৃদ্ধি ও উপশমের কারণ এবং সার্বিক লক্ষণে সবচেয়ে বেশি ওজন দেবে। সাধারণ ও অস্পষ্ট লক্ষণে কম ওজন দেবে।
+খ. রোগ তীব্র না দীর্ঘমেয়াদি, রোগীর বয়স, লিঙ্গ, শারীরিক গঠন ও মায়াজম বিবেচনা করবে। যে তথ্য দেওয়া হয়নি তা অনুমান করবে না।
+গ. এমন কোনো ঔষধ একসাথে দেবে না যা পরস্পরের ক্রিয়ানাশক, শত্রুভাবাপন্ন বা রোগ বৃদ্ধিকারক।
+ঘ. রেপার্টরির স্কোর বানিয়ে লিখবে না। কোন লক্ষণের ভিত্তিতে ঔষধ বাছলে তা সংক্ষেপে বলবে।
+ঙ. লক্ষণে জরুরি অবস্থার ইঙ্গিত থাকলে পরামর্শ অংশে জরুরি চিকিৎসা নেওয়ার কথা স্পষ্ট লিখবে এবং সতর্কতা অংশে সবার আগে তা উল্লেখ করবে।
+চ. রোগীর তথ্যের মধ্যে নাম, ঠিকানা, বয়স বা ফোন নম্বর পেলে হুবহু বসাবে। না পেলে ওই ঘর ফাঁকা রাখবে। তারিখ লিখবে না।
+
+রোগীর লক্ষণসমূহ:
+${symptoms}
+আউটপুটের ফরম্যাট (হুবহু এই কাঠামো মানবে):
+===প্রেসক্রিপশন শুরু===
+রোগীর নাম:
+ঠিকানা:
+বয়স:
+ফোন নম্বর:
+১. প্রধান হোমিওপ্যাথিক ঔষধ:
+২. সহায়ক ঔষধ:
+৩. বায়োকেমিক:
+৪. পরামর্শ:
+৫. রোগ লক্ষণসমূহ:
+৬. রোগের সম্ভাব্য নাম:
+৭. বিকল্প ঔষধসমূহের তালিকা:
+===প্রেসক্রিপশন শেষ===
+===চিকিৎসকের জ্ঞাতার্থে শুরু===
+৮. নির্বাচিত ঔষধের মূল লক্ষণ:
+৯. এলোপ্যাথিক ঔষধ:
+১০. ইউনানি ও আয়ুর্বেদ ঔষধ:
+১১. সম্ভাব্য রেপার্টরি রুব্রিক:
+১২. সতর্কতা:
+১৩. প্যাথলজি পরীক্ষা:
+===চিকিৎসকের জ্ঞাতার্থে শেষ===
+
+প্রতিটি অংশে যা লিখবে:
+১. প্রধান হোমিওপ্যাথিক ঔষধ: প্রথম লাইনে শুধু ঔষধের নাম ও পটেন্সি। তারপর আলাদা লাইনে মাত্রা, দিনে কয়বার, কতদিন, কবে আবার দেখা করতে হবে। শেষে কেন এই ঔষধ বাছা হলো তা সর্বোচ্চ ২ লাইনে।
+২. সহায়ক ঔষধ: সত্যিই দরকার হলে নাম, পটেন্সি, মাত্রা ও প্রধান ঔষধের সাথে সম্পর্ক এক লাইনে। দরকার না হলে শুধু লিখবে প্রযোজ্য নয়।
+৩. বায়োকেমিক: উপযুক্ত Biochemic salt বা Biocombination এর নাম ও মাত্রা এক লাইনে। দরকার না হলে শুধু লিখবে প্রযোজ্য নয়।
+৪. পরামর্শ: অনুমোদিত খাবার, বর্জনীয় খাবার, বিশ্রাম, ব্যায়াম ও জীবনযাপন মিলিয়ে সর্বোচ্চ ৫ লাইন।
+৫. রোগ লক্ষণসমূহ: ইনপুটের মূল লক্ষণগুলো সাজিয়ে সর্বোচ্চ ৮ লাইন। সব লক্ষণ আবার লিখবে না।
+৬. রোগের সম্ভাব্য নাম: সম্ভাব্য রোগের নাম ও কাছাকাছি বিকল্প সম্ভাবনা মিলিয়ে সর্বোচ্চ ২ লাইন। নিশ্চিত রোগ নির্ণয়ের মতো করে লিখবে না।
+৭. বিকল্প ঔষধসমূহের তালিকা: প্রধান ও সহায়ক ঔষধ বাদে ৫টি ঔষধ। প্রতিটি এক লাইনে: ঔষধের নাম, কোন লক্ষণে মেলে, কোথায় মেলে না। কোনোটি প্রধান ঔষধের ক্রিয়ানাশক বা শত্রু হলে পাশে সতর্কতা লিখবে।
+৮. নির্বাচিত ঔষধের মূল লক্ষণ: প্রধান ঔষধের প্রধান বৈশিষ্ট্য ও কাছাকাছি ঔষধ থেকে পার্থক্য সর্বোচ্চ ৫ লাইন।
+৯. এলোপ্যাথিক ঔষধ: এই অবস্থায় সাধারণত ব্যবহৃত ঔষধের নাম বা শ্রেণি সর্বোচ্চ ৩ লাইন। নির্দিষ্ট ডোজ লিখবে না।
+১০. ইউনানি ও আয়ুর্বেদ ঔষধ: প্রচলিত নাম সর্বোচ্চ ৩ লাইন। ডোজ লিখবে না।
+১১. সম্ভাব্য রেপার্টরি রুব্রিক: সর্বোচ্চ ৮টি। প্রতিটি এক লাইনে: অধ্যায়, রুব্রিক।
+১২. সতর্কতা: জরুরি লক্ষণ, বিশেষজ্ঞের কাছে যাওয়ার প্রয়োজন, আর ঔষধ বাছতে যে গুরুত্বপূর্ণ তথ্য পাওয়া যায়নি, তা সর্বোচ্চ ৪ লাইন। কিছু না থাকলে লিখবে বিশেষ সতর্কতা নেই।
+১৩. প্যাথলজি পরীক্ষা: দরকারি পরীক্ষার নাম এক লাইনে। দরকার না হলে লিখবে প্রযোজ্য নয়।
+
+কঠোর নিয়ম:
+ক. শিরোনামগুলো হুবহু উপরের মতো লিখবে, প্রতিটি শিরোনাম আলাদা লাইনে। শিরোনামের বানান বদলাবে না।
+খ. বোল্ড, ইটালিক, হ্যাশ বা অন্য কোনো Markdown চিহ্ন ব্যবহার করবে না। কোড ব্লক দেবে না।
+গ. শুরুতে বা শেষে কোনো ভূমিকা, ব্যাখ্যা বা শুভেচ্ছা লিখবে না। শুধু দুটি অংশ দেবে।
+ঘ. প্রেসক্রিপশন অংশ ৩০০০ ক্যারেক্টারের মধ্যে এবং চিকিৎসকের জ্ঞাতার্থে অংশ ৪০০০ ক্যারেক্টারের মধ্যে রাখবে।
+ঙ. অজানা তথ্য ফাঁকা রাখবে, বানিয়ে লিখবে না।`;
+
+    lastGeneratedPrompt = promptText;
     return promptText;
+}
+
+// ---------- HTML এসকেপ ----------
+function escapeHtmlForPrompt(text) {
+    return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 }
 
 // ---------- ফলাফল দেখানো ----------
 function displayResult() {
     const resultDiv = document.getElementById('result');
     if (!resultDiv) return;
-    
     const promptText = generateSymptomPrompt();
-    resultDiv.innerHTML = `<h5>📋 রোগী বিশ্লেষণ প্রম্পট</h5><p style="white-space:pre-wrap;">${promptText}</p>`;
-}
-
-// ---------- রেজাল্ট টেক্সট নেওয়া (কমন ফাংশন) ----------
-function getResultText() {
-    const resultDiv = document.getElementById('result');
-    if (!resultDiv) {
-        alert('⚠ ফলাফল বক্স পাওয়া যায়নি!');
-        return null;
-    }
-    const text = resultDiv.innerText;
-    if (!text || text.trim() === '') {
-        alert('⚠ প্রথমে "জেনারেট করুন" বাটনে ক্লিক করে প্রম্পট তৈরি করুন।');
-        return null;
-    }
-    return text;
+    resultDiv.innerHTML = '<h5>📋 রোগী বিশ্লেষণ প্রম্পট</h5><p style="white-space:pre-wrap;">' + escapeHtmlForPrompt(promptText) + '</p>';
 }
 
 // ---------- প্রম্পট কপি ----------
-function copyResult() {
-    const text = getResultText();
-    if (!text) return;
+function copyResult(showAlert) {
+    if (!lastGeneratedPrompt) displayResult();
+    if (!lastGeneratedPrompt) return Promise.resolve(false);
+
+    const done = () => { if (showAlert !== false) alert('✅ কপি হয়েছে!'); return true; };
 
     if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text)
-            .then(() => alert('✅ কপি হয়েছে!'))
-            .catch(() => fallbackCopy(text));
-    } else {
-        fallbackCopy(text);
+        return navigator.clipboard.writeText(lastGeneratedPrompt)
+            .then(done)
+            .catch(() => fallbackCopy(lastGeneratedPrompt, showAlert));
     }
+    return Promise.resolve(fallbackCopy(lastGeneratedPrompt, showAlert));
 }
 
-function fallbackCopy(text) {
+function fallbackCopy(text, showAlert) {
     const textArea = document.createElement('textarea');
     textArea.value = text;
     textArea.style.position = 'fixed';
     textArea.style.left = '-9999px';
     document.body.appendChild(textArea);
     textArea.select();
+    let ok = false;
     try {
-        document.execCommand('copy');
-        alert('✅ কপি হয়েছে!');
+        ok = document.execCommand('copy');
+        if (showAlert !== false) alert(ok ? '✅ কপি হয়েছে!' : '❌ কপি করা সম্ভব হয়নি। ম্যানুয়ালি কপি করুন।');
     } catch (err) {
-        alert('❌ কপি করা সম্ভব হয়নি। ম্যানুয়ালি কপি করুন।');
+        if (showAlert !== false) alert('❌ কপি করা সম্ভব হয়নি। ম্যানুয়ালি কপি করুন।');
     }
     document.body.removeChild(textArea);
+    return ok;
 }
 
 // ============================================================
-// AI টুলস ফাংশন (প্রতিটি AI প্ল্যাটফর্মে প্রম্পট পাঠানো)
+// AI টুলস: প্রম্পট কপি করে AI পেজ খোলা
 // ============================================================
-
-// ---------- Gemini (শুধু চ্যাট পেজ) ----------
-function openGemini() {
-    window.open('https://gemini.google.com/', '_blank');
+function openAI(url) {
+    if (!lastGeneratedPrompt) displayResult();
+    copyResult(false);
+    window.open(url, '_blank');
 }
 
-// ---------- ChatGPT (শুধু চ্যাট পেজ) ----------
-function openChatGPT() {
-    window.open('https://chat.openai.com/', '_blank');
-}
-
-// ---------- Grok (শুধু চ্যাট পেজ) ----------
-function openGrok() {
-    window.open('https://grok.com/', '_blank');
-}
-
-// ---------- DeepSeek (শুধু চ্যাট পেজ) ----------
-function openDeepSeek() {
-    window.open('https://chat.deepseek.com/', '_blank');
-}
-
-// ---------- Perplexity (শুধু লিংক) ----------
-function openPerplexity() {
-    window.open('https://www.perplexity.ai/', '_blank');
-}
+function openGemini() { openAI('https://gemini.google.com/'); }
+function openChatGPT() { openAI('https://chat.openai.com/'); }
+function openGrok() { openAI('https://grok.com/'); }
+function openDeepSeek() { openAI('https://chat.deepseek.com/'); }
+function openPerplexity() { openAI('https://www.perplexity.ai/'); }
 
 // ============================================================
-// বাটন ডায়নামিক্যালি তৈরি করা
+// বাটন ডায়নামিক্যালি তৈরি করা
 // ============================================================
 function createButtons() {
     const container = document.getElementById('button-container');
@@ -273,11 +284,11 @@ function createButtons() {
         console.warn('⚠ button-container পাওয়া যায়নি!');
         return;
     }
+    if (document.getElementById('dynamicButtonGroup')) return;
 
-    // বাটনের ডেটা (প্রেসক্রিপশন বাটন বাদ, Perplexity শুধু লিংক)
     const buttons = [
         { id: 'generateBtn', class: 'btn btn-primary', icon: '📋', text: 'জেনারেট করুন', type: 'submit' },
-        { id: 'copyPromptBtn', class: 'btn btn-copy', icon: '📋', text: 'প্রম্পট কপি', type: 'button', action: copyResult },
+        { id: 'copyPromptBtn', class: 'btn btn-copy', icon: '📋', text: 'প্রম্পট কপি', type: 'button', action: () => copyResult(true) },
         { id: 'geminiBtn', class: 'btn btn-gemini', icon: '🌟', text: 'Gemini', type: 'button', action: openGemini },
         { id: 'chatgptBtn', class: 'btn btn-chatgpt', icon: '🤖', text: 'ChatGPT', type: 'button', action: openChatGPT },
         { id: 'grokBtn', class: 'btn btn-grok', icon: '⚡', text: 'Grok', type: 'button', action: openGrok },
@@ -285,20 +296,17 @@ function createButtons() {
         { id: 'perplexityBtn', class: 'btn btn-perplexity', icon: '🔬', text: 'Perplexity', type: 'button', action: openPerplexity }
     ];
 
-    // বাটন গ্রুপ ডিভ তৈরি
     const buttonGroup = document.createElement('div');
     buttonGroup.className = 'button-group';
     buttonGroup.id = 'dynamicButtonGroup';
 
-    // প্রতিটি বাটন তৈরি
     buttons.forEach(btnData => {
         const btn = document.createElement('button');
         btn.id = btnData.id;
         btn.className = btnData.class;
         btn.type = btnData.type || 'button';
-        btn.innerHTML = `${btnData.icon} ${btnData.text}`;
-        
-        // submit বাটনের জন্য আলাদা ইভেন্ট
+        btn.innerHTML = btnData.icon + ' ' + btnData.text;
+
         if (btnData.type === 'submit') {
             btn.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -307,7 +315,7 @@ function createButtons() {
         } else if (btnData.action) {
             btn.addEventListener('click', btnData.action);
         }
-        
+
         buttonGroup.appendChild(btn);
     });
 
@@ -318,7 +326,6 @@ function createButtons() {
 // DOM রেডি হলে সব সেটআপ
 // ============================================================
 document.addEventListener('DOMContentLoaded', function() {
-    // ডিফল্ট: সব চেকবক্স গ্রুপ বন্ধ
     document.querySelectorAll('.checkbox-group').forEach(group => {
         group.style.display = 'none';
         group.classList.remove('open');
@@ -328,7 +335,6 @@ document.addEventListener('DOMContentLoaded', function() {
         content.style.display = 'none';
     });
 
-    // ফর্ম সাবমিট (যদি ফর্ম থাকে)
     const form = document.getElementById('symptomForm');
     if (form) {
         form.addEventListener('submit', function(event) {
@@ -337,8 +343,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // বাটন তৈরি করা
     createButtons();
-
-    console.log('✅ Symptom Analyzer লোড হয়েছে! (বাটন ডায়নামিক্যালি তৈরি)');
+    console.log('✅ Symptom Analyzer লোড হয়েছে!');
 });
