@@ -287,6 +287,11 @@
         function bnToEnDigits(text) {
             return String(text || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
         }
+        function sakkhatLabel(serial) {
+            const words = ['প্রথম','দ্বিতীয়','তৃতীয়','চতুর্থ','পঞ্চম','ষষ্ঠ','সপ্তম','অষ্টম','নবম','দশম'];
+            if (serial >= 1 && serial <= words.length) return words[serial - 1];
+            return enToBnDigits(serial) + 'তম';
+        }
         function enToBnDigits(text) {
             return String(text).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[Number(d)]);
         }
@@ -1032,9 +1037,9 @@
             }
 
             const latestHtml = latest
-                ? '<div class="latest-box"><div class="section-title">সর্বশেষ তারিখের ঔষধ (' + enToBnDigits(latestSerial) + '. ' + escapeHtml(latest.date || '') + ')</div>' +
+                ? '<div class="latest-box"><div class="section-title">(' + sakkhatLabel(latestSerial) + ' সাক্ষাত) ' + escapeHtml(latest.date || '') + '</div>' +
                   '<div class="section-content" style="font-size:12px;font-weight:600;">' + escapeHtml(latest.text || '').replace(/\n/g, '<br>') + '</div></div>'
-                : '<div class="latest-box"><div class="section-title">সর্বশেষ তারিখের ঔষধ</div>' +
+                : '<div class="latest-box"><div class="section-title">(প্রথম সাক্ষাত)</div>' +
                   '<div class="section-content">এখনো তারিখ অনুযায়ী ঔষধ যোগ করা হয়নি।</div></div>';
 
             const leftHtml = sectionHtml('লক্ষণসমূহের সংক্ষিপ্ত তালিকা', sections.symptoms) +
@@ -1098,6 +1103,11 @@
                     '</div>' +
                 '</div>' +
 
+
+                '<div style="margin-top:28px;font-size:12px;font-weight:700;color:#1f2937;line-height:2.4;">' +
+                    '<div>পরবর্তী সাক্ষাৎ- <span style="display:inline-block;width:220px;border-bottom:1px dotted #6b7280;">&nbsp;</span></div>' +
+                    '<div>খাবারে বিধিনিষেধ- <span style="display:inline-block;width:420px;border-bottom:1px dotted #6b7280;">&nbsp;</span></div>' +
+                '</div>' +
 
                 '<div class="border-t border-slate-200 pt-3 mt-6 flex justify-between items-center text-[10px] text-slate-400">' +
                     '<div>* এটি একটি ইলেকট্রনিক জেনারেটেড প্রেসক্রিপশন রেকর্ড।</div>' +
