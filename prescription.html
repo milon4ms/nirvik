@@ -59,9 +59,6 @@
         .field-input:focus { outline: 2px solid #10b981; background: #fff; }
         .char-count { font-size: 10px; color: #94a3b8; font-weight: 400; }
         .char-count.over { color: #e11d48; font-weight: 700; }
-        .chip { display: inline-block; font-size: 10px; font-weight: 700; border-radius: 999px; padding: 2px 8px; margin: 2px 2px 0 0; }
-        .chip-ok { background: #dcfce7; color: #166534; }
-        .chip-missing { background: #ffe4e6; color: #9f1239; }
         .click-group-title { font-size: 11px; font-weight: 800; color: #065f46; margin: 8px 0 4px; }
         .click-chip {
             display: inline-block; text-align: left; font-size: 11px; font-weight: 700; line-height: 1.35;
@@ -96,7 +93,7 @@
                 <h1 class="text-xl font-bold flex items-center gap-2 text-emerald-300">
                     <i class="fas fa-laptop-medical"></i> নির্ভীক হাইব্রিড প্রেসক্রিপশন ডায়েরি
                 </h1>
-                <p class="text-xs text-emerald-100/80 mt-1">AI এর পুরো লেখা একসাথে পেস্ট করুন। তারপর হোমিওপ্যাথিক বা বায়োকেমিক ঔষধে ক্লিক করলেই আজকের তারিখের ঘরে যোগ হবে।</p>
+                <p class="text-xs text-emerald-100/80 mt-1">AI এর পুরো লেখা একসাথে পেস্ট করুন। তারপর ঔষধে ক্লিক করলেই আজকের তারিখের ঘরে যোগ হবে।</p>
             </div>
             <div class="bg-white/10 border border-white/20 rounded-xl p-3 flex items-center gap-3 self-start md:self-auto">
                 <div class="text-center">
@@ -130,11 +127,10 @@
                     <div>
                         <label class="field-label">AI এর পুরো লেখা সব একসাথে পেস্ট করুন <span class="char-count" id="rawCount"></span></label>
                         <textarea id="aiRawText" rows="11" class="field-input" placeholder="লক্ষণের তালিকা, ঔষধের তালিকা, পরামর্শ, সতর্কতা সবসহ পুরো লেখাটা এখানে পেস্ট করুন..."></textarea>
-                        <div id="parseStatus" class="mt-1"></div>
                     </div>
 
                     <div id="clickableBox" data-target="entryText" class="border border-slate-100 rounded-xl p-3 bg-slate-50/60">
-                        <p class="text-[11px] text-slate-400">পেস্ট করলে এখানে ক্লিক করার মতো হোমিওপ্যাথিক ও বায়োকেমিক ঔষধ আসবে।</p>
+                        <p class="text-[11px] text-slate-400">পেস্ট করলে এখানে ক্লিক করার মতো ঔষধ আসবে।</p>
                     </div>
 
                     <div class="today-box">
@@ -147,7 +143,7 @@
                                 <p class="text-[11px] font-bold text-emerald-800 pb-1"><i class="fas fa-hand-pointer"></i> উপরে ক্লিক করলে এখানে যোগ হবে</p>
                             </div>
                         </div>
-                        <textarea id="entryText" rows="4" class="field-input" placeholder="হোমিওপ্যাথিক বা বায়োকেমিক ঔষধে ক্লিক করে যোগ করুন। ইচ্ছা করলে নিজে টাইপ করেও লিখুন।"></textarea>
+                        <textarea id="entryText" rows="4" class="field-input" placeholder="ঔষধে ক্লিক করে যোগ করুন। ইচ্ছা করলে নিজে টাইপ করেও লিখুন।"></textarea>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
@@ -255,7 +251,7 @@
             <button type="button" onclick="addEntry()" class="self-start bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] px-3 py-1.5 rounded-lg mb-3">
                 <i class="fas fa-plus"></i> আরেকটি তারিখের এন্ট্রি যোগ করুন
             </button>
-            <p class="text-[10px] text-emerald-700 mb-3">যে তারিখের ঘরে কার্সার রাখবেন, হোমিওপ্যাথিক বা বায়োকেমিক ঔষধে ক্লিক করলে ঔষধ সেখানেই সিরিয়ালসহ যোগ হবে।</p>
+            <p class="text-[10px] text-emerald-700 mb-3">যে তারিখের ঘরে কার্সার রাখবেন, ঔষধে ক্লিক করলে ঔষধ সেখানেই সিরিয়ালসহ যোগ হবে।</p>
 
             <label class="field-label">সব তথ্য একসাথে (যেভাবে পেস্ট করা হয়েছিল, এডিট করা যাবে)</label>
             <textarea id="modalTextContent" rows="14" class="field-input mb-3" style="display:block;width:100%;min-height:280px;color:#1f2937;background:#ffffff;"></textarea>
@@ -463,13 +459,15 @@
             if (!container) return;
             const cleaned = cleanAiText(text);
             if (!cleaned) {
-                container.innerHTML = '<p class="text-[11px] text-slate-400">পেস্ট করলে এখানে ক্লিক করার মতো হোমিওপ্যাথিক ও বায়োকেমিক ঔষধ আসবে।</p>';
+                container.innerHTML = '<p class="text-[11px] text-slate-400">পেস্ট করলে এখানে ক্লিক করার মতো ঔষধ আসবে।</p>';
                 clickItemsStore[containerId] = [];
                 return;
             }
             const sections = findSections(cleaned).sections;
             const homeoItems = medicineItemsFromSections(sections, ['homeoList', 'mainMedicine', 'supportiveMedicine', 'alternativeMedicine']);
             const bioItems = medicineItemsFromSections(sections, ['biochemic']);
+            const comboItems = medicineItemsFromSections(sections, ['biocombo']);
+            const expertNames = nameItemsFromSections(sections, ['expert']);
 
             const items = [];
             function chip(label, addText, cssClass) {
@@ -487,9 +485,13 @@
                 chip(item.name + (item.mark ? ' [মার্ক: ' + item.mark + ']' : ''), item.addText, '')).join(''));
             html += group('বায়োকেমিক ঔষধ', bioItems.map(item =>
                 chip(item.name + (item.mark ? ' [মার্ক: ' + item.mark + ']' : ''), item.addText, '')).join(''));
+            html += group('বায়োকম্বিনেশন', comboItems.map(item =>
+                chip(item.name + (item.mark ? ' [মার্ক: ' + item.mark + ']' : ''), item.addText, '')).join(''));
+            html += group('বিশেষজ্ঞ চিকিৎসকদের নির্বাচিত ঔষধ', expertNames.map(name =>
+                chip(name, name, '')).join(''));
 
             if (!items.length) {
-                html += '<p class="text-[11px] text-slate-400 mt-1">ক্লিক করার মতো হোমিওপ্যাথিক বা বায়োকেমিক ঔষধ পাওয়া যায়নি। শিরোনামগুলো ঠিক আছে কিনা দেখুন, অথবা আজকের ঘরে নিজে টাইপ করুন।</p>';
+                html += '<p class="text-[11px] text-slate-400 mt-1">ক্লিক করার মতো ঔষধ পাওয়া যায়নি। আজকের ঘরে নিজে টাইপ করুন।</p>';
             }
             container.innerHTML = html;
             clickItemsStore[containerId] = items;
@@ -585,7 +587,6 @@
             const raw = $('#aiRawText').val();
             updateRawCounter();
             if (!raw || raw.trim().length < 20) {
-                $('#parseStatus').html('');
                 renderClickable('clickableBox', '');
                 return;
             }
@@ -603,12 +604,6 @@
             if (!$('#serialNo').val()) applySuggestedSerial();
 
 
-            let chips = '';
-            SECTIONS.filter(def => def.expected).forEach(def => {
-                const ok = sectionResult.foundKeys.indexOf(def.key) !== -1;
-                chips += '<span class="chip ' + (ok ? 'chip-ok' : 'chip-missing') + '">' + def.num + '. ' + escapeHtml(def.title) + (ok ? ' ✓' : ' ✗') + '</span>';
-            });
-            $('#parseStatus').html(chips);
             renderClickable('clickableBox', cleaned);
             updateRawCounter();
         }
@@ -633,7 +628,7 @@
                 if (!text || !text.trim()) { alert('ক্লিপবোর্ডে কোনো লেখা পাওয়া যায়নি।'); return; }
                 $('#aiRawText').val(text);
                 processRawText();
-                alert('✅ পেস্ট হয়েছে। এখন হোমিওপ্যাথিক বা বায়োকেমিক ঔষধে ক্লিক করে আজকের ঘরে যোগ করুন।');
+                alert('✅ পেস্ট হয়েছে। এখন ঔষধে ক্লিক করে আজকের ঘরে যোগ করুন।');
             } catch (err) {
                 alert('📋 উপরের বক্সে ক্লিক করে Ctrl+V (বা মোবাইলে পেস্ট) করুন। বাকিটা নিজে নিজে হবে।');
                 $('#aiRawText').focus();
@@ -648,7 +643,6 @@
 
         function clearFormFields() {
             $('#prescriptionForm')[0].reset();
-            $('#parseStatus').html('');
             renderClickable('clickableBox', '');
             $('#prescriptionDate').val(todayBengali());
             $('#entryDate').val(todayBengali());
@@ -944,7 +938,7 @@
                         (isToday ? '<span class="text-[10px] font-bold text-emerald-700">আজকের এন্ট্রি</span>' : '') +
                         '<button type="button" onclick="removeEntry(' + index + ')" class="text-rose-500 text-[11px] font-bold px-2 ml-auto"><i class="fas fa-trash-alt"></i> মুছুন</button>' +
                     '</div>' +
-                    '<textarea id="entryText-' + index + '" rows="3" class="field-input entry-text" data-index="' + index + '" placeholder="হোমিওপ্যাথিক বা বায়োকেমিক ঔষধে ক্লিক করে যোগ করুন। ইচ্ছা করলে নিজে টাইপ করেও লিখুন।">' + escapeHtml(entry.text) + '</textarea>' +
+                    '<textarea id="entryText-' + index + '" rows="3" class="field-input entry-text" data-index="' + index + '" placeholder="ঔষধে ক্লিক করে যোগ করুন। ইচ্ছা করলে নিজে টাইপ করেও লিখুন।">' + escapeHtml(entry.text) + '</textarea>' +
                 '</div>';
             }).join(''));
 
@@ -1105,8 +1099,8 @@
 
 
                 '<div style="margin-top:28px;font-size:12px;font-weight:700;color:#1f2937;line-height:2.4;">' +
-                    '<div>পরবর্তী সাক্ষাৎ- <span style="display:inline-block;width:220px;border-bottom:1px dotted #6b7280;">&nbsp;</span></div>' +
-                    '<div>খাবারে বিধিনিষেধ- <span style="display:inline-block;width:420px;border-bottom:1px dotted #6b7280;">&nbsp;</span></div>' +
+                    '<div>পরবর্তী সাক্ষাত- <span style="display:inline-block;width:220px;border-bottom:1px dotted #6b7280;">&nbsp;</span></div>' +
+                    '<div>খাবারে বিধিনিষেদ- <span style="display:inline-block;width:420px;border-bottom:1px dotted #6b7280;">&nbsp;</span></div>' +
                 '</div>' +
 
                 '<div class="border-t border-slate-200 pt-3 mt-6 flex justify-between items-center text-[10px] text-slate-400">' +
