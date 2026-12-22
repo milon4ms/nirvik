@@ -4,31 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>স্মার্ট প্রেসক্রিপশন - নির্ভীক হোমিও</title>
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
-    
+
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    
+
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
     <script src="assets/js/firebase-config.js"></script>
 
     <script>
-        const style = document.createElement('style');
-        style.innerHTML = 'body { display: none !important; }';
-        document.head.appendChild(style);
+        const authStyle = document.createElement('style');
+        authStyle.innerHTML = 'body { display: none !important; }';
+        document.head.appendChild(authStyle);
 
         let currentUserId = null;
-        let currentUserRole = "general"; 
-        let currentUserName = "হোমিওপ্যাথিক চিকিৎসক"; 
+        let currentUserRole = "general";
         let nextSuggestedSerial = "১";
-        
-        let userDailyLimit = 5; 
+        let userDailyLimit = 5;
         let todaySavedCount = 0;
-        let allPrescriptions = []; 
+        let allPrescriptions = [];
+        let pendingFollowUps = [];
+
+        const PRESCRIPTION_LIMIT = 4500;
+        const DOCTOR_LIMIT = 6000;
 
         let currentDoctorHeader = {
             name: "হোমিওপ্যাথিক চিকিৎসক",
@@ -46,81 +48,36 @@
                 window.location.href = "login.html";
             } else {
                 currentUserId = user.uid;
-                if (style.parentNode) style.remove();
+                if (authStyle.parentNode) authStyle.remove();
                 fetchUserLimitAndUsage(user.uid);
             }
         });
     </script>
     <style>
-        body { 
-            font-family: 'SolaimanLipi', system-ui, sans-serif; 
-            background: #f8fafc; 
+        body {
+            font-family: 'SolaimanLipi', system-ui, sans-serif;
+            background: #f8fafc;
             min-height: 100vh;
             color: #0f172a;
         }
-        #header-placeholder {
-            background-color: #0f172a !important;
-            display: block;
-            width: 100%;
+        #header-placeholder { background-color: #0f172a !important; display: block; width: 100%; }
+        .field-label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 2px; }
+        .field-input {
+            width: 100%; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+            padding: 6px 10px; font-size: 12px; font-family: 'SolaimanLipi', system-ui, sans-serif;
         }
-        .section-title {
-            color: #065f46;
-            font-weight: 700;
-            font-size: 12px;
-            border-bottom: 1px solid #e5e7eb;
-            padding-bottom: 4px;
-            margin-bottom: 6px;
-            margin-top: 8px;
+        .field-input:focus { outline: 2px solid #10b981; background: #fff; }
+        .char-count { font-size: 10px; color: #94a3b8; font-weight: 400; }
+        .char-count.over { color: #e11d48; font-weight: 700; }
+        .chip {
+            display: inline-block; font-size: 10px; font-weight: 700; border-radius: 999px;
+            padding: 2px 8px; margin: 2px 2px 0 0;
         }
-        .section-content {
-            font-size: 11px;
-            color: #1f2937;
-            line-height: 1.6;
-            padding-left: 4px;
-        }
-        @media print {
-            .no-print { display: none !important; }
-            .prescription-col-left { 
-                border-right: 1px solid #e5e7eb !important;
-                padding-right: 16px !important;
-            }
-        }
-        .edit-input {
-            background: #f0fdf4;
-            border: 1px solid #86efac;
-            border-radius: 4px;
-            padding: 2px 6px;
-            font-size: 11px;
-            width: 100%;
-            font-family: 'SolaimanLipi', system-ui, sans-serif;
-        }
-        .edit-input:focus {
-            outline: 2px solid #22c55e;
-            background: white;
-        }
-        .editing-row {
-            background: #f0fdf4 !important;
-        }
-        .prescription-textarea {
-            font-size: 14px !important;
-            min-height: 200px;
-        }
+        .chip-ok { background: #dcfce7; color: #166534; }
+        .chip-missing { background: #ffe4e6; color: #9f1239; }
         @media (max-width: 640px) {
-            input, textarea, button {
-                font-size: 16px !important;
-            }
-        }
-        /* ডান কলামে নতুন সেকশনের জন্য স্টাইল */
-        .new-medicine-section {
-            background: #f0fdf4;
-            border-left: 3px solid #22c55e;
-            padding-left: 8px;
-            margin-top: 8px;
-            border-radius: 4px;
-        }
-        .new-medicine-section .section-title {
-            color: #166534;
-            border-bottom-color: #86efac;
+            input, textarea, button { font-size: 16px !important; }
+            .hide-mobile { display: none; }
         }
     </style>
 </head>
@@ -132,11 +89,11 @@
         <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-gradient-to-r from-emerald-800 to-teal-900 p-6 rounded-2xl text-white shadow-sm">
             <div>
                 <h1 class="text-xl font-bold flex items-center gap-2 text-emerald-300">
-                    <i class="fas fa-laptop-medical"></i> নির্ভীক হাইব্রিড প্রেসক্রিপশন ডায়েরি
+                    <i class="fas fa-laptop-medical"></i> নির্ভীক হাইব্রিড প্রেসক্রিপশন ডায়েরি
                 </h1>
-                <p class="text-xs text-emerald-100/80 mt-1">নিরাপদ এআই প্রেসক্রিপশন ক্লাউড ব্যাকআপ। প্রতিটি পেস্টে প্রথম ২৩০০ ক্যারেক্টার সংরক্ষিত হবে।</p>
+                <p class="text-xs text-emerald-100/80 mt-1">AI এর পুরো লেখা একবার পেস্ট করুন। প্রেসক্রিপশন ও চিকিৎসকের জ্ঞাতার্থে অংশ নিজে নিজে আলাদা হয়ে যাবে।</p>
             </div>
-            
+
             <div class="bg-white/10 border border-white/20 rounded-xl p-3 flex items-center gap-3 self-start md:self-auto">
                 <div class="text-center">
                     <p class="text-[10px] text-emerald-200 font-bold uppercase tracking-wider">আজকের কোটা ব্যবহার</p>
@@ -159,51 +116,67 @@
                         <button type="button" onclick="clearFormFields()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs px-3 py-1 rounded-lg border border-rose-200 transition flex items-center gap-1">
                             <i class="fas fa-eraser"></i> Clear
                         </button>
-                        <button type="button" onclick="handlePaste()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs px-3 py-1 rounded-lg border border-emerald-200 transition flex items-center gap-1">
+                        <button type="button" onclick="handlePasteButton()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs px-3 py-1 rounded-lg border border-emerald-200 transition flex items-center gap-1">
                             <i class="fas fa-paste"></i> Paste
                         </button>
                     </div>
                 </div>
-                
+
                 <form id="prescriptionForm" class="space-y-3">
+                    <div>
+                        <label class="field-label">AI এর পুরো লেখা এখানে পেস্ট করুন</label>
+                        <textarea id="aiRawText" rows="7" class="field-input" placeholder="প্রেসক্রিপশন ও চিকিৎসকের জ্ঞাতার্থে অংশসহ পুরো লেখাটা এখানে পেস্ট করুন..."></textarea>
+                        <div id="parseStatus" class="mt-1"></div>
+                    </div>
+
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-0.5 flex justify-between items-center">
-                                <span>সিরিয়াল নং</span>
+                            <label class="field-label" style="display:flex;justify-content:space-between;">
+                                <span>সিরিয়াল নং</span>
                                 <button type="button" onclick="applySuggestedSerial()" class="text-[9px] text-emerald-600 hover:underline" id="serialSuggestor">অফার: ১</button>
                             </label>
-                            <input type="text" id="serialNo" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-emerald-500 focus:bg-white transition" placeholder="উদা: ২৫/০৬-এ">
+                            <input type="text" id="serialNo" class="field-input" placeholder="উদা: ২৫">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">তারিখ</label>
-                            <input type="text" id="prescriptionDate" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-emerald-500 focus:bg-white transition" placeholder="উদা: ৩০ জুন, ২০২৬">
+                            <label class="field-label">তারিখ</label>
+                            <input type="text" id="prescriptionDate" class="field-input" placeholder="উদা: ৩০ জুন, ২০২৬">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-0.5">রোগীর নাম</label>
-                        <input type="text" id="patientName" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-emerald-500 focus:bg-white transition" placeholder="উদা: মিলন">
+                        <label class="field-label">রোগীর নাম</label>
+                        <input type="text" id="patientName" class="field-input" placeholder="উদা: মিলন">
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-0.5">রোগীর ঠিকানা</label>
-                        <input type="text" id="patientAddress" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-emerald-500 focus:bg-white transition" placeholder="উদা: কুড়িগ্রাম">
+                        <label class="field-label">রোগীর ঠিকানা</label>
+                        <input type="text" id="patientAddress" class="field-input" placeholder="উদা: কুড়িগ্রাম">
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">বয়স</label>
-                            <input type="text" id="patientAge" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-emerald-500 focus:bg-white transition" placeholder="উদা: ৩৫ বছর">
+                            <label class="field-label">বয়স</label>
+                            <input type="text" id="patientAge" class="field-input" placeholder="উদা: ৩৫ বছর">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">মোবাইল নম্বর</label>
-                            <input type="text" id="patientPhone" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-emerald-500 focus:bg-white transition" placeholder="উদা: 017XXXXXXXX">
+                            <label class="field-label">মোবাইল নম্বর</label>
+                            <input type="text" id="patientPhone" class="field-input" placeholder="উদা: 017XXXXXXXX">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-600 mb-1">প্রেসক্রিপশন বিবরণ <span class="text-rose-500 font-normal">(সর্বোচ্চ ২৩০০ ক্যারেক্টার)</span></label>
-                        <textarea id="prescriptionText" maxlength="2300" rows="12" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-emerald-500 focus:bg-white font-mono transition placeholder:text-slate-400 prescription-textarea" placeholder="এখানে লেখা পেস্ট বা টাইপ করুন..."></textarea>
+                        <label class="field-label">প্রধান ঔষধ (খোঁজার জন্য)</label>
+                        <input type="text" id="mainMedicine" class="field-input" placeholder="পেস্ট করলে নিজে বসবে">
+                    </div>
+
+                    <div>
+                        <label class="field-label">প্রেসক্রিপশন <span class="char-count" id="prescriptionCount"></span></label>
+                        <textarea id="prescriptionText" rows="10" class="field-input" placeholder="পেস্ট করলে প্রেসক্রিপশন অংশ এখানে আসবে..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="field-label">চিকিৎসকের জ্ঞাতার্থে <span class="char-count" id="doctorCount"></span></label>
+                        <textarea id="doctorText" rows="6" class="field-input" placeholder="পেস্ট করলে জ্ঞাতার্থে অংশ এখানে আসবে। এটি প্রিন্ট হবে না।"></textarea>
                     </div>
 
                     <button type="submit" id="btnSubmitPrescription" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 rounded-lg shadow transition flex items-center justify-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed">
@@ -217,12 +190,11 @@
                     <h2 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
                         <i class="fas fa-list-ol text-emerald-500"></i> আপনার ব্যক্তিগত ডাটা তালিকা
                     </h2>
-                    
                     <div class="relative w-full sm:w-64">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
                             <i class="fas fa-search text-[11px]"></i>
                         </span>
-                        <input type="text" id="txtSearch" onkeyup="filterPrescriptions()" class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-emerald-500 focus:bg-white transition" placeholder="সিরিয়াল, নাম, ফোন বা যেকোনো শব্দ খুঁজুন...">
+                        <input type="text" id="txtSearch" onkeyup="filterPrescriptions()" class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 text-xs rounded-xl focus:outline-emerald-500 focus:bg-white transition" placeholder="সিরিয়াল, নাম, ফোন, ঔষধ বা যেকোনো শব্দ খুঁজুন...">
                     </div>
                 </div>
 
@@ -230,17 +202,16 @@
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
                             <tr class="bg-slate-50 text-slate-700 uppercase font-bold border-b border-slate-200">
-                                <th class="p-3">সিরিয়াল</th>
-                                <th class="p-3">তারিখ</th>
+                                <th class="p-3">সিরিয়াল</th>
+                                <th class="p-3 hide-mobile">তারিখ</th>
                                 <th class="p-3">রোগীর নাম</th>
-                                <th class="p-3">মোবাইল নম্বর</th>
+                                <th class="p-3 hide-mobile">প্রধান ঔষধ</th>
+                                <th class="p-3 hide-mobile">মোবাইল</th>
                                 <th class="p-3 text-center">অ্যাকশন</th>
                             </tr>
                         </thead>
                         <tbody id="prescriptionTableBody" class="text-slate-600 divide-y divide-slate-100">
-                            <tr>
-                                <td colspan="5" class="p-6 text-center text-slate-400">লোড হচ্ছে...</td>
-                            </tr>
+                            <tr><td colspan="6" class="p-6 text-center text-slate-400">লোড হচ্ছে...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -248,65 +219,72 @@
         </div>
     </div>
 
+    <!-- ওপেন / এডিট মোডাল -->
     <div id="textModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-xl flex flex-col max-h-[90vh]">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-xl flex flex-col max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b pb-2 mb-3">
                 <div>
                     <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1">
-                        <i class="fas fa-file-invoice text-emerald-500"></i> 👑 প্রেসক্রিপশন রেকর্ড এডিটর
+                        <i class="fas fa-file-invoice text-emerald-500"></i> প্রেসক্রিপশন রেকর্ড
                     </h3>
                     <p class="text-[10px] text-slate-400" id="modalPatientSubtitle"></p>
                 </div>
-                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-sm">
-                    <i class="fas fa-times"></i>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-sm"><i class="fas fa-times"></i></button>
+            </div>
+
+            <input type="hidden" id="editDocId">
+
+            <label class="field-label">প্রধান ঔষধ</label>
+            <input type="text" id="modalMedicine" class="field-input mb-3">
+
+            <label class="field-label">প্রেসক্রিপশন</label>
+            <textarea id="modalTextContent" rows="10" class="field-input mb-3"></textarea>
+
+            <label class="field-label">চিকিৎসকের জ্ঞাতার্থে (প্রিন্ট হবে না)</label>
+            <textarea id="modalDoctorContent" rows="7" class="field-input mb-3"></textarea>
+
+            <div class="border border-emerald-100 bg-emerald-50/50 rounded-xl p-3 mb-3">
+                <p class="text-[11px] font-bold text-emerald-800 mb-2"><i class="fas fa-clock"></i> ফলোআপ: নতুন তারিখে নতুন ঔষধ</p>
+                <div id="followUpList" class="space-y-2 mb-3"></div>
+                <div class="grid grid-cols-3 gap-2 mb-2">
+                    <input type="text" id="newFollowUpDate" class="field-input" placeholder="তারিখ">
+                    <input type="text" id="newFollowUpText" class="field-input col-span-2" placeholder="নতুন ঔষধ ও মাত্রা লিখুন">
+                </div>
+                <button type="button" onclick="addFollowUp()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] px-3 py-1.5 rounded-lg">
+                    <i class="fas fa-plus"></i> ফলোআপ যোগ করুন
                 </button>
             </div>
-            
-            <input type="hidden" id="editDocId">
-            <div class="text-[11px] font-bold text-slate-600 mb-1 flex justify-between items-center">
-                <span>সম্পূর্ণ প্রেসক্রিপশন স্ক্রিপ্ট (সর্বোচ্চ ২৩০০ ক্যারেক্টার):</span>
-                <button onclick="appendAutoTimestamp()" class="bg-amber-50 hover:bg-amber-100 text-amber-700 text-[10px] px-2 py-0.5 rounded border border-amber-200 font-sans"><i class="fas fa-clock"></i> নতুন ঔষধ লেখার তারিখ যোগ করুন</button>
-            </div>
-            <textarea id="modalTextContent" maxlength="2300" class="w-full bg-slate-50 border p-3 rounded-lg text-xs text-slate-700 font-mono whitespace-pre-wrap flex-1 focus:bg-white focus:outline-emerald-500" rows="14"></textarea>
-            
-            <div class="mt-4 flex justify-end gap-2">
+
+            <div class="flex justify-end gap-2">
                 <button onclick="closeModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs px-4 py-2 rounded-lg transition">বন্ধ করুন</button>
-                <button onclick="saveUpdatedPrescription()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2 rounded-lg transition flex items-center gap-1"><i class="fas fa-save"></i> আপডেট ও ঔষধ সেভ করুন</button>
+                <button onclick="saveUpdatedPrescription()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2 rounded-lg transition flex items-center gap-1"><i class="fas fa-save"></i> আপডেট সেভ করুন</button>
             </div>
         </div>
     </div>
 
+    <!-- তালিকা এডিট মোডাল -->
     <div id="editTableModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
             <div class="flex items-center justify-between border-b pb-2 mb-3">
                 <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1">
                     <i class="fas fa-edit text-emerald-500"></i> রেকর্ড এডিট করুন
                 </h3>
-                <button onclick="closeEditTableModal()" class="text-slate-400 hover:text-slate-600 text-sm">
-                    <i class="fas fa-times"></i>
-                </button>
+                <button onclick="closeEditTableModal()" class="text-slate-400 hover:text-slate-600 text-sm"><i class="fas fa-times"></i></button>
             </div>
-            
+
             <input type="hidden" id="editTableDocId">
             <div class="space-y-3">
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-0.5">সিরিয়াল নং</label>
-                    <input type="text" id="editTableSerial" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-emerald-500 focus:bg-white transition">
+                <div><label class="field-label">সিরিয়াল নং</label><input type="text" id="editTableSerial" class="field-input"></div>
+                <div><label class="field-label">তারিখ</label><input type="text" id="editTableDate" class="field-input"></div>
+                <div><label class="field-label">রোগীর নাম</label><input type="text" id="editTableName" class="field-input"></div>
+                <div><label class="field-label">ঠিকানা</label><input type="text" id="editTableAddress" class="field-input"></div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div><label class="field-label">বয়স</label><input type="text" id="editTableAge" class="field-input"></div>
+                    <div><label class="field-label">মোবাইল নম্বর</label><input type="text" id="editTablePhone" class="field-input"></div>
                 </div>
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-0.5">তারিখ</label>
-                    <input type="text" id="editTableDate" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-emerald-500 focus:bg-white transition">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-0.5">রোগীর নাম</label>
-                    <input type="text" id="editTableName" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-emerald-500 focus:bg-white transition">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-600 mb-0.5">মোবাইল নম্বর</label>
-                    <input type="text" id="editTablePhone" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-xs focus:outline-emerald-500 focus:bg-white transition">
-                </div>
+                <div><label class="field-label">প্রধান ঔষধ</label><input type="text" id="editTableMedicine" class="field-input"></div>
             </div>
-            
+
             <div class="mt-4 flex justify-end gap-2">
                 <button onclick="closeEditTableModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs px-4 py-2 rounded-lg transition">বন্ধ করুন</button>
                 <button onclick="saveTableEdit()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2 rounded-lg transition flex items-center gap-1">
@@ -322,730 +300,660 @@
         $(function() {
             $('#header-placeholder').load('assets/header.html');
             $('#footer-placeholder').load('assets/footer.html');
+            $('#prescriptionDate').val(todayBengali());
+            updateCounters();
         });
 
-        // ================ অটোমেটিক পেস্ট ডিটেকশন ================
-        $('#prescriptionText').on('paste', function(e) {
-            setTimeout(function() {
-                const text = $('#prescriptionText').val();
-                if (text && text.length > 10) {
-                    autoParseAndFill(text);
+        // ================= ছোট সাহায্যকারী ফাংশন =================
+        function escapeHtml(text) {
+            return String(text == null ? '' : text)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function bnToEnDigits(text) {
+            return String(text || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+        }
+        function enToBnDigits(text) {
+            return String(text).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+        }
+        function todayBengali() {
+            const months = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+            const d = new Date();
+            return enToBnDigits(d.getDate()) + ' ' + months[d.getMonth()] + ', ' + enToBnDigits(d.getFullYear());
+        }
+        function todayShort() {
+            const d = new Date();
+            return enToBnDigits(d.getDate()) + '/' + enToBnDigits(d.getMonth() + 1) + '/' + enToBnDigits(d.getFullYear());
+        }
+
+        // ================= অংশের শিরোনাম (বানানের ভিন্নতা সহ) =================
+        const PRESCRIPTION_SECTIONS = [
+            { key: 'mainMedicine', num: '১', title: 'প্রধান হোমিওপ্যাথিক ঔষধ', pattern: 'প্রধান\\s*হোমিওপ্যাথিক\\s*ঔষধ' },
+            { key: 'supportiveMedicine', num: '২', title: 'সহায়ক ঔষধ', pattern: 'সহা[য়য়]ক\\s*ঔষধ' },
+            { key: 'biochemical', num: '৩', title: 'বায়োকেমিক', pattern: 'বা[য়য়]োকেমিক' },
+            { key: 'advice', num: '৪', title: 'পরামর্শ', pattern: 'পরামর্শ' },
+            { key: 'symptoms', num: '৫', title: 'রোগ লক্ষণসমূহ', pattern: 'রোগ\\s*লক্ষণ\\s*সম[ূু]হ|রোগ\\s*লক্ষণ' },
+            { key: 'diseaseName', num: '৬', title: 'রোগের সম্ভাব্য নাম', pattern: 'রোগের\\s*সম্ভ[াব্যাব]+\\s*নাম|রোগের\\s*নাম' },
+            { key: 'alternativeMedicine', num: '৭', title: 'বিকল্প ঔষধসমূহের তালিকা', pattern: 'বিকল্প\\s*ঔষধ\\s*সম[ূু]হের\\s*তালিকা|বিকল্প\\s*ঔষধ' }
+        ];
+        const DOCTOR_SECTIONS = [
+            { key: 'keynotes', num: '৮', title: 'নির্বাচিত ঔষধের মূল লক্ষণ', pattern: 'নির্বাচিত\\s*ঔষধের\\s*মূল\\s*লক্ষণ|বিজ্ঞ\\s*চিকিৎসকদের\\s*পছন্দের\\s*ঔষধ|ঔষধের\\s*সংক্ষিপ্ত\\s*লক্ষণ' },
+            { key: 'allopathic', num: '৯', title: 'এলোপ্যাথিক ঔষধ', pattern: 'এলোপ্যাথিক\\s*ঔষধ' },
+            { key: 'unani', num: '১০', title: 'ইউনানি ও আয়ুর্বেদ ঔষধ', pattern: 'ইউনানি[^\\n]*ঔষধ' },
+            { key: 'rubrics', num: '১১', title: 'সম্ভাব্য রেপার্টরি রুব্রিক', pattern: 'সম্ভাব্য\\s*রেপার্টরি\\s*রুব্রিক|রেপার্টরি\\s*রুব্রিক\\s*তালিকা' },
+            { key: 'warning', num: '১২', title: 'সতর্কতা', pattern: 'সতর্কতা' },
+            { key: 'pathology', num: '১৩', title: 'প্যাথলজি পরীক্ষা', pattern: 'প্যাথলজি\\s*পরীক্ষা' }
+        ];
+
+        function cleanAiText(text) {
+            return String(text || '')
+                .replace(/```[a-zA-Z]*/g, '')
+                .replace(/\*\*/g, '')
+                .replace(/য\u09bc/g, 'য়')
+                .replace(/ড\u09bc/g, 'ড়')
+                .replace(/ঢ\u09bc/g, 'ঢ়')
+                .replace(/\r\n/g, '\n')
+                .trim();
+        }
+
+        // শিরোনামের অবস্থান ধরে অংশ ভাগ করা (ক্রম বদলালেও চলবে)
+        function findSections(text, defs) {
+            const found = [];
+            defs.forEach(def => {
+                const regex = new RegExp('^[ \\t>*#\\-]*(?:[০-৯0-9]+\\s*[.)]\\s*)?(?:' + def.pattern + ')[ \\t]*[:ঃ]?[ \\t]*(.*)$', 'm');
+                const match = text.match(regex);
+                if (match) {
+                    found.push({
+                        key: def.key,
+                        index: match.index,
+                        contentStart: match.index + match[0].length,
+                        inline: (match[1] || '').trim()
+                    });
                 }
-            }, 100);
-        });
+            });
+            found.sort((a, b) => a.index - b.index);
 
-        $('#prescriptionText').on('input', function() {
-            const text = $(this).val();
-            if (text && text.length > 30) {
-                const hasHeaders = /রোগীর নাম|ঠিকানা|বয়স|ফোন|মোবাইল|তারিখ|সিরিয়াল/.test(text);
-                if (hasHeaders) {
-                    autoParseAndFill(text);
+            const sections = {};
+            found.forEach((item, i) => {
+                const end = (i + 1 < found.length) ? found[i + 1].index : text.length;
+                let content = text.slice(item.contentStart, end).trim();
+                if (item.inline) content = item.inline + (content ? '\n' + content : '');
+                sections[item.key] = content;
+            });
+            return { sections: sections, foundKeys: found.map(f => f.key), firstIndex: found.length ? found[0].index : -1 };
+        }
+
+        // রোগীর তথ্য: শুধু প্রথম অংশের আগের লাইনগুলো থেকে
+        function extractPatientInfo(text, firstSectionIndex) {
+            const head = firstSectionIndex > 0 ? text.slice(0, firstSectionIndex) : text.split('\n').slice(0, 12).join('\n');
+            const fields = [
+                { key: 'name', pattern: /রোগীর\s*নাম\s*[:ঃ]\s*([^\n]+)/ },
+                { key: 'address', pattern: /ঠিকানা\s*[:ঃ]\s*([^\n]+)/ },
+                { key: 'age', pattern: /(?:বয়স|বয়েস|Age)\s*[:ঃ]\s*([^\n]+)/i },
+                { key: 'phone', pattern: /(?:ফোন\s*নম্বর|মোবাইল(?:\s*নম্বর)?|Phone)\s*[:ঃ]\s*([^\n]+)/i }
+            ];
+            const result = {};
+            fields.forEach(field => {
+                const match = head.match(field.pattern);
+                if (match) {
+                    let value = match[1].trim();
+                    value = value.split(/(?:রোগীর\s*নাম|ঠিকানা|বয়স|বয়েস|ফোন\s*নম্বর|মোবাইল|তারিখ|Age|Phone)\s*[:ঃ]/)[0].trim();
+                    value = value.replace(/^[*\-#\s]+|[*\-#\s]+$/g, '').trim();
+                    if (value && !/^(উল্লেখ নেই|জানা নেই|নেই|-+)$/.test(value)) result[field.key] = value;
+                }
+            });
+            if (result.phone) {
+                const phoneMatch = result.phone.match(/[০-৯0-9][০-৯0-9\s\-]{5,}[০-৯0-9]/);
+                if (phoneMatch) result.phone = phoneMatch[0].trim();
+            }
+            return result;
+        }
+
+        // পুরো AI লেখা থেকে প্রেসক্রিপশন ও জ্ঞাতার্থে অংশ আলাদা করা
+        function splitAiText(rawText) {
+            let text = cleanAiText(rawText);
+            let prescription = '';
+            let doctor = '';
+
+            const doctorMarker = text.match(/={2,}\s*চিকিৎসকের\s*জ্ঞাতার্থে\s*শুরু\s*={2,}/);
+            const prescriptionMarker = text.match(/={2,}\s*প্রেসক্রিপশন\s*শুরু\s*={2,}/);
+
+            if (doctorMarker) {
+                doctor = text.slice(doctorMarker.index + doctorMarker[0].length);
+                prescription = text.slice(0, doctorMarker.index);
+            } else {
+                // চিহ্ন না থাকলে ৮ নম্বর অংশ থেকে ভাগ করা
+                const doctorStart = findSections(text, DOCTOR_SECTIONS);
+                if (doctorStart.firstIndex > 0) {
+                    prescription = text.slice(0, doctorStart.firstIndex);
+                    doctor = text.slice(doctorStart.firstIndex);
+                    doctor = doctor.replace(/^[^\n]*চিকিৎসকের\s*জ্ঞাতার্থে[^\n]*\n?/, '');
+                } else {
+                    prescription = text;
                 }
             }
+
+            if (prescriptionMarker && prescription.indexOf(prescriptionMarker[0]) !== -1) {
+                prescription = prescription.slice(prescription.indexOf(prescriptionMarker[0]) + prescriptionMarker[0].length);
+            }
+
+            prescription = prescription
+                .replace(/={2,}\s*প্রেসক্রিপশন\s*শেষ\s*={2,}/g, '')
+                .replace(/^[^\n]*প্রেসক্রিপশন\s*শুরু[^\n]*\n?/, '')
+                .trim();
+            doctor = doctor
+                .replace(/={2,}\s*চিকিৎসকের\s*জ্ঞাতার্থে\s*শেষ\s*={2,}/g, '')
+                .trim();
+
+            // চিহ্ন ছাড়া ভূমিকা থাকলে রোগীর নাম বা ১ নম্বর অংশ থেকে শুরু করা
+            if (!prescriptionMarker) {
+                const startMatch = prescription.match(/(রোগীর\s*নাম\s*[:ঃ]|^[ \t]*[১1]\s*[.)]\s*প্রধান)/m);
+                if (startMatch && startMatch.index > 0) prescription = prescription.slice(startMatch.index).trim();
+            }
+
+            return { prescription: prescription, doctor: doctor };
+        }
+
+        function extractMedicineName(prescriptionText) {
+            const result = findSections(prescriptionText, PRESCRIPTION_SECTIONS);
+            const main = result.sections.mainMedicine || '';
+            if (!main) return '';
+            const firstLine = main.split('\n').map(l => l.trim()).filter(Boolean)[0] || '';
+            return firstLine.replace(/^[-•*\d০-৯.)\s]+/, '').slice(0, 80).trim();
+        }
+
+        // ================= পেস্ট প্রসেস (সব পথে একই নিয়ম) =================
+        function processRawText() {
+            const raw = $('#aiRawText').val();
+            if (!raw || raw.trim().length < 20) { $('#parseStatus').html(''); return; }
+
+            const parts = splitAiText(raw);
+            const sectionResult = findSections(parts.prescription, PRESCRIPTION_SECTIONS);
+            const patient = extractPatientInfo(parts.prescription, sectionResult.firstIndex);
+
+            // রোগীর তথ্যের লাইনগুলো প্রেসক্রিপশন লেখা থেকে সরিয়ে শুধু ১ নম্বর অংশ থেকে রাখা
+            let prescriptionBody = parts.prescription;
+            if (sectionResult.firstIndex > 0) prescriptionBody = parts.prescription.slice(sectionResult.firstIndex).trim();
+
+            $('#prescriptionText').val(prescriptionBody);
+            $('#doctorText').val(parts.doctor);
+
+            if (patient.name) $('#patientName').val(patient.name);
+            if (patient.address) $('#patientAddress').val(patient.address);
+            if (patient.age) $('#patientAge').val(patient.age);
+            if (patient.phone) $('#patientPhone').val(patient.phone);
+            if (!$('#prescriptionDate').val()) $('#prescriptionDate').val(todayBengali());
+            if (!$('#serialNo').val()) applySuggestedSerial();
+
+            const medicine = extractMedicineName(prescriptionBody);
+            if (medicine) $('#mainMedicine').val(medicine);
+
+            // কোন অংশ পাওয়া গেল, কোনটা গেল না
+            let chips = '';
+            PRESCRIPTION_SECTIONS.forEach(def => {
+                const ok = sectionResult.foundKeys.indexOf(def.key) !== -1;
+                chips += '<span class="chip ' + (ok ? 'chip-ok' : 'chip-missing') + '">' + def.num + '. ' + escapeHtml(def.title) + (ok ? ' ✓' : ' ✗') + '</span>';
+            });
+            chips += '<span class="chip ' + (parts.doctor ? 'chip-ok' : 'chip-missing') + '">চিকিৎসকের জ্ঞাতার্থে' + (parts.doctor ? ' ✓' : ' ✗') + '</span>';
+            $('#parseStatus').html(chips);
+            updateCounters();
+        }
+
+        let processTimer = null;
+        $('#aiRawText').on('paste input', function() {
+            clearTimeout(processTimer);
+            processTimer = setTimeout(processRawText, 350);
         });
 
-        function autoParseAndFill(text) {
+        async function handlePasteButton() {
             try {
-                const extracted = parsePrescriptionText(text);
-                
-                if(extracted.serial && !$('#serialNo').val()) {
-                    $('#serialNo').val(extracted.serial);
-                }
-                if(extracted.date && !$('#prescriptionDate').val()) {
-                    $('#prescriptionDate').val(extracted.date);
-                }
-                if(extracted.name && !$('#patientName').val()) {
-                    $('#patientName').val(extracted.name);
-                }
-                if(extracted.address && !$('#patientAddress').val()) {
-                    $('#patientAddress').val(extracted.address);
-                }
-                if(extracted.phone && !$('#patientPhone').val()) {
-                    $('#patientPhone').val(extracted.phone);
-                }
-                if(extracted.age && !$('#patientAge').val()) {
-                    $('#patientAge').val(extracted.age);
-                }
-            } catch(e) {}
+                const text = await navigator.clipboard.readText();
+                if (!text || !text.trim()) { alert('ক্লিপবোর্ডে কোনো লেখা পাওয়া যায়নি।'); return; }
+                $('#aiRawText').val(text);
+                processRawText();
+                alert('✅ পেস্ট ও অটো-ফিল হয়েছে। নিচে দেখে নিন কোন অংশ পাওয়া গেছে।');
+            } catch (err) {
+                alert('📋 উপরের বক্সে ক্লিক করে Ctrl+V (বা মোবাইলে পেস্ট) করুন। বাকিটা নিজে নিজে হবে।');
+                $('#aiRawText').focus();
+            }
         }
+
+        function updateCounters() {
+            const pLen = ($('#prescriptionText').val() || '').length;
+            const dLen = ($('#doctorText').val() || '').length;
+            $('#prescriptionCount').text('(' + enToBnDigits(pLen) + ' / ' + enToBnDigits(PRESCRIPTION_LIMIT) + ' ক্যারেক্টার)')
+                .toggleClass('over', pLen > PRESCRIPTION_LIMIT);
+            $('#doctorCount').text('(' + enToBnDigits(dLen) + ' / ' + enToBnDigits(DOCTOR_LIMIT) + ' ক্যারেক্টার)')
+                .toggleClass('over', dLen > DOCTOR_LIMIT);
+        }
+        $('#prescriptionText, #doctorText').on('input', updateCounters);
 
         function clearFormFields() {
             $('#prescriptionForm')[0].reset();
-            $('#prescriptionText').val('');
+            $('#parseStatus').html('');
+            $('#prescriptionDate').val(todayBengali());
             applySuggestedSerial();
-            alert("✅ ফর্মের সকল তথ্য খালি করা হয়েছে!");
-        }
-
-        function fetchUserLimitAndUsage(uid) {
-            const db = firebase.firestore();
-            db.collection("users").doc(uid).get().then((doc) => {
-                if (doc.exists) {
-                    const userData = doc.data();
-                    
-                    if(userData.name) { currentUserName = userData.name; currentDoctorHeader.name = userData.name; }
-                    if(userData.doctorDegree) currentDoctorHeader.doctorDegree = userData.doctorDegree;
-                    if(userData.regNo) currentDoctorHeader.regNo = userData.regNo;
-                    if(userData.phone) currentDoctorHeader.phone = userData.phone;
-                    if(userData.chamberName) currentDoctorHeader.chamberName = userData.chamberName;
-                    if(userData.chamberAddress) currentDoctorHeader.chamberAddress = userData.chamberAddress;
-                    if(userData.visitingTime) currentDoctorHeader.visitingTime = userData.visitingTime;
-                    if(userData.chamberPhone) currentDoctorHeader.chamberPhone = userData.chamberPhone;
-
-                    if(userData.role) currentUserRole = userData.role; 
-                    if(userData.userRole) currentUserRole = userData.userRole; 
-                    
-                    if (currentUserRole === 'admin') {
-                        userDailyLimit = Infinity; 
-                        $('#lblLimit').text('∞');
-                        $('#quotaStatusBadge').removeClass('bg-emerald-500/20 text-emerald-300').addClass('bg-purple-500/20 text-purple-300').html('<i class="fas fa-user-shield text-[10px]"></i> প্রধান এডমিন');
-                    } else if (currentUserRole === 'paid') {
-                        userDailyLimit = 50; 
-                        $('#lblLimit').text('50');
-                        $('#quotaStatusBadge').removeClass('bg-emerald-500/20 text-emerald-300').addClass('bg-amber-500/20 text-amber-300').html('<i class="fas fa-crown text-[10px]"></i> পেইড মেম্বার');
-                    } else {
-                        userDailyLimit = 5; 
-                        $('#lblLimit').text('5');
-                        $('#quotaStatusBadge').removeClass('bg-amber-500/20 text-amber-300').addClass('bg-emerald-500/20 text-emerald-300').html('<i class="fas fa-user-check text-[10px]"></i> রেজিস্টার্ড');
-                    }
-                }
-                trackTodayQuota(uid);
-                loadPrescriptions(uid);
-            }).catch(err => {
-                trackTodayQuota(uid);
-                loadPrescriptions(uid);
-            });
-        }
-
-        function trackTodayQuota(uid) {
-            const db = firebase.firestore();
-            const startOfToday = new Date();
-            startOfToday.setHours(0,0,0,0);
-            const endOfToday = new Date();
-            endOfToday.setHours(23,59,59,999);
-
-            db.collection("prescriptions")
-                .where("doctorId", "==", uid)
-                .onSnapshot((snapshot) => {
-                    if (!snapshot) return;
-                    let countToday = 0;
-                    snapshot.forEach((doc) => {
-                        const data = doc.data();
-                        if (data.createdAt && typeof data.createdAt.toMillis === 'function') {
-                            const createdTime = data.createdAt.toMillis();
-                            if (createdTime >= startOfToday.getTime() && createdTime <= endOfToday.getTime()) {
-                                countToday++;
-                            }
-                        }
-                    });
-
-                    todaySavedCount = countToday;
-                    $('#lblUsed').text(todaySavedCount);
-                    
-                    if (currentUserRole !== 'admin' && todaySavedCount >= userDailyLimit) {
-                        $('#prescriptionText').prop('disabled', true).val('').attr('placeholder', `❌ দুঃখিত ডক্টর! আপনার আজকের দৈনিক কোটা (${userDailyLimit}টি) শেষ হয়ে গেছে।`);
-                        $('#btnSubmitPrescription').prop('disabled', true).removeClass('bg-emerald-600 hover:bg-emerald-700').addClass('bg-slate-400 cursor-not-allowed').text('আজকের জমার কোটা শেষ হয়ে গেছে');
-                    } else {
-                        $('#prescriptionText').prop('disabled', false).attr('placeholder', 'এখানে লেখা পেস্ট বা টাইপ করুন...');
-                        $('#btnSubmitPrescription').prop('disabled', false).removeClass('bg-slate-400 cursor-not-allowed').addClass('bg-emerald-600 hover:bg-emerald-700').text('ডাটাবেজে সংরক্ষণ করুন');
-                    }
-                });
-        }
-
-        async function handlePaste() {
-            if (currentUserRole !== 'admin' && todaySavedCount >= userDailyLimit) {
-                alert(`⚠️ দুঃখিত! আপনার আজকের দৈনিক লিমিট (${userDailyLimit}টি) শেষ হয়ে গেছে।`);
-                return;
-            }
-            try {
-                let text = await navigator.clipboard.readText();
-                text = text.trim();
-                if(text.length > 2300) {
-                    alert("✂️ নোটিশ: ডাটাবেজ সুরক্ষায় প্রথম ২৩০০ ক্যারেক্টার নেওয়া হয়েছে।");
-                    text = text.substring(0, 2300);
-                }
-
-                processPastedText(text);
-                
-                alert("✅ পেস্ট, ক্লিনিং ও অটো-ফিল সফল হয়েছে!");
-            } catch (err) {
-                alert("📋 দয়া করে টেক্সট বক্সে ক্লিক করে Ctrl+V (বা মোবাইলে পেস্ট) করুন। সিস্টেম স্বয়ংক্রিয়ভাবে ডাটা পার্স করবে।");
-                $('#prescriptionText').focus();
-            }
-        }
-
-        function processPastedText(text) {
-            const extracted = parsePrescriptionText(text);
-            
-            if(extracted.serial) $('#serialNo').val(extracted.serial);
-            if(extracted.date) $('#prescriptionDate').val(extracted.date);
-            if(extracted.name) $('#patientName').val(extracted.name);
-            if(extracted.address) $('#patientAddress').val(extracted.address);
-            if(extracted.phone) $('#patientPhone').val(extracted.phone);
-            if(extracted.age) $('#patientAge').val(extracted.age);
-
-            let cleanText = text;
-            const filterPatterns = [
-                /সিরিয়াল\s*নং\s*[:ঃ]?\s*[^\n\r]+/g,
-                /তারিখ\s*[:ঃ]?\s*[^\n\r]+/g,
-                /রোগীর\s*নাম\s*[:ঃ]?\s*[^\n\r]+/g,
-                /ফোন\s*নম্বর\s*[:ঃ]?\s*[^\n\r]+/g,
-                /মোবাইল\s*[:ঃ]?\s*[^\n\r]+/g,
-                /ঠিকানা\s*[:ঃ]?\s*[^\n\r]+/g,
-                /Address\s*[:ঃ]?\s*[^\n\r]+/gi,
-                /বয়স\s*[:ঃ]?\s*[^\n\r]+/g,
-                /বয়েস\s*[:ঃ]?\s*[^\n\r]+/g,
-                /Age\s*[:ঃ]?\s*[^\n\r]+/gi,
-                /লিঙ্গ\s*[:ঃ]?\s*[^\n\r]+/g,
-                /Gender\s*[:ঃ]?\s*[^\n\r]+/gi,
-                /Sex\s*[:ঃ]?\s*[^\n\r]+/gi
-            ];
-
-            filterPatterns.forEach(pattern => {
-                cleanText = cleanText.replace(pattern, '');
-            });
-
-            cleanText = cleanText.replace(/\n{3,}/g, '\n\n').trim();
-            $('#prescriptionText').val(cleanText);
-        }
-
-        function parsePrescriptionText(text) {
-            let res = { serial: '', date: '', name: '', phone: '', address: '', age: '' };
-            
-            const sMatch = text.match(/সিরিয়াল\s*নং\s*[:ঃ]?\s*([^\n\r]+)/);
-            if(sMatch) res.serial = sMatch[1].trim();
-            
-            const dMatch = text.match(/তারিখ\s*[:ঃ]?\s*([^\n\r]+)/);
-            if(dMatch) res.date = dMatch[1].trim();
-            
-            const nMatch = text.match(/রোগীর\s*নাম\s*[:ঃ]?\s*([^\n\r]+)/);
-            if(nMatch) res.name = nMatch[1].trim();
-            
-            const pMatch = text.match(/(?:ফোন\s*নম্বর|মোবাইল)\s*[:ঃ]?\s*([০-৯0-9\s\-]+)/);
-            if(pMatch) res.phone = pMatch[1].trim();
-            
-            const aMatch = text.match(/(?:ঠিকানা|Address)\s*[:ঃ]?\s*([^\n\r]+)/i);
-            if(aMatch) res.address = aMatch[1].trim();
-
-            const ageMatch = text.match(/(?:বয়স|বয়েস|Age)\s*[:ঃ]?\s*([^\n\r]+)/i);
-            if(ageMatch) res.age = ageMatch[1].trim();
-            
-            return res;
+            updateCounters();
         }
 
         function applySuggestedSerial() {
             $('#serialNo').val(nextSuggestedSerial);
         }
 
-        $('#prescriptionForm').on('submit', function(e) {
-            e.preventDefault();
-            if(!currentUserId) return alert("ত্রুটি: পুনরায় লগইন করুন।");
-            const submitBtn = $('#btnSubmitPrescription');
-            submitBtn.prop('disabled', true).text('যাচাই করা হচ্ছে...');
-
-            if (currentUserRole === 'admin') {
-                executeSave(submitBtn);
-                return;
-            }
-
-            const db = firebase.firestore();
-            const startOfToday = new Date();
-            startOfToday.setHours(0,0,0,0);
-            const endOfToday = new Date();
-            endOfToday.setHours(23,59,59,999);
-
-            db.collection("prescriptions")
-                .where("doctorId", "==", currentUserId)
-                .get() 
-                .then((snapshot) => {
-                    let exactCurrentCount = 0;
-                    if (snapshot && !snapshot.empty) {
-                        snapshot.forEach((doc) => {
-                            const data = doc.data();
-                            if (data.createdAt && typeof data.createdAt.toMillis === 'function') {
-                                const createdTime = data.createdAt.toMillis();
-                                if (createdTime >= startOfToday.getTime() && createdTime <= endOfToday.getTime()) {
-                                    exactCurrentCount++;
-                                }
-                            }
-                        });
-                    }
-                    if (exactCurrentCount >= userDailyLimit) {
-                        alert(`⚠️ দুঃখিত! আপনার আজকের কোটা (${userDailyLimit}টি) ইতিমধ্যে পূর্ণ হয়ে গেছে। নতুন ডাটা সংরক্ষণ করা যাবে না।`);
-                        submitBtn.prop('disabled', true).text('আজকের জমার কোটা শেষ হয়ে গেছে');
-                        return;
-                    }
-                    executeSave(submitBtn);
-                })
-                .catch((error) => {
-                    if (todaySavedCount >= userDailyLimit) {
-                        alert(`⚠️ দুঃখিত! আপনার আজকের কোটা (${userDailyLimit}টি) ইতিমধ্যে পূর্ণ হয়ে গেছে।`);
-                        submitBtn.prop('disabled', true).text('আজকের জমার কোটা শেষ হয়ে গেছে');
-                    } else {
-                        executeSave(submitBtn);
-                    }
-                });
-        });
-
-        function executeSave(submitBtn) {
-            let mainText = $('#prescriptionText').val();
-            if(mainText.length > 2300) {
-                mainText = mainText.substring(0, 2300);
-            }
-            
-            firebase.firestore().collection("prescriptions").add({
-                doctorId: currentUserId,
-                serialNo: $('#serialNo').val() || 'উল্লেখ নেই',
-                prescriptionDate: $('#prescriptionDate').val() || 'উল্লেখ নেই',
-                patientName: $('#patientName').val() || 'অজানা রোগী',
-                patientAddress: $('#patientAddress').val() || 'উল্লেখ নেই',
-                patientPhone: $('#patientPhone').val() || 'উল্লেখ নেই',
-                patientAge: $('#patientAge').val() || 'উল্লেখ নেই',
-                prescriptionText: mainText,
-                createdAt: firebase.firestore.FieldValue.serverTimestamp()
-            }).then(() => {
-                alert("সফলভাবে ডায়েরিতে সেভ করা হয়েছে!");
-                $('#prescriptionForm')[0].reset();
-                submitBtn.prop('disabled', false).text('ডাটাবেজে সংরক্ষণ করুন');
-                applySuggestedSerial();
-            }).catch(error => {
-                alert("ডাটা সেভ করতে সমস্যা হয়েছে।");
-                submitBtn.prop('disabled', false).text('ডাটাবেজে সংরক্ষণ করুন');
+        // ================= ব্যবহারকারী, কোটা, তালিকা =================
+        function fetchUserLimitAndUsage(uid) {
+            firebase.firestore().collection("users").doc(uid).get().then((doc) => {
+                if (doc.exists) {
+                    const userData = doc.data();
+                    if (userData.name) currentDoctorHeader.name = userData.name;
+                    if (userData.doctorDegree) currentDoctorHeader.doctorDegree = userData.doctorDegree;
+                    if (userData.regNo) currentDoctorHeader.regNo = userData.regNo;
+                    if (userData.phone) currentDoctorHeader.phone = userData.phone;
+                    if (userData.chamberName) currentDoctorHeader.chamberName = userData.chamberName;
+                    if (userData.chamberAddress) currentDoctorHeader.chamberAddress = userData.chamberAddress;
+                    if (userData.visitingTime) currentDoctorHeader.visitingTime = userData.visitingTime;
+                    if (userData.chamberPhone) currentDoctorHeader.chamberPhone = userData.chamberPhone;
+                    if (userData.role) currentUserRole = userData.role;
+                    if (userData.userRole) currentUserRole = userData.userRole;
+                }
+                applyRoleBadge();
+                loadPrescriptions(uid);
+            }).catch(() => {
+                applyRoleBadge();
+                loadPrescriptions(uid);
             });
+        }
+
+        function applyRoleBadge() {
+            const badge = $('#quotaStatusBadge');
+            if (currentUserRole === 'admin') {
+                userDailyLimit = Infinity;
+                $('#lblLimit').text('∞');
+                badge.removeClass('bg-emerald-500/20 text-emerald-300 bg-amber-500/20 text-amber-300')
+                     .addClass('bg-purple-500/20 text-purple-300')
+                     .html('<i class="fas fa-user-shield text-[10px]"></i> প্রধান এডমিন');
+            } else if (currentUserRole === 'paid') {
+                userDailyLimit = 50;
+                $('#lblLimit').text('50');
+                badge.removeClass('bg-emerald-500/20 text-emerald-300')
+                     .addClass('bg-amber-500/20 text-amber-300')
+                     .html('<i class="fas fa-crown text-[10px]"></i> পেইড মেম্বার');
+            } else {
+                userDailyLimit = 5;
+                $('#lblLimit').text('5');
+                badge.html('<i class="fas fa-user-check text-[10px]"></i> রেজিস্টার্ড');
+            }
+            updateQuotaUI();
+        }
+
+        function updateQuotaUI() {
+            $('#lblUsed').text(enToBnDigits(todaySavedCount));
+            const quotaOver = currentUserRole !== 'admin' && todaySavedCount >= userDailyLimit;
+            const btn = $('#btnSubmitPrescription');
+            if (quotaOver) {
+                btn.prop('disabled', true).removeClass('bg-emerald-600 hover:bg-emerald-700')
+                   .addClass('bg-slate-400 cursor-not-allowed')
+                   .html('<i class="fas fa-ban"></i> আজকের জমার কোটা শেষ হয়ে গেছে');
+            } else {
+                btn.prop('disabled', false).removeClass('bg-slate-400 cursor-not-allowed')
+                   .addClass('bg-emerald-600 hover:bg-emerald-700')
+                   .html('<i class="fas fa-cloud-upload-alt"></i> ডাটাবেজে সংরক্ষণ করুন');
+            }
         }
 
         function loadPrescriptions(uid) {
             firebase.firestore().collection("prescriptions")
                 .where("doctorId", "==", uid)
                 .onSnapshot((querySnapshot) => {
-                    allPrescriptions = []; 
-                    if (!querySnapshot || querySnapshot.empty) {
-                        renderTable([]);
-                        nextSuggestedSerial = "১";
-                        $('#serialSuggestor').text("অফার: ১");
-                        return;
-                    }
+                    allPrescriptions = [];
+                    const startOfToday = new Date(); startOfToday.setHours(0, 0, 0, 0);
+                    const endOfToday = new Date(); endOfToday.setHours(23, 59, 59, 999);
+                    let countToday = 0;
+
                     querySnapshot.forEach((doc) => {
-                        allPrescriptions.push({ id: doc.id, ...doc.data() });
+                        const data = doc.data();
+                        allPrescriptions.push(Object.assign({ id: doc.id }, data));
+                        if (data.createdAt && typeof data.createdAt.toMillis === 'function') {
+                            const t = data.createdAt.toMillis();
+                            if (t >= startOfToday.getTime() && t <= endOfToday.getTime()) countToday++;
+                        }
                     });
+
+                    todaySavedCount = countToday;
+                    updateQuotaUI();
+
                     allPrescriptions.sort((a, b) => {
                         const timeA = a.createdAt ? a.createdAt.toMillis() : 0;
                         const timeB = b.createdAt ? b.createdAt.toMillis() : 0;
                         return timeB - timeA;
                     });
-                    const lastDoc = allPrescriptions[0];
-                    if(lastDoc && lastDoc.serialNo) {
-                        let lastSerial = lastDoc.serialNo;
-                        let numMatch = lastSerial.match(/([০-৯0-9]+)/);
-                        if(numMatch) {
-                            let nextNum = parseInt(numMatch[1], 10) + 1;
-                            nextSuggestedSerial = lastSerial.replace(numMatch[1], nextNum);
-                        } else {
-                            nextSuggestedSerial = lastSerial + " +১";
-                        }
-                    }
+
+                    // পরের সিরিয়াল: শুধু সংখ্যার সিরিয়ালগুলোর মধ্যে সবচেয়ে বড়টির পরেরটি
+                    let maxSerial = 0;
+                    allPrescriptions.forEach(item => {
+                        const serialEn = bnToEnDigits(String(item.serialNo || '')).trim();
+                        if (/^\d+$/.test(serialEn)) maxSerial = Math.max(maxSerial, parseInt(serialEn, 10));
+                    });
+                    nextSuggestedSerial = enToBnDigits(maxSerial > 0 ? maxSerial + 1 : allPrescriptions.length + 1);
                     $('#serialSuggestor').text("অফার: " + nextSuggestedSerial);
-                    renderTable(allPrescriptions);
+                    if (!$('#serialNo').val()) applySuggestedSerial();
+
+                    filterPrescriptions();
                 }, (error) => {
                     console.error("Error loading data: ", error);
+                    $('#prescriptionTableBody').html('<tr><td colspan="6" class="p-6 text-center text-rose-500">ডাটা লোড করা যায়নি।</td></tr>');
                 });
         }
 
         function renderTable(dataArray) {
             const tbody = document.getElementById('prescriptionTableBody');
-            tbody.innerHTML = '';
-            if (dataArray.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400">কোনো তথ্য পাওয়া যায়নি।</td></tr>`;
+            if (!dataArray.length) {
+                tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400">কোনো তথ্য পাওয়া যায়নি।</td></tr>';
                 return;
             }
-            dataArray.forEach((data) => {
-                const openBtn = `<button onclick="openEditModal('${data.id}', \`${escape(data.patientName)}\`, \`${escape(data.prescriptionText)}\`)" class="bg-emerald-600 text-white hover:bg-emerald-700 font-bold px-2 py-1 rounded-lg text-[10px] inline-flex items-center gap-0.5 transition"><i class="fas fa-folder-open text-[9px]"></i> ওপেন</button>`;
-                const printBtn = `<button onclick="printPrescriptionWindow(\`${escape(data.serialNo)}\`,\`${escape(data.prescriptionDate)}\`,\`${escape(data.patientName)}\`,\`${escape(data.patientAddress || 'উল্লেখ নেই')}\`,\`${escape(data.patientPhone)}\`,\`${escape(data.patientAge || 'উল্লেখ নেই')}\`,\`${escape(data.prescriptionText)}\`)" class="bg-blue-600 text-white hover:bg-blue-700 font-bold px-2 py-1 rounded-lg text-[10px] inline-flex items-center gap-0.5 transition ml-1"><i class="fas fa-print text-[9px]"></i> প্রিন্ট</button>`;
-                const editBtn = `<button onclick="openEditTableModal('${data.id}', \`${escape(data.serialNo)}\`, \`${escape(data.prescriptionDate)}\`, \`${escape(data.patientName)}\`, \`${escape(data.patientPhone)}\`)" class="bg-amber-500 text-white hover:bg-amber-600 font-bold px-2 py-1 rounded-lg text-[10px] inline-flex items-center gap-0.5 transition ml-1"><i class="fas fa-pen text-[9px]"></i> এডিট</button>`;
-                const deleteBtn = `<button onclick="deletePrescription('${data.id}', '${data.patientName}')" class="bg-rose-50 text-rose-600 hover:bg-rose-100 font-bold px-2 py-1 rounded-lg text-[10px] inline-flex items-center gap-0.5 transition ml-1"><i class="fas fa-trash-alt text-[9px]"></i> ডিলিট</button>`;
+            tbody.innerHTML = dataArray.map(data => {
+                const medicine = data.mainMedicine || extractMedicineName(data.prescriptionText || '');
+                return '<tr class="hover:bg-slate-50 transition border-b border-slate-100">' +
+                    '<td class="p-3 font-bold text-slate-700">' + escapeHtml(data.serialNo || 'নেই') + '</td>' +
+                    '<td class="p-3 text-slate-500 hide-mobile">' + escapeHtml(data.prescriptionDate || 'নেই') + '</td>' +
+                    '<td class="p-3 font-bold text-slate-800">' + escapeHtml(data.patientName || 'অজানা রোগী') + '</td>' +
+                    '<td class="p-3 text-slate-600 hide-mobile">' + escapeHtml(medicine || 'নেই') + '</td>' +
+                    '<td class="p-3 text-slate-600 hide-mobile">' + escapeHtml(data.patientPhone || 'নেই') + '</td>' +
+                    '<td class="p-3 text-center whitespace-nowrap">' +
+                        '<button data-action="open" data-id="' + data.id + '" class="bg-emerald-600 text-white hover:bg-emerald-700 font-bold px-2 py-1 rounded-lg text-[10px] transition"><i class="fas fa-folder-open text-[9px]"></i> ওপেন</button> ' +
+                        '<button data-action="print" data-id="' + data.id + '" class="bg-blue-600 text-white hover:bg-blue-700 font-bold px-2 py-1 rounded-lg text-[10px] transition"><i class="fas fa-print text-[9px]"></i> প্রিন্ট</button> ' +
+                        '<button data-action="edit" data-id="' + data.id + '" class="bg-amber-500 text-white hover:bg-amber-600 font-bold px-2 py-1 rounded-lg text-[10px] transition"><i class="fas fa-pen text-[9px]"></i> এডিট</button> ' +
+                        '<button data-action="delete" data-id="' + data.id + '" class="bg-rose-50 text-rose-600 hover:bg-rose-100 font-bold px-2 py-1 rounded-lg text-[10px] transition"><i class="fas fa-trash-alt text-[9px]"></i> ডিলিট</button>' +
+                    '</td></tr>';
+            }).join('');
+        }
 
-                const tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-50 transition border-b border-slate-100";
-                tr.innerHTML = `
-                    <td class="p-3 font-bold text-slate-700">${data.serialNo || 'নেই'}</td>
-                    <td class="p-3 text-slate-500">${data.prescriptionDate || 'নেই'}</td>
-                    <td class="p-3 font-bold text-slate-800">${data.patientName}</td>
-                    <td class="p-3 text-slate-600">${data.patientPhone}</td>
-                    <td class="p-3 text-center whitespace-nowrap">${openBtn}${printBtn}${editBtn}${deleteBtn}</td>
-                `;
-                tbody.appendChild(tr);
+        $('#prescriptionTableBody').on('click', 'button[data-action]', function() {
+            const id = $(this).data('id');
+            const action = $(this).data('action');
+            const doc = allPrescriptions.find(item => item.id === id);
+            if (!doc) return;
+            if (action === 'open') openEditModal(doc);
+            else if (action === 'print') printPrescriptionWindow(doc);
+            else if (action === 'edit') openEditTableModal(doc);
+            else if (action === 'delete') deletePrescription(doc);
+        });
+
+        function filterPrescriptions() {
+            const q = ($('#txtSearch').val() || '').toLowerCase();
+            if (!q) { renderTable(allPrescriptions); return; }
+            const filtered = allPrescriptions.filter(item => {
+                return [item.serialNo, item.patientName, item.patientPhone, item.mainMedicine, item.prescriptionText, item.doctorText]
+                    .some(value => value && String(value).toLowerCase().includes(q));
             });
+            renderTable(filtered);
         }
 
-        function openEditTableModal(id, serial, date, name, phone) {
-            $('#editTableDocId').val(id);
-            $('#editTableSerial').val(unescape(serial));
-            $('#editTableDate').val(unescape(date));
-            $('#editTableName').val(unescape(name));
-            $('#editTablePhone').val(unescape(phone));
-            $('#editTableModal').removeClass('hidden').addClass('flex');
-        }
+        // ================= সেভ =================
+        $('#prescriptionForm').on('submit', function(e) {
+            e.preventDefault();
+            if (!currentUserId) return alert("ত্রুটি: পুনরায় লগইন করুন।");
 
-        function closeEditTableModal() {
-            $('#editTableModal').removeClass('flex').addClass('hidden');
-        }
-
-        function saveTableEdit() {
-            const id = $('#editTableDocId').val();
-            const serial = $('#editTableSerial').val().trim();
-            const date = $('#editTableDate').val().trim();
-            const name = $('#editTableName').val().trim();
-            const phone = $('#editTablePhone').val().trim();
-
-            if (!name) {
-                alert("⚠️ রোগীর নাম অবশ্যই দিতে হবে!");
-                return;
+            if (currentUserRole !== 'admin' && todaySavedCount >= userDailyLimit) {
+                return alert('⚠ দুঃখিত! আপনার আজকের কোটা (' + userDailyLimit + 'টি) শেষ হয়ে গেছে।');
             }
 
-            if (!serial) {
-                alert("⚠️ সিরিয়াল নং অবশ্যই দিতে হবে!");
-                return;
+            const prescriptionText = ($('#prescriptionText').val() || '').trim();
+            const doctorText = ($('#doctorText').val() || '').trim();
+            if (!prescriptionText) return alert('⚠ প্রেসক্রিপশন অংশ খালি। আগে AI এর লেখা পেস্ট করুন।');
+            if (prescriptionText.length > PRESCRIPTION_LIMIT) {
+                return alert('⚠ প্রেসক্রিপশন অংশ ' + enToBnDigits(PRESCRIPTION_LIMIT) + ' ক্যারেক্টারের বেশি। একটু ছোট করে সেভ করুন, লেখা কেটে ফেলা হবে না।');
+            }
+            if (doctorText.length > DOCTOR_LIMIT) {
+                return alert('⚠ চিকিৎসকের জ্ঞাতার্থে অংশ ' + enToBnDigits(DOCTOR_LIMIT) + ' ক্যারেক্টারের বেশি। একটু ছোট করে সেভ করুন।');
             }
 
-            const db = firebase.firestore();
-            db.collection("prescriptions").doc(id).update({
-                serialNo: serial || 'উল্লেখ নেই',
-                prescriptionDate: date || 'উল্লেখ নেই',
-                patientName: name || 'অজানা রোগী',
-                patientPhone: phone || 'উল্লেখ নেই'
+            const submitBtn = $('#btnSubmitPrescription');
+            submitBtn.prop('disabled', true).text('সংরক্ষণ হচ্ছে...');
+
+            firebase.firestore().collection("prescriptions").add({
+                doctorId: currentUserId,
+                serialNo: $('#serialNo').val().trim() || nextSuggestedSerial,
+                prescriptionDate: $('#prescriptionDate').val().trim() || todayBengali(),
+                patientName: $('#patientName').val().trim() || 'অজানা রোগী',
+                patientAddress: $('#patientAddress').val().trim() || 'উল্লেখ নেই',
+                patientPhone: $('#patientPhone').val().trim() || 'উল্লেখ নেই',
+                patientAge: $('#patientAge').val().trim() || 'উল্লেখ নেই',
+                mainMedicine: $('#mainMedicine').val().trim() || extractMedicineName(prescriptionText),
+                prescriptionText: prescriptionText,
+                doctorText: doctorText,
+                followUps: [],
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
             }).then(() => {
-                alert("✅ রেকর্ড সফলভাবে আপডেট করা হয়েছে!");
-                closeEditTableModal();
+                alert("✅ সফলভাবে ডায়েরিতে সেভ করা হয়েছে!");
+                clearFormFields();
+                updateQuotaUI();
             }).catch(error => {
-                alert("❌ আপডেট করতে সমস্যা হয়েছে: " + error.message);
+                alert("❌ ডাটা সেভ করতে সমস্যা হয়েছে: " + error.message);
+                updateQuotaUI();
             });
-        }
+        });
 
-        // ================ প্রিন্ট ফাংশন - আপডেটেড ================
-        function printPrescriptionWindow(serial, date, name, address, phone, age, text) {
-            serial = unescape(serial);
-            date = unescape(date);
-            name = unescape(name);
-            address = unescape(address);
-            phone = unescape(phone);
-            age = unescape(age);
-            text = unescape(text);
-
-            // স্ট্যান্ডার্ড সেকশন
-            let sections = {
-                mainMedicine: '',
-                supportiveMedicine: '',
-                biochemical: '',
-                advice: '',
-                symptoms: '',
-                diseaseName: '',
-                alternativeMedicine: ''
-            };
-
-            // স্ট্যান্ডার্ড সেকশন প্যাটার্ন
-            const sectionPatterns = {
-                mainMedicine: [
-                    /১\.\s*প্রধান হোমিওপ্যাথিক ঔষধ[:\n]*([\s\S]*?)(?=২\.\s*সহায়ক ঔষধ|২\.\s*সহায়ক ঔষধ|$)/,
-                    /প্রধান হোমিওপ্যাথিক ঔষধ[:\n]*([\s\S]*?)(?=সহায়ক ঔষধ|সহায়ক ঔষধ|$)/i
-                ],
-                supportiveMedicine: [
-                    /২\.\s*সহায়ক ঔষধ[:\n]*([\s\S]*?)(?=৩\.\s*বায়োকেমিক|৩\.\s*বায়োকেমিক|$)/,
-                    /২\.\s*সহায়ক ঔষধ[:\n]*([\s\S]*?)(?=৩\.\s*বায়োকেমিক|৩\.\s*বায়োকেমিক|$)/
-                ],
-                biochemical: [
-                    /৩\.\s*বায়োকেমিক[:\n]*([\s\S]*?)(?=৪\.\s*পরামর্শ|$)/,
-                    /৩\.\s*বায়োকেমিক[:\n]*([\s\S]*?)(?=৪\.\s*পরামর্শ|$)/
-                ],
-                advice: [
-                    /৪\.\s*পরামর্শ[:\n]*([\s\S]*?)(?=৫\.\s*রোগ লক্ষণ সমূহ|৫\.\s*রোগ লক্ষণসমূহ|$)/
-                ],
-                symptoms: [
-                    /৫\.\s*রোগ লক্ষণ সমূহ[:\n]*([\s\S]*?)(?=৬\.\s*রোগের সম্ভাব্য নাম|$)/
-                ],
-                diseaseName: [
-                    /৬\.\s*রোগের সম্ভাব্য নাম[:\n]*([\s\S]*?)(?=৭\.\s*বিকল্প ঔষধ সমূহের তালিকা|$)/
-                ],
-                alternativeMedicine: [
-                    /৭\.\s*বিকল্প ঔষধ সমূহের তালিকা[:\n]*([\s\S]*?)(?=$)/
-                ]
-            };
-
-            Object.keys(sectionPatterns).forEach(key => {
-                for (let pattern of sectionPatterns[key]) {
-                    const match = text.match(pattern);
-                    if (match) {
-                        sections[key] = match[1].trim();
-                        break;
-                    }
-                }
-            });
-
-            // ব্যাকআপ ডিটেকশন
-            if (!sections.symptoms) {
-                const symptomsMatch = text.match(/রোগ লক্ষণ[:\n]*([\s\S]*?)(?=রোগের সম্ভাব্য নাম|বিকল্প ঔষধ|$)/i);
-                if (symptomsMatch) sections.symptoms = symptomsMatch[1].trim();
-            }
-
-            if (!sections.diseaseName) {
-                const diseaseMatch = text.match(/রোগের সম্ভাব্য নাম[:\n]*([\s\S]*?)(?=বিকল্প ঔষধ|$)/i);
-                if (diseaseMatch) sections.diseaseName = diseaseMatch[1].trim();
-            }
-
-            if (!sections.alternativeMedicine) {
-                const altMatch = text.match(/বিকল্প ঔষধ[:\n]*([\s\S]*?)(?=$)/i);
-                if (altMatch) sections.alternativeMedicine = altMatch[1].trim();
-            }
-
-            // 🔥 নতুন অংশ ডিটেক্ট করা - যা ৪. পরামর্শ এর পরে যোগ করা হয়েছে
-            let newMedicineContent = '';
-            const newMedicineMatch = text.match(/\[তারিখ.*?\][\s\S]*?(?=৫\.\s*রোগ লক্ষণ সমূহ|$)/);
-            if (newMedicineMatch) {
-                // চেক করি যে এটি ৪. পরামর্শ এর অংশ না
-                const isAdvicePart = /৪\.\s*পরামর্শ/.test(newMedicineMatch[0]);
-                if (!isAdvicePart && newMedicineMatch[0].length > 15) {
-                    newMedicineContent = newMedicineMatch[0].trim();
-                }
-            }
-
-            // যদি নতুন অংশ ৪. পরামর্শ এর মধ্যে থাকে, তাহলে সেটি আলাদা করুন
-            if (!newMedicineContent) {
-                // চেক করি যে ৪. পরামর্শ এর মধ্যে নতুন তারিখ আছে কিনা
-                const adviceSection = sections.advice;
-                if (adviceSection) {
-                    const dateMatch = adviceSection.match(/\[তারিখ.*?\][\s\S]*?(?=\n|$)/);
-                    if (dateMatch && dateMatch[0].length > 10) {
-                        // ৪. পরামর্শ থেকে নতুন অংশ আলাদা করুন
-                        const parts = adviceSection.split(/\[তারিখ.*?\]/);
-                        if (parts.length > 1) {
-                            // মূল পরামর্শ অংশ
-                            sections.advice = parts[0].trim();
-                            // নতুন অংশ
-                            const datePart = adviceSection.match(/\[তারিখ.*?\][\s\S]*/);
-                            if (datePart) {
-                                newMedicineContent = datePart[0].trim();
-                            }
-                        }
-                    }
-                }
-            }
-
-            let patientNameDisplay = name;
-            let patientAddressDisplay = address;
-
-            const printWindow = window.open('', '_blank', 'width=950,height=1000');
-            printWindow.document.write(`
-                <html>
-                <head>
-                    <title>প্রেসক্রিপশন - ${name}</title>
-                    <script src="https://cdn.tailwindcss.com"><\/script>
-                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-                    <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
-                    <style>
-                        body { font-family: 'SolaimanLipi', sans-serif; background: white; }
-                        @media print {
-                            body { margin: 0; padding: 0; }
-                            .no-print { display: none !important; }
-                            .prescription-col-left { 
-                                border-right: 1px solid #e5e7eb !important;
-                                padding-right: 16px !important;
-                            }
-                        }
-                        .section-title {
-                            color: #065f46;
-                            font-weight: 700;
-                            font-size: 12px;
-                            border-bottom: 1px solid #e5e7eb;
-                            padding-bottom: 4px;
-                            margin-bottom: 6px;
-                            margin-top: 8px;
-                        }
-                        .section-content {
-                            font-size: 11px;
-                            color: #1f2937;
-                            line-height: 1.6;
-                            padding-left: 4px;
-                            white-space: pre-wrap;
-                        }
-                        .rx-header {
-                            font-size: 2rem;
-                            font-weight: 900;
-                            color: #065f46;
-                            font-family: serif;
-                            font-style: italic;
-                        }
-                        .prescription-col-left {
-                            border-right: 1px solid #e5e7eb;
-                            padding-right: 16px;
-                        }
-                        .prescription-col-right {
-                            padding-left: 16px;
-                        }
-                        /* নতুন ঔষধ অংশের স্টাইল - ডান কলামে */
-                        .new-medicine-section {
-                            background: #f0fdf4;
-                            border-left: 3px solid #22c55e;
-                            padding: 8px 8px 8px 12px;
-                            margin-top: 10px;
-                            border-radius: 4px;
-                        }
-                        .new-medicine-section .section-title {
-                            color: #166534;
-                            border-bottom-color: #86efac;
-                        }
-                        .new-medicine-section .section-content {
-                            color: #14532d;
-                        }
-                    </style>
-                </head>
-                <body class="p-8 bg-white text-slate-800">
-                    <div class="max-w-4xl mx-auto border border-slate-200 p-8 rounded-xl shadow-sm">
-                        
-                        <div class="flex justify-between items-start border-b-4 border-emerald-700 pb-4 mb-4">
-                            <div class="space-y-0.5">
-                                <h1 class="text-2xl font-black text-emerald-800 tracking-wide">${currentDoctorHeader.name}</h1>
-                                <p class="text-sm font-bold text-slate-700">${currentDoctorHeader.doctorDegree}</p>
-                                <p class="text-xs text-slate-600 font-semibold">রেজি নং: ${currentDoctorHeader.regNo}</p>
-                                <p class="text-[11px] text-slate-500">ফোন/হোয়াটসঅ্যাপ: ${currentDoctorHeader.phone}</p>
-                            </div>
-                            
-                            <div class="text-right space-y-0.5">
-                                <h2 class="text-xl font-bold text-emerald-800"><i class="fas fa-clinic-medical text-sm"></i> ${currentDoctorHeader.chamberName}</h2>
-                                <p class="text-xs text-slate-600 font-medium">${currentDoctorHeader.chamberAddress}</p>
-                                <p class="text-xs text-slate-600 font-medium">রোগী দেখার সময়: ${currentDoctorHeader.visitingTime}</p>
-                                <p class="text-xs font-bold text-slate-700"><i class="fas fa-phone-alt text-[10px]"></i> চেম্বার ফোন: ${currentDoctorHeader.chamberPhone}</p>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-4 gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 mb-6">
-                            <div class="col-span-1">রোগীর নাম: <span class="font-bold text-slate-900">${patientNameDisplay}</span></div>
-                            <div class="col-span-1">ঠিকানা: <span class="font-bold text-slate-900">${patientAddressDisplay}</span></div>
-                            <div class="col-span-1">বয়স: <span class="font-bold text-slate-900">${age}</span></div>
-                            <div class="col-span-1">মোবাইল: <span class="font-bold text-slate-900">${phone}</span></div>
-                        </div>
-
-                        <div class="grid grid-cols-12 gap-6 min-h-[550px]">
-                            <!-- বাম কলাম - শুধুমাত্র ৫,৬,৭ -->
-                            <div class="col-span-4 prescription-col-left">
-                                <h3 class="font-bold text-slate-800 border-b pb-1 mb-2 text-xs flex items-center gap-1 text-emerald-700">
-                                    <i class="fas fa-notes-medical"></i> লক্ষণ ও সংক্ষিপ্ত বিবরণী
-                                </h3>
-                                
-                                <div class="mb-3">
-                                    <div class="section-title">৫. রোগ লক্ষণ সমূহ</div>
-                                    <div class="section-content">${sections.symptoms ? sections.symptoms.replace(/\n/g, '<br>') : 'উল্লেখ নেই'}</div>
-                                </div>
-                                
-                                <div class="mb-3">
-                                    <div class="section-title">৬. রোগের সম্ভাব্য নাম</div>
-                                    <div class="section-content">${sections.diseaseName ? sections.diseaseName.replace(/\n/g, '<br>') : 'উল্লেখ নেই'}</div>
-                                </div>
-                                
-                                <div>
-                                    <div class="section-title">৭. বিকল্প ঔষধ সমূহের তালিকা</div>
-                                    <div class="section-content">${sections.alternativeMedicine ? sections.alternativeMedicine.replace(/\n/g, '<br>') : 'উল্লেখ নেই'}</div>
-                                </div>
-                            </div>
-
-                            <!-- ডান কলাম - ১,২,৩,৪ + নতুন ঔষধ -->
-                            <div class="col-span-8 prescription-col-right">
-                                <div class="flex justify-between items-center mb-2">
-                                    <span class="rx-header">R<sub>x</sub></span>
-                                    <span class="text-xs font-bold text-slate-600">তারিখ: ${date}</span>
-                                </div>
-                                
-                                <div class="mb-3">
-                                    <div class="section-title">১. প্রধান হোমিওপ্যাথিক ঔষধ</div>
-                                    <div class="section-content">${sections.mainMedicine ? sections.mainMedicine.replace(/\n/g, '<br>') : 'উল্লেখ নেই'}</div>
-                                </div>
-                                
-                                <div class="mb-3">
-                                    <div class="section-title">২. সহায়ক ঔষধ</div>
-                                    <div class="section-content">${sections.supportiveMedicine ? sections.supportiveMedicine.replace(/\n/g, '<br>') : 'উল্লেখ নেই'}</div>
-                                </div>
-                                
-                                <div class="mb-3">
-                                    <div class="section-title">৩. বায়োকেমিক</div>
-                                    <div class="section-content">${sections.biochemical ? sections.biochemical.replace(/\n/g, '<br>') : 'উল্লেখ নেই'}</div>
-                                </div>
-                                
-                                <div>
-                                    <div class="section-title">৪. পরামর্শ</div>
-                                    <div class="section-content">${sections.advice ? sections.advice.replace(/\n/g, '<br>') : 'উল্লেখ নেই'}</div>
-                                </div>
-
-                                <!-- 🔥 নতুন ঔষধ অংশ - ৪. পরামর্শ এর নিচে ডান কলামে -->
-                                ${newMedicineContent ? `
-                                <div class="new-medicine-section">
-                                    <div class="section-title">📋 নতুন ঔষধ সংযোজন</div>
-                                    <div class="section-content">${newMedicineContent.replace(/\n/g, '<br>')}</div>
-                                </div>
-                                ` : ''}
-                            </div>
-                        </div>
-
-                        <div class="border-t border-slate-200 pt-3 mt-6 flex justify-between items-center text-[10px] text-slate-400">
-                            <div>* এটি একটি ইলেকট্রনিক জেনারেটেড প্রেসক্রিপশন রেকর্ড।</div>
-                            <button onclick="window.print()" class="no-print bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-1.5 rounded-lg text-xs transition flex items-center gap-1 shadow">
-                                <i class="fas fa-print"></i> এখনই প্রিন্ট করুন
-                            </button>
-                        </div>
-                    </div>
-                </body>
-                </html>
-            `);
-            printWindow.document.close();
-        }
-
-        function openEditModal(id, pName, pText) {
-            $('#editDocId').val(id);
-            $('#modalPatientSubtitle').text("রোগী: " + unescape(pName));
-            $('#modalTextContent').val(unescape(pText));
+        // ================= ওপেন মোডাল ও ফলোআপ =================
+        function openEditModal(doc) {
+            $('#editDocId').val(doc.id);
+            $('#modalPatientSubtitle').text('রোগী: ' + (doc.patientName || '') + ' | সিরিয়াল: ' + (doc.serialNo || '') + ' | তারিখ: ' + (doc.prescriptionDate || ''));
+            $('#modalMedicine').val(doc.mainMedicine || extractMedicineName(doc.prescriptionText || ''));
+            $('#modalTextContent').val(doc.prescriptionText || '');
+            $('#modalDoctorContent').val(doc.doctorText || '');
+            pendingFollowUps = Array.isArray(doc.followUps) ? doc.followUps.slice() : [];
+            $('#newFollowUpDate').val(todayShort());
+            $('#newFollowUpText').val('');
+            renderFollowUps();
             $('#textModal').removeClass('hidden').addClass('flex');
         }
-        
+
+        function renderFollowUps() {
+            const box = $('#followUpList');
+            if (!pendingFollowUps.length) {
+                box.html('<p class="text-[11px] text-slate-400">এখনো কোনো ফলোআপ যোগ করা হয়নি।</p>');
+                return;
+            }
+            box.html(pendingFollowUps.map((item, index) =>
+                '<div class="flex items-start justify-between gap-2 bg-white border border-emerald-100 rounded-lg px-3 py-2">' +
+                    '<div class="text-[11px] text-slate-700"><span class="font-bold text-emerald-700">' + escapeHtml(item.date || '') + '</span> : ' + escapeHtml(item.text || '') + '</div>' +
+                    '<button type="button" onclick="removeFollowUp(' + index + ')" class="text-rose-500 text-[11px]"><i class="fas fa-trash-alt"></i></button>' +
+                '</div>'
+            ).join(''));
+        }
+
+        function addFollowUp() {
+            const date = $('#newFollowUpDate').val().trim() || todayShort();
+            const text = $('#newFollowUpText').val().trim();
+            if (!text) return alert('⚠ নতুন ঔষধের লেখা দিন।');
+            pendingFollowUps.push({ date: date, text: text });
+            $('#newFollowUpText').val('');
+            renderFollowUps();
+        }
+
+        function removeFollowUp(index) {
+            pendingFollowUps.splice(index, 1);
+            renderFollowUps();
+        }
+
         function closeModal() {
             $('#textModal').removeClass('flex').addClass('hidden');
         }
-        
-        function appendAutoTimestamp() {
-            const d = new Date();
-            const dateStr = `\n\n[তারিখ: ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}] -\n`;
-            const txt = $('#modalTextContent');
-            txt.val(txt.val() + dateStr);
-            txt.focus();
-        }
-        
+
         function saveUpdatedPrescription() {
             const id = $('#editDocId').val();
-            let updatedText = $('#modalTextContent').val();
-            if(updatedText.length > 2300) updatedText = updatedText.substring(0, 2300);
-            
+            const prescriptionText = ($('#modalTextContent').val() || '').trim();
+            const doctorText = ($('#modalDoctorContent').val() || '').trim();
+            if (prescriptionText.length > PRESCRIPTION_LIMIT || doctorText.length > DOCTOR_LIMIT) {
+                return alert('⚠ লেখা সীমার বেশি বড়। ছোট করে সেভ করুন, লেখা কেটে ফেলা হবে না।');
+            }
             firebase.firestore().collection("prescriptions").doc(id).update({
-                prescriptionText: updatedText
+                prescriptionText: prescriptionText,
+                doctorText: doctorText,
+                mainMedicine: $('#modalMedicine').val().trim(),
+                followUps: pendingFollowUps,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
             }).then(() => {
-                alert("✅ প্রেসক্রিপশন রেকর্ড আপডেট করা হয়েছে!");
+                alert("✅ প্রেসক্রিপশন রেকর্ড আপডেট করা হয়েছে!");
                 closeModal();
-            }).catch(err => {
-                alert("আপডেট করতে ব্যর্থ।");
-            });
+            }).catch(err => alert("❌ আপডেট করতে ব্যর্থ: " + err.message));
         }
-        
-        function deletePrescription(id, pName) {
-            if(confirm(`⚠️ আপনি কি নিশ্চিতভাবে রোগী "${pName}" এর রেকর্ডটি ডিলিট করতে চান?`)) {
-                firebase.firestore().collection("prescriptions").doc(id).delete().then(() => {
-                    alert("🗑️ রেকর্ডটি সফলভাবে ডাটাবেজ থেকে মুছে ফেলা হয়েছে।");
-                });
+
+        // ================= তালিকা এডিট =================
+        function openEditTableModal(doc) {
+            $('#editTableDocId').val(doc.id);
+            $('#editTableSerial').val(doc.serialNo || '');
+            $('#editTableDate').val(doc.prescriptionDate || '');
+            $('#editTableName').val(doc.patientName || '');
+            $('#editTableAddress').val(doc.patientAddress || '');
+            $('#editTableAge').val(doc.patientAge || '');
+            $('#editTablePhone').val(doc.patientPhone || '');
+            $('#editTableMedicine').val(doc.mainMedicine || extractMedicineName(doc.prescriptionText || ''));
+            $('#editTableModal').removeClass('hidden').addClass('flex');
+        }
+        function closeEditTableModal() {
+            $('#editTableModal').removeClass('flex').addClass('hidden');
+        }
+        function saveTableEdit() {
+            const id = $('#editTableDocId').val();
+            const name = $('#editTableName').val().trim();
+            const serial = $('#editTableSerial').val().trim();
+            if (!name) return alert("⚠ রোগীর নাম অবশ্যই দিতে হবে!");
+            if (!serial) return alert("⚠ সিরিয়াল নং অবশ্যই দিতে হবে!");
+
+            firebase.firestore().collection("prescriptions").doc(id).update({
+                serialNo: serial,
+                prescriptionDate: $('#editTableDate').val().trim() || 'উল্লেখ নেই',
+                patientName: name,
+                patientAddress: $('#editTableAddress').val().trim() || 'উল্লেখ নেই',
+                patientAge: $('#editTableAge').val().trim() || 'উল্লেখ নেই',
+                patientPhone: $('#editTablePhone').val().trim() || 'উল্লেখ নেই',
+                mainMedicine: $('#editTableMedicine').val().trim(),
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            }).then(() => {
+                alert("✅ রেকর্ড সফলভাবে আপডেট করা হয়েছে!");
+                closeEditTableModal();
+            }).catch(error => alert("❌ আপডেট করতে সমস্যা হয়েছে: " + error.message));
+        }
+
+        function deletePrescription(doc) {
+            if (confirm('⚠ আপনি কি নিশ্চিতভাবে রোগী "' + (doc.patientName || '') + '" এর রেকর্ডটি ডিলিট করতে চান?')) {
+                firebase.firestore().collection("prescriptions").doc(doc.id).delete().then(() => {
+                    alert("🗑 রেকর্ডটি সফলভাবে মুছে ফেলা হয়েছে।");
+                }).catch(err => alert("❌ ডিলিট করা যায়নি: " + err.message));
             }
         }
-        
-        function filterPrescriptions() {
-            const q = $('#txtSearch').val().toLowerCase();
-            const filtered = allPrescriptions.filter(item => {
-                return (item.serialNo && item.serialNo.toLowerCase().includes(q)) ||
-                       (item.patientName && item.patientName.toLowerCase().includes(q)) ||
-                       (item.patientPhone && item.patientPhone.toLowerCase().includes(q)) ||
-                       (item.prescriptionText && item.prescriptionText.toLowerCase().includes(q));
+
+        // ================= প্রিন্ট =================
+        function printPrescriptionWindow(doc) {
+            const text = cleanAiText(doc.prescriptionText || '');
+            const result = findSections(text, PRESCRIPTION_SECTIONS);
+            const sections = result.sections;
+
+            // পুরনো রেকর্ডে লেখার ভেতরে থাকা [তারিখ: ...] ফলোআপ আলাদা করা
+            const oldFollowUps = [];
+            Object.keys(sections).forEach(key => {
+                sections[key] = sections[key].replace(/\[তারিখ\s*[:ঃ]?\s*([^\]]+)\]\s*-?\s*([\s\S]*?)(?=\[তারিখ\s*[:ঃ]|$)/g, function(match, date, body) {
+                    if (body.trim()) oldFollowUps.push({ date: date.trim(), text: body.trim() });
+                    return '';
+                }).trim();
             });
-            renderTable(filtered);
+            const followUps = oldFollowUps.concat(Array.isArray(doc.followUps) ? doc.followUps : []);
+            const hasSections = result.foundKeys.length > 0;
+
+            function sectionHtml(num, title, content) {
+                return '<div class="mb-3"><div class="section-title">' + num + '. ' + title + '</div>' +
+                    '<div class="section-content">' + (content ? escapeHtml(content).replace(/\n/g, '<br>') : 'উল্লেখ নেই') + '</div></div>';
+            }
+
+            const followUpHtml = followUps.length
+                ? '<div class="followup-box"><div class="section-title">ফলোআপ: নতুন ঔষধ সংযোজন</div>' +
+                  followUps.map(item => '<div class="section-content"><b>' + escapeHtml(item.date || '') + '</b> : ' + escapeHtml(item.text || '').replace(/\n/g, '<br>') + '</div>').join('') +
+                  '</div>'
+                : '';
+
+            const leftHtml = hasSections
+                ? sectionHtml('৫', 'রোগ লক্ষণসমূহ', sections.symptoms) + sectionHtml('৬', 'রোগের সম্ভাব্য নাম', sections.diseaseName)
+                : '<div class="section-content">লক্ষণ আলাদা করে পাওয়া যায়নি।</div>';
+
+            const rightHtml = hasSections
+                ? sectionHtml('১', 'প্রধান হোমিওপ্যাথিক ঔষধ', sections.mainMedicine) +
+                  sectionHtml('২', 'সহায়ক ঔষধ', sections.supportiveMedicine) +
+                  sectionHtml('৩', 'বায়োকেমিক', sections.biochemical) +
+                  sectionHtml('৪', 'পরামর্শ', sections.advice) + followUpHtml
+                : '<div class="section-content">' + escapeHtml(text).replace(/\n/g, '<br>') + '</div>' + followUpHtml;
+
+            const bottomHtml = (hasSections && sections.alternativeMedicine)
+                ? '<div class="border-t border-slate-200 mt-4 pt-2">' + sectionHtml('৭', 'বিকল্প ঔষধসমূহের তালিকা', sections.alternativeMedicine) + '</div>'
+                : '';
+
+            const printWindow = window.open('', '_blank', 'width=950,height=1000');
+            if (!printWindow) { alert('⚠ প্রিন্ট উইন্ডো খোলা যায়নি। ব্রাউজারে পপআপ অনুমতি দিন।'); return; }
+
+            printWindow.document.write(
+                '<html><head><title>প্রেসক্রিপশন - ' + escapeHtml(doc.patientName || '') + '</title>' +
+                '<script src="https://cdn.tailwindcss.com"><\/script>' +
+                '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">' +
+                '<link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">' +
+                '<style>' +
+                    'body { font-family: "SolaimanLipi", sans-serif; background: white; }' +
+                    '@media print { body { margin: 0; padding: 0; } .no-print { display: none !important; } }' +
+                    '.section-title { color: #065f46; font-weight: 700; font-size: 12px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; margin-bottom: 6px; margin-top: 8px; }' +
+                    '.section-content { font-size: 11px; color: #1f2937; line-height: 1.6; padding-left: 4px; white-space: pre-wrap; }' +
+                    '.rx-header { font-size: 2rem; font-weight: 900; color: #065f46; font-family: serif; font-style: italic; }' +
+                    '.col-left { border-right: 1px solid #e5e7eb; padding-right: 16px; }' +
+                    '.col-right { padding-left: 16px; }' +
+                    '.followup-box { background: #f0fdf4; border-left: 3px solid #22c55e; padding: 8px 8px 8px 12px; margin-top: 10px; border-radius: 4px; }' +
+                '</style></head>' +
+                '<body class="p-8 bg-white text-slate-800"><div class="max-w-4xl mx-auto border border-slate-200 p-8 rounded-xl shadow-sm">' +
+
+                '<div class="flex justify-between items-start border-b-4 border-emerald-700 pb-4 mb-4">' +
+                    '<div class="space-y-0.5">' +
+                        '<h1 class="text-2xl font-black text-emerald-800">' + escapeHtml(currentDoctorHeader.name) + '</h1>' +
+                        '<p class="text-sm font-bold text-slate-700">' + escapeHtml(currentDoctorHeader.doctorDegree) + '</p>' +
+                        '<p class="text-xs text-slate-600 font-semibold">রেজি নং: ' + escapeHtml(currentDoctorHeader.regNo) + '</p>' +
+                        '<p class="text-[11px] text-slate-500">ফোন/হোয়াটসঅ্যাপ: ' + escapeHtml(currentDoctorHeader.phone) + '</p>' +
+                    '</div>' +
+                    '<div class="text-right space-y-0.5">' +
+                        '<h2 class="text-xl font-bold text-emerald-800"><i class="fas fa-clinic-medical text-sm"></i> ' + escapeHtml(currentDoctorHeader.chamberName) + '</h2>' +
+                        '<p class="text-xs text-slate-600 font-medium">' + escapeHtml(currentDoctorHeader.chamberAddress) + '</p>' +
+                        '<p class="text-xs text-slate-600 font-medium">রোগী দেখার সময়: ' + escapeHtml(currentDoctorHeader.visitingTime) + '</p>' +
+                        '<p class="text-xs font-bold text-slate-700"><i class="fas fa-phone-alt text-[10px]"></i> চেম্বার ফোন: ' + escapeHtml(currentDoctorHeader.chamberPhone) + '</p>' +
+                    '</div>' +
+                '</div>' +
+
+                '<div class="grid grid-cols-4 gap-2 bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 mb-6">' +
+                    '<div>সিরিয়াল: <span class="font-bold text-slate-900">' + escapeHtml(doc.serialNo || 'নেই') + '</span></div>' +
+                    '<div>রোগীর নাম: <span class="font-bold text-slate-900">' + escapeHtml(doc.patientName || 'অজানা রোগী') + '</span></div>' +
+                    '<div>ঠিকানা: <span class="font-bold text-slate-900">' + escapeHtml(doc.patientAddress || 'উল্লেখ নেই') + '</span></div>' +
+                    '<div>বয়স: <span class="font-bold text-slate-900">' + escapeHtml(doc.patientAge || 'উল্লেখ নেই') + '</span></div>' +
+                    '<div>মোবাইল: <span class="font-bold text-slate-900">' + escapeHtml(doc.patientPhone || 'উল্লেখ নেই') + '</span></div>' +
+                    '<div>তারিখ: <span class="font-bold text-slate-900">' + escapeHtml(doc.prescriptionDate || 'নেই') + '</span></div>' +
+                '</div>' +
+
+                '<div class="grid grid-cols-12 gap-6">' +
+                    '<div class="col-span-4 col-left">' +
+                        '<h3 class="font-bold border-b pb-1 mb-2 text-xs text-emerald-700"><i class="fas fa-notes-medical"></i> লক্ষণ ও সংক্ষিপ্ত বিবরণী</h3>' +
+                        leftHtml +
+                    '</div>' +
+                    '<div class="col-span-8 col-right">' +
+                        '<div class="flex justify-between items-center mb-2"><span class="rx-header">R<sub>x</sub></span>' +
+                        '<span class="text-xs font-bold text-slate-600">তারিখ: ' + escapeHtml(doc.prescriptionDate || '') + '</span></div>' +
+                        rightHtml +
+                    '</div>' +
+                '</div>' +
+
+                bottomHtml +
+
+                '<div class="border-t border-slate-200 pt-3 mt-6 flex justify-between items-center text-[10px] text-slate-400">' +
+                    '<div>* এটি একটি ইলেকট্রনিক জেনারেটেড প্রেসক্রিপশন রেকর্ড।</div>' +
+                    '<button onclick="window.print()" class="no-print bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-1.5 rounded-lg text-xs transition shadow"><i class="fas fa-print"></i> এখনই প্রিন্ট করুন</button>' +
+                '</div>' +
+
+                '</div></body></html>'
+            );
+            printWindow.document.close();
         }
     </script>
 </body>
