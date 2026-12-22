@@ -182,10 +182,6 @@
                             <input type="text" id="patientPhone" class="field-input" placeholder="উদা: 017XXXXXXXX">
                         </div>
                     </div>
-                    <div>
-                        <label class="field-label">প্রথম ঔষধ (খোঁজার জন্য)</label>
-                        <input type="text" id="mainMedicine" class="field-input" placeholder="পেস্ট করলে নিজে বসবে">
-                    </div>
 
                     <button type="submit" id="btnSubmitPrescription" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 rounded-lg shadow transition flex items-center justify-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed">
                         <i class="fas fa-cloud-upload-alt"></i> ডাটাবেজে সংরক্ষণ করুন
@@ -228,7 +224,7 @@
 
     <!-- ওপেন মোডাল -->
     <div id="textModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-xl flex flex-col max-h-[92vh] overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-xl max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b pb-2 mb-3">
                 <div>
                     <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1">
@@ -252,12 +248,6 @@
                 <div><label class="field-label">বয়স</label><input type="text" id="modalPatientAge" class="field-input"></div>
                 <div><label class="field-label">মোবাইল নম্বর</label><input type="text" id="modalPatientPhone" class="field-input"></div>
             </div>
-            <label class="field-label">প্রথম ঔষধ</label>
-            <input type="text" id="modalMedicine" class="field-input mb-3">
-
-            <label class="field-label">সব তথ্য একসাথে (যেভাবে পেস্ট করা হয়েছিল, এডিট করা যাবে)</label>
-            <textarea id="modalTextContent" rows="14" class="field-input mb-3"></textarea>
-
             <div id="modalClickableBox" data-target="" class="border border-slate-100 rounded-xl p-3 bg-slate-50/60 mb-3"></div>
 
             <p class="text-[11px] font-bold text-slate-700 mb-2"><i class="fas fa-history"></i> তারিখ অনুযায়ী সিলেক্ট করা ঔষধ</p>
@@ -265,7 +255,10 @@
             <button type="button" onclick="addEntry()" class="self-start bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] px-3 py-1.5 rounded-lg mb-3">
                 <i class="fas fa-plus"></i> আরেকটি তারিখের এন্ট্রি যোগ করুন
             </button>
-            <p class="text-[10px] text-emerald-700 mb-3">হোমিওপ্যাথিক বা বায়োকেমিক ঔষধে ক্লিক করলে আজকের তারিখের এন্ট্রিতে যোগ হবে। সেভ করলে সেটাই সর্বশেষ তারিখের এন্ট্রি হবে।</p>
+            <p class="text-[10px] text-emerald-700 mb-3">যে তারিখের ঘরে কার্সার রাখবেন, হোমিওপ্যাথিক বা বায়োকেমিক ঔষধে ক্লিক করলে ঔষধ সেখানেই সিরিয়ালসহ যোগ হবে।</p>
+
+            <label class="field-label">সব তথ্য একসাথে (যেভাবে পেস্ট করা হয়েছিল, এডিট করা যাবে)</label>
+            <textarea id="modalTextContent" rows="14" class="field-input mb-3" style="display:block;width:100%;min-height:280px;color:#1f2937;background:#ffffff;"></textarea>
 
             <div class="flex justify-end gap-2">
                 <button onclick="closeModal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs px-4 py-2 rounded-lg transition">বন্ধ করুন</button>
@@ -484,7 +477,7 @@
                 return chipsHtml ? '<div class="click-group-title">' + title + '</div><div>' + chipsHtml + '</div>' : '';
             }
 
-            let html = '<p class="text-[11px] font-bold text-slate-600"><i class="fas fa-hand-pointer text-emerald-600"></i> ক্লিক করলে আজকের তারিখের ঘরে যোগ হবে</p>';
+            let html = '<p class="text-[11px] font-bold text-slate-600"><i class="fas fa-hand-pointer text-emerald-600"></i> যে ঘরে কার্সার রাখবেন, ক্লিক করলে ঔষধ সেখানেই যোগ হবে</p>';
             html += group('হোমিওপ্যাথিক ঔষধ', homeoItems.map(item =>
                 chip(item.name + (item.mark ? ' [মার্ক: ' + item.mark + ']' : ''), item.addText, '')).join(''));
             html += group('বায়োকেমিক ঔষধ', bioItems.map(item =>
@@ -497,25 +490,80 @@
             clickItemsStore[containerId] = items;
         }
 
+        let lastEntryFocus = { id: '', start: 0, end: 0 };
+
+        function rememberEntryFocus(box) {
+            if (box && box.id) {
+                lastEntryFocus = { id: box.id, start: box.selectionStart || 0, end: box.selectionEnd || 0 };
+            }
+        }
+
+        $(document).on('focusin click keyup select', '.entry-text, #entryText', function() {
+            rememberEntryFocus(this);
+        });
+
+        function stripSerial(line) {
+            return String(line || '').replace(/^\s*[০-৯0-9]+\s*[.)]\s*/, '').trim();
+        }
+
         function addLineToTextarea(textareaId, line) {
             const box = document.getElementById(textareaId);
             if (!box || !line) return;
-            const current = box.value.trim();
-            const existingLines = current ? current.split('\n').map(l => l.trim()) : [];
-            if (existingLines.indexOf(line.trim()) !== -1) {
+            const cleanLine = stripSerial(line);
+            const lines = box.value.split('\n');
+
+            const existing = lines.map(l => stripSerial(l)).filter(Boolean);
+            if (existing.indexOf(cleanLine) !== -1) {
                 box.focus();
+                rememberEntryFocus(box);
                 return;
             }
-            box.value = current ? current + '\n' + line : line;
+
+            const cursor = (lastEntryFocus.id === textareaId) ? lastEntryFocus.start : box.value.length;
+            const before = box.value.slice(0, cursor);
+            const cursorLine = before.split('\n').length - 1;
+            const lineStart = before.lastIndexOf('\n') + 1;
+            let lineEnd = box.value.indexOf('\n', cursor);
+            if (lineEnd === -1) lineEnd = box.value.length;
+            const currentLineText = box.value.slice(lineStart, lineEnd).trim();
+
+            let insertIndex;
+            if (!currentLineText || cursor === lineStart) insertIndex = cursorLine;
+            else insertIndex = cursorLine + 1;
+            if (insertIndex > lines.length) insertIndex = lines.length;
+            lines.splice(insertIndex, 0, cleanLine);
+
+            let serial = 0;
+            const numbered = lines.map(l => {
+                const text = stripSerial(l);
+                if (!text) return '';
+                serial++;
+                return enToBnDigits(serial) + '. ' + text;
+            });
+            while (numbered.length > 1 && !numbered[numbered.length - 1]) numbered.pop();
+            box.value = numbered.join('\n');
             box.dispatchEvent(new Event('input', { bubbles: true }));
             box.focus();
+
+            let pos = 0;
+            for (let i = 0; i <= insertIndex && i < numbered.length; i++) {
+                pos += numbered[i].length + (i < insertIndex ? 1 : 0);
+            }
+            if (box.setSelectionRange) box.setSelectionRange(pos, pos);
+            rememberEntryFocus(box);
             box.scrollTop = box.scrollHeight;
         }
 
         $(document).on('click', '.click-chip', function() {
             const container = $(this).closest('[data-target]');
             const containerId = container.attr('id');
-            const targetId = container.attr('data-target');
+            let targetId = container.attr('data-target');
+            if (containerId === 'modalClickableBox' &&
+                /^entryText-\d+$/.test(lastEntryFocus.id) &&
+                document.getElementById(lastEntryFocus.id)) {
+                targetId = lastEntryFocus.id;
+            }
+            if (containerId === 'clickableBox') targetId = 'entryText';
             const index = Number($(this).attr('data-index'));
             const items = clickItemsStore[containerId] || [];
             if (items[index]) addLineToTextarea(targetId, items[index]);
@@ -549,8 +597,6 @@
             if (!$('#entryDate').val()) $('#entryDate').val(todayBengali());
             if (!$('#serialNo').val()) applySuggestedSerial();
 
-            const medicine = extractFirstMedicine(cleaned);
-            if (medicine) $('#mainMedicine').val(medicine);
 
             let chips = '';
             SECTIONS.filter(def => def.expected).forEach(def => {
@@ -573,8 +619,6 @@
             clearTimeout(modalProcessTimer);
             modalProcessTimer = setTimeout(function() {
                 renderClickable('modalClickableBox', $('#modalTextContent').val());
-                const medicine = extractFirstMedicine($('#modalTextContent').val());
-                if (medicine) $('#modalMedicine').val(medicine);
             }, 350);
         });
 
@@ -812,7 +856,7 @@
                 patientAddress: $('#patientAddress').val().trim() || 'উল্লেখ নেই',
                 patientPhone: $('#patientPhone').val().trim() || 'উল্লেখ নেই',
                 patientAge: $('#patientAge').val().trim() || 'উল্লেখ নেই',
-                mainMedicine: $('#mainMedicine').val().trim() || extractFirstMedicine(rawText),
+                mainMedicine: extractFirstMedicine(rawText),
                 prescriptionText: rawText,
                 doctorText: '',
                 entries: entries,
@@ -843,7 +887,6 @@
             let rawText = doc.prescriptionText || '';
             if (doc.doctorText) rawText = rawText + '\n\n' + doc.doctorText;
             $('#modalTextContent').val(rawText);
-            $('#modalMedicine').val(doc.mainMedicine || extractFirstMedicine(rawText));
 
             pendingEntries = getDocEntries(doc).map(entry => ({ date: entry.date || '', text: entry.text || '' }));
             if (!pendingEntries.some(entry => isTodayDateText(entry.date))) {
@@ -903,6 +946,7 @@
             let todayIndex = pendingEntries.findIndex(entry => isTodayDateText(entry.date));
             if (todayIndex === -1) todayIndex = pendingEntries.length - 1;
             $('#modalClickableBox').attr('data-target', 'entryText-' + todayIndex);
+            lastEntryFocus = { id: 'entryText-' + todayIndex, start: 0, end: 0 };
             updateLatestEntryBox();
         }
 
@@ -954,7 +998,7 @@
                 patientPhone: $('#modalPatientPhone').val().trim() || 'উল্লেখ নেই',
                 prescriptionText: rawText,
                 doctorText: '',
-                mainMedicine: $('#modalMedicine').val().trim() || extractFirstMedicine(rawText),
+                mainMedicine: extractFirstMedicine(rawText),
                 entries: entries,
                 followUps: entries,
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
